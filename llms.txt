@@ -1,6 +1,7 @@
 # Rostas
 
-> Volunteer roster software for churches and community groups in New Zealand.
+> Volunteer roster and scheduling software for churches and community groups
+> in New Zealand and Australia.
 > Rostas builds fair rosters, finds replacements automatically when someone
 > can't make it, and gives volunteers a simple app. Made in New Zealand.
 
