@@ -1613,6 +1613,22 @@ footer.foot {
 .ad-sheet > [hidden] { display: none !important; }
 .ad-sheet .ad-result { padding: 6px 0 0; }
 .ad-sheet .ad-result .ad-btn { margin-top: 4px; }
+/* Demo matches the app as it looks in Dec 2026: photo, church name and menu in the header, pills on the right, roster tabs. */
+.appdemo-phone::before { display: none; }
+.ad-apphead { padding: 30px 12px 12px; gap: 8px; }
+.ad-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; flex-shrink: 0; }
+.ad-church { flex: 1; min-width: 0; text-align: center; font-family: var(--font-sans); font-size: 15px; font-weight: 700; line-height: 1.2; color: #fff; }
+.ad-menu { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.14); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ad-menu .material-symbols-rounded { font-size: 22px; color: #fff; }
+.ad-hcard-top { justify-content: space-between; }
+.ad-hcard .ad-navpill { min-width: 132px; }
+.ad-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e8edf4; border-radius: 10px; padding: 4px; }
+.ad-tab { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 8px; padding: 7px 6px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; color: var(--navy); line-height: 1.15; text-align: center; }
+.ad-tab.is-on { background: var(--navy); color: #fff; }
+.ad-tab .material-symbols-rounded { font-size: 18px; }
+.ad-more { background: none; border: 0; padding: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; }
+.ad-more .material-symbols-rounded { font-size: 18px; }
+.ad-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .appdemo *, .appdemo *::before { transition: none !important; animation: none !important; }
 }
