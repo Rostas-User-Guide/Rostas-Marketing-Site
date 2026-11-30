@@ -1694,6 +1694,8 @@ footer.foot {
   grid-column: 1 / -1;
 }
 .shots-grid--3 .shot {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1708,7 +1710,8 @@ footer.foot {
 .shots-grid--3 .shot img {
   width: 100%;
   display: block;
-  border-bottom: 1px solid var(--border);
+  margin-top: auto;
+  border-top: 1px solid var(--border);
   aspect-ratio: auto;
   height: auto;
 }
