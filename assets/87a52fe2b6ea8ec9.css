@@ -1685,7 +1685,7 @@ footer.foot {
 }
 .shots-grid--3 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
   max-width: 1100px;
   margin: 0 auto;
