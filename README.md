@@ -17,7 +17,25 @@ python3 scripts/export_template.py pack raw-export.html /tmp/page.html
 ```
 
 `pack --add-image <id>=picture.png` adds a picture; use the same id as the
-`<img src>` in the page. Commit `raw-export.html` and push: the Action
+`<img src>` in the page.
+
+**On Windows without Python** (30 Nov 2026), `scripts/export_template.ps1`
+does the same job and writes byte-identical output. It adds `images`,
+which saves every picture in the export and lists its id, size and alt
+text, and `-ReplaceImage`, which swaps the picture behind an existing id
+so the page itself doesn't need editing:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\export_template.ps1 images raw-export.html $env:TEMP\export-images
+powershell -ExecutionPolicy Bypass -File scripts\export_template.ps1 extract raw-export.html $env:TEMP\page.html
+powershell -ExecutionPolicy Bypass -File scripts\export_template.ps1 pack raw-export.html $env:TEMP\page.html -ReplaceImage <id>=new-shots\board.png
+```
+
+Screenshot ids as of 30 Nov 2026 (all 1920×989 unless noted):
+hero board `4db97927-…`, Board tab `db697797-…`, Builds `33f44484-…`,
+Insights `afd2ea4b-…` (1920×913), Volunteer Profile `869cad42-…`,
+Import `ad867e89-…`, hero phone `8b1ab0a2-…` (420×803, phone frame
+included). Run `images` to get the full ids. Commit `raw-export.html` and push: the Action
 below does the rest. The Claude Design "Tweaks" panel was taken out of the
 page on 3 Nov: it rewrote the hero headline, intro and main buttons from
 its own saved settings on every load, so HTML edits to them never showed.
