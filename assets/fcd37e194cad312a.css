@@ -1873,3 +1873,40 @@ footer.foot {
   .rbs-frame:hover .rbs-overlay { opacity: 0.95; }
   .rbs-overlay { opacity: 0.85; }
 }
+/* Guided replacement on the Roster Board (1 Dec 2026) */
+.rbw { max-width: 1100px; margin: 0 auto; }
+.rbw-stage { position: relative; aspect-ratio: 1632 / 820; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(26,46,74,0.22), 0 4px 12px rgba(26,46,74,0.08); }
+.rbw-shot { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.rbw-shot.is-on { display: block; }
+.rbw-spot { position: absolute; z-index: 2; padding: 0; margin: 0; background: transparent; border: 3px solid var(--gold); border-radius: 8px; cursor: pointer; animation: rbw-pulse 1.4s ease-in-out infinite; }
+.rbw-spot:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.rbw-spot.is-done { border-color: #2d7a4f; animation: none; cursor: default; box-shadow: 0 0 0 4px rgba(45,122,79,0.25); }
+@keyframes rbw-pulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(184,147,42,0.45); } 50% { box-shadow: 0 0 0 10px rgba(184,147,42,0); } }
+.rbw-bubble { position: absolute; z-index: 3; width: max-content; max-width: min(300px, calc(100% - 16px)); background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.4; text-align: left; box-shadow: 0 10px 28px rgba(26,46,74,0.35); }
+.rbw-bubble::after { content: ''; position: absolute; left: var(--ax, 50%); width: 14px; height: 14px; background: var(--navy); transform: translateX(-50%) rotate(45deg); }
+.rbw-bubble[data-side="below"]::after { top: -6px; }
+.rbw-bubble[data-side="above"]::after { bottom: -6px; }
+.rbw-n { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e8c766; margin-bottom: 3px; }
+.rbw-say { margin: 0; }
+.rbw-again { margin-top: 10px; background: #fff; color: var(--navy); border: 0; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.rbw-again .material-symbols-rounded { font-size: 18px; }
+.rbw-again:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.rbw-bubble.nudge { animation: rbw-nudge 0.45s; }
+@keyframes rbw-nudge { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.rbw-start { position: absolute; inset: 0; z-index: 4; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 32px; background: linear-gradient(180deg, rgba(26,46,74,0) 30%, rgba(26,46,74,0.45) 100%); border: 0; cursor: pointer; font-family: inherit; }
+.rbw-start-card { background: #fff; border-radius: 14px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; text-align: left; box-shadow: 0 8px 24px rgba(26,46,74,0.30); transition: transform 0.18s; }
+.rbw-start:hover .rbw-start-card { transform: translateY(-3px); }
+.rbw-start-card .material-symbols-rounded { font-size: 32px; color: var(--gold); }
+.rbw-start-t { display: block; font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--navy); }
+.rbw-start-s { display: block; font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.rbw-start:focus-visible .rbw-start-card { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rbw [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .rbw-spot, .rbw-bubble.nudge { animation: none; } }
+@media (max-width: 620px) {
+  .rbw-stage { border-radius: 12px; }
+  .rbw-bubble { font-size: 13px; padding: 9px 11px; max-width: min(230px, calc(100% - 16px)); }
+  .rbw-start { padding: 12px; }
+  .rbw-start-card { padding: 10px 14px; gap: 10px; }
+  .rbw-start-t { font-size: 15px; }
+  .rbw-start-s { font-size: 12px; }
+}

@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: url("/assets/0303a9ec370ef030.woff2") format('woff2');
+  src: url("/assets/358f356690ba86ac.woff2") format('woff2');
 }
 
 .material-symbols-rounded {
@@ -47,7 +47,7 @@
   -webkit-font-smoothing: antialiased;
 }
 </style>
-<link rel="stylesheet" href="/assets/5dab72fc842f8ca7.css">
+<link rel="stylesheet" href="/assets/fcd37e194cad312a.css">
 <link rel="stylesheet" href="/assets/5c2906cc1ceed6ee.css">
 <link rel="canonical" href="https://rostas.app/">
 <meta property="og:url" content="https://rostas.app/">
@@ -55,7 +55,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/0303a9ec370ef030.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/358f356690ba86ac.woff2" as="font" type="font/woff2" crossorigin>
 <style id="readable-colours">
 /* Added by scripts/prerender.py (readable_colours). Do not edit index.html by hand. */
 .eyebrow, .cycle-step .num, .shot-caption .e, .shots-grid--3 .shot-caption .e { color: #8a6d1c; }
@@ -469,12 +469,94 @@
       <h2>The whole season’s volunteer roster, on one screen.</h2>
       <p>
         Coordinators tell us this is the page they live in. Six weeks, every role, every volunteer —
-        colour-coded by fill state. Tap the board to try the interactive version.
+        colour-coded by fill state. Try it below: find a replacement in three clicks.
       </p>
     </div>
 
-    <!-- Mount root for the merged showcase — click-to-swap between screenshot and interactive mini board -->
-    <div id="board-showcase-root"><div class="rbs-wrap"><button class="rbs-frame" aria-label="Switch to interactive Roster Board"><img src="/assets/c47cce395f1da70b.webp" alt="The Rostas Roster Board showing seven Sundays of assignments across every role" width="1912" height="1022" srcset="/assets/548835f5997e035c.webp 800w, /assets/c47cce395f1da70b.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy"><div class="rbs-overlay"><div class="rbs-overlay-card"><span class="material-symbols-rounded">touch_app</span><div><div class="rbs-overlay-title">Try it interactively</div><div class="rbs-overlay-sub">Tap any cell to swap, decline or assign</div></div></div></div></button><div class="board-callouts"><div class="bc"><span class="material-symbols-rounded">palette</span><div><b>Colour-coded fill state</b><p>Filled green, replacement search blue, pending amber, unfilled red. One look tells you the season's health.</p></div></div><div class="bc"><span class="material-symbols-rounded">touch_app</span><div><b>One-tap replacement</b><p>Open any cell, tap Replace, and Rostas finds a substitute without you lifting a finger.</p></div></div><div class="bc"><span class="material-symbols-rounded">diversity_3</span><div><b>See relationships</b><p>The group icon flags households travelling together — and buddy pairs serving side-by-side.</p></div></div><div class="bc"><span class="material-symbols-rounded">trending_up</span><div><b>Frequency at a glance</b><p>A per-volunteer counter shows <em>4 assignments / 8 weeks</em> — nobody gets over-rostered.</p></div></div></div></div></div>
+    <!-- Guided replacement on the real Roster Board (1 Dec 2026): four screenshots, a speech bubble and a click target per step. Script at the end of the page. -->
+    <div class="rbw" id="rbw">
+      <div class="rbw-stage">
+        <img class="rbw-shot is-on" data-shot="1" src="/assets/c2dd777ac83490bc.webp" alt="The Sunday Roster Board: Baking &amp; Morning Tea, Barista Coffee, Door &amp; Offering and Prayer Ministry for each Sunday from 13 Dec, with Sophie Anderson on Baking &amp; Morning Tea on 13 Dec" width="1632" height="820" srcset="/assets/e8a49d22473760b2.webp 800w, /assets/c2dd777ac83490bc.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="2" src="/assets/f36c5f458e803ce8.webp" alt="Sophie's card selected. The navy bar above the board shows Open Sophie's Profile, Find sub, Empty, Tell Sophie, Replace, Swap with and Close" width="1632" height="820" srcset="/assets/e44173c4b8ac0574.webp 800w, /assets/f36c5f458e803ce8.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="3" src="/assets/e4b767a1740a0182.webp" alt="Available replacements for Baking &amp; Morning Tea on 13 Dec: Best fit, On call, people who haven't ticked the role and people on another roster, each with how recently they were on" width="1632" height="820" srcset="/assets/df2e82ce349044a5.webp 800w, /assets/e4b767a1740a0182.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="4" src="/assets/f5f81a3f8724c5cd.webp" alt="The board again with Tom Bradshaw in Sophie's place on 13 Dec, under a green message: Replaced Sophie Anderson with Tom Bradshaw. Tom will be included in the next Send Notifications run" width="1632" height="820" srcset="/assets/dc59a688fa826a35.webp 800w, /assets/f5f81a3f8724c5cd.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <button type="button" class="rbw-spot" hidden=""></button>
+        <div class="rbw-bubble" role="status" aria-live="polite" hidden="">
+          <span class="rbw-n"></span>
+          <p class="rbw-say"></p>
+          <button type="button" class="rbw-again" hidden=""><span class="material-symbols-rounded" aria-hidden="true">replay</span>Start again</button>
+        </div>
+        <button type="button" class="rbw-start">
+          <span class="rbw-start-card">
+            <span class="material-symbols-rounded" aria-hidden="true">touch_app</span>
+            <span><span class="rbw-start-t">Try it: find a replacement</span><span class="rbw-start-s">Sophie can’t make it on 13 Dec. Find her cover in three clicks.</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+<script>
+/* Guided replacement on the Roster Board: each step shows a screenshot, outlines where to click
+   and says what to do in a speech bubble. Spot boxes are in screenshot pixels (1632 x 820). */
+(function(){
+  var root = document.getElementById('rbw'); if (!root) return;
+  var W = 1632, H = 820;
+  var stage = root.querySelector('.rbw-stage'), shots = [].slice.call(root.querySelectorAll('.rbw-shot'));
+  var spot = root.querySelector('.rbw-spot'), bub = root.querySelector('.rbw-bubble');
+  var num = root.querySelector('.rbw-n'), say = root.querySelector('.rbw-say');
+  var again = root.querySelector('.rbw-again'), start = root.querySelector('.rbw-start');
+  var STEPS = [
+    { shot: 1, spot: [327, 260, 171, 68], label: 'Sophie Anderson, Baking and Morning Tea, Sunday 13 December',
+      say: 'Sophie can’t make it on Sun 13 Dec. Click her card.' },
+    { shot: 2, spot: [1318, 215, 98, 32], label: 'Replace',
+      say: 'Everything you can do for Sophie’s spot is in this bar. Click Replace.' },
+    { shot: 3, spot: [890, 315, 171, 64], label: 'Tom Bradshaw',
+      say: 'Rostas lists the best fits first, with how recently each person was on. Click Tom Bradshaw.' },
+    { shot: 4, spot: [327, 336, 171, 68], done: true,
+      say: 'Done. Tom has Sophie’s place, and he’ll be told when the roster is sent.' }
+  ];
+  var cur = -1;
+  function pct(v, t) { return (v / t * 100) + '%'; }
+  function place() {
+    if (cur < 0) return;
+    var s = STEPS[cur].spot, sw = stage.clientWidth, sh = stage.clientHeight, k = sw / W;
+    var cx = (s[0] + s[2] / 2) * k, top = s[1] * k, bot = (s[1] + s[3]) * k;
+    var bw = bub.offsetWidth, bh = bub.offsetHeight;
+    var left = Math.max(8, Math.min(sw - bw - 8, cx - bw / 2));
+    var below = bot + 12 + bh <= sh - 4 || top - 12 - bh < 4;
+    bub.setAttribute('data-side', below ? 'below' : 'above');
+    bub.style.left = left + 'px';
+    bub.style.top = (below ? bot + 12 : top - 12 - bh) + 'px';
+    bub.style.setProperty('--ax', Math.max(16, Math.min(bw - 16, cx - left)) + 'px');
+  }
+  function show(i, focus) {
+    cur = i; var st = STEPS[i], s = st.spot;
+    shots.forEach(function(im){ im.classList.toggle('is-on', +im.getAttribute('data-shot') === st.shot); });
+    spot.hidden = false;
+    spot.style.left = pct(s[0], W); spot.style.top = pct(s[1], H);
+    spot.style.width = pct(s[2], W); spot.style.height = pct(s[3], H);
+    spot.classList.toggle('is-done', !!st.done);
+    spot.disabled = !!st.done;
+    if (st.label) spot.setAttribute('aria-label', st.label); else spot.removeAttribute('aria-label');
+    num.textContent = st.done ? 'Done' : 'Step ' + (i + 1) + ' of 3';
+    say.textContent = st.say;
+    again.hidden = !st.done;
+    bub.hidden = false;
+    place();
+    if (focus) (st.done ? again : spot).focus({ preventScroll: true });
+  }
+  start.addEventListener('click', function(){
+    shots.forEach(function(im){ im.loading = 'eager'; });
+    start.hidden = true; show(0, true);
+  });
+  spot.addEventListener('click', function(e){ e.stopPropagation(); if (cur < STEPS.length - 1) show(cur + 1, true); });
+  again.addEventListener('click', function(e){ e.stopPropagation(); show(0, true); });
+  stage.addEventListener('click', function(e){
+    if (cur < 0 || STEPS[cur].done || bub.contains(e.target)) return;
+    bub.classList.remove('nudge'); void bub.offsetWidth; bub.classList.add('nudge');
+  });
+  window.addEventListener('resize', place);
+})();
+</script>
   </div>
 </section>
 
@@ -923,7 +1005,7 @@
 <script src="/assets/215c58382f2657d0.js" defer></script>
 <script src="/assets/56625133360cbefc.js" defer></script>
 <script src="/assets/3455ac98b503c90c.js" defer></script>
-<script src="/assets/3056f53ae0f20766.js" defer></script>
+<script src="/assets/0cdec159f928f3d2.js" defer></script>
 
 
 
