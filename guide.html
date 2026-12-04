@@ -199,6 +199,9 @@
   body.in-pip.pip-small .step-action{ margin-bottom:10px; }
   body.in-pip.pip-small .next-btn{ font-size:14px; padding:10px 14px; }
   body.in-pip .skip-link{ display:none; }
+  /* Small size: the page can't move this window itself, so say it can be dragged */
+  .drag-hint{ display:none; }
+  body.in-pip.pip-small .drag-hint{ display:block; margin:-4px 0 10px; font-size:12.5px; line-height:1.4; color:var(--muted); text-align:center; }
 </style>
 </head>
 <body>
@@ -230,6 +233,7 @@
         <span id="pip-count">Step 1 of 6</span>
         <button class="size-btn" id="size-btn" type="button">Make smaller</button>
       </div>
+      <p class="drag-hint">Drag this window by its top edge to a corner.</p>
 
       <!-- STEP VIEW -->
       <div id="step-view">
