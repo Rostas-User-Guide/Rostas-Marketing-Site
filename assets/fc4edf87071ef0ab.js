@@ -187,8 +187,9 @@ function RolePickerScreen(_ref2) {
   }, ROLE_ICON.Fillable), "Happy to fill in")), /*#__PURE__*/React.createElement("div", {
     className: "rp-roles-list"
   }, roles.map(function (r, i) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: i,
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: i
+    }, /*#__PURE__*/React.createElement("div", {
       className: "rp-role-card " + ROLE_CLASS[r.state],
       onClick: function onClick() {
         return cycle(i);
@@ -206,7 +207,9 @@ function RolePickerScreen(_ref2) {
       className: "rp-role-desc"
     }, r.desc), /*#__PURE__*/React.createElement("div", {
       className: "rp-role-state-label"
-    }, ROLE_LABEL[r.state])));
+    }, ROLE_LABEL[r.state]))), i === 0 && /*#__PURE__*/React.createElement("div", {
+      className: "ap-tap-hint"
+    }, "Click once or twice"));
   })), /*#__PURE__*/React.createElement("div", {
     className: "ap-save"
   }, /*#__PURE__*/React.createElement("button", {
