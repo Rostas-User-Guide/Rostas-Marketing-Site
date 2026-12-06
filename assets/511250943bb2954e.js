@@ -107,22 +107,22 @@ function ReplacementDemo() {
     setStageIdx(1);
     schedule(function () {
       return setStageIdx(2);
-    }, 1800); // ask Jamie in the app
+    }, 3000); // ask Jamie in the app
     schedule(function () {
       return setStageIdx(3);
-    }, 4200); // Jamie taps Sorry, I can't
+    }, 7000); // Jamie taps Sorry, I can't
     schedule(function () {
       return setStageIdx(4);
-    }, 6200); // text to Priya
+    }, 11000); // text to Priya
     schedule(function () {
       return setStageIdx(5);
-    }, 8400); // Priya opens the link
+    }, 15000); // Priya opens the link
     schedule(function () {
       return setStageIdx(6);
-    }, 10400); // Priya taps Yes
+    }, 19000); // Priya taps Yes
     schedule(function () {
       return setRunning(false);
-    }, 11000);
+    }, 19600);
   }
   function reset() {
     clearTimers();
