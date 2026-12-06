@@ -116,43 +116,95 @@ function ReplacementDemo() {
     });
   }
 
-  // Cell visual state for the coordinator board
-  var cellClass = '';
+  // The 7 Jun Welcome team card on the board, in the board's own colours:
+  // filled (green), unfilled (pink), subs chain (blue), filled again.
+  var cellClass = 'is-filled';
   var cellName = 'Sam Patel';
-  var cellMeta = 'Sun 7 Jun · Filled';
-  if (stageIdx >= 1 && stageIdx <= 4) {
-    cellClass = 'declined';
-    cellMeta = 'Sun 7 Jun · Finding replacement';
+  var cellMeta = '7 Jun';
+  if (stageIdx === 1) {
+    cellClass = 'is-unfilled';
+    cellMeta = "Can't make it";
+  } else if (stageIdx === 2 || stageIdx === 3) {
+    cellClass = 'is-chain';
+    cellName = 'Asking Jamie K.';
+    cellMeta = 'Subs chain';
+  } else if (stageIdx === 4) {
+    cellClass = 'is-chain';
+    cellName = 'Asking Priya R.';
+    cellMeta = 'Subs chain';
   } else if (stageIdx === 5) {
-    cellClass = 'filling';
+    cellClass = 'is-filled is-new';
     cellName = 'Priya R.';
-    cellMeta = 'Sun 7 Jun · Confirmed';
+    cellMeta = '7 Jun';
   }
-  if (stageIdx === 5) cellClass = ''; // green again
-
+  var BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
+  var BOARD_ROWS = [{
+    d: 'Sun 31 May',
+    dd: '31 May',
+    c: ['Alex Moore', 'Ben Nakamura', 'Grace Hohepa']
+  }, {
+    d: 'Sun 7 Jun',
+    dd: '7 Jun',
+    c: [null, 'Rachel Osei', 'Tom Bradshaw']
+  }, {
+    d: 'Sun 14 Jun',
+    dd: '14 Jun',
+    c: ['Hannah Tane', 'Liam Fraser', 'Emma Larsen']
+  }];
   return /*#__PURE__*/React.createElement("div", {
     className: "chain-stage"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "chain-coord"
+    className: "chain-coord chain-desk"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "chain-coord-head"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ic"
+    className: "desk-chrome",
+    "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "dashboard")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "t"
-  }, "Coordinator's roster"), /*#__PURE__*/React.createElement("div", {
-    className: "s"
-  }, "Music team \xB7 Sun 7 Jun"))), /*#__PURE__*/React.createElement("div", {
-    className: "chain-cell " + cellClass
+    className: "dot"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "dot"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "dot"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "desk-url"
+  }, "Riverside Community Church \xB7 Roster Board")), /*#__PURE__*/React.createElement("div", {
+    className: "desk-body"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "role"
-  }, "Welcome team"), /*#__PURE__*/React.createElement("div", {
-    className: "name"
-  }, cellName), /*#__PURE__*/React.createElement("div", {
-    className: "meta"
-  }, cellMeta)), stageIdx === 0 && /*#__PURE__*/React.createElement("div", {
+    className: "desk-head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "t"
+  }, "Sunday Roster Board"), /*#__PURE__*/React.createElement("span", {
+    className: "live"
+  }, "Live roster")), /*#__PURE__*/React.createElement("div", {
+    className: "desk-grid"
+  }, /*#__PURE__*/React.createElement("div", null), BOARD_ROLES.map(function (r, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      className: "desk-role"
+    }, r);
+  }), BOARD_ROWS.map(function (row, ri) {
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: ri
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "desk-date"
+    }, row.d), row.c.map(function (n, ci) {
+      return n === null ? /*#__PURE__*/React.createElement("div", {
+        key: ci,
+        className: "desk-card desk-card--live " + cellClass,
+        "aria-live": "polite"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "n"
+      }, cellName), /*#__PURE__*/React.createElement("div", {
+        className: "m"
+      }, cellMeta)) : /*#__PURE__*/React.createElement("div", {
+        key: ci,
+        className: "desk-card is-filled"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "n"
+      }, n), /*#__PURE__*/React.createElement("div", {
+        className: "m"
+      }, row.dd));
+    }));
+  })), stageIdx === 0 && /*#__PURE__*/React.createElement("div", {
     className: "chain-tap-hint"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
@@ -180,7 +232,7 @@ function ReplacementDemo() {
     onClick: reset
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "restart_alt"), "Play again")), /*#__PURE__*/React.createElement("div", {
+  }, "restart_alt"), "Play again"))), /*#__PURE__*/React.createElement("div", {
     className: "chain-phones"
   }, /*#__PURE__*/React.createElement(AppReplacementPhone, {
     name: "Jamie",

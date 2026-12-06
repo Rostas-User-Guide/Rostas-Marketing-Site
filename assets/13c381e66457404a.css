@@ -1981,31 +1981,51 @@ footer.foot {
 .demo-block.demo-block--wide .demo-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
 .demo-block.demo-block--wide .demo-points li { margin-bottom: 0; }
 .demo-block.demo-block--wide .demo-stage { order: 2; min-height: 0; }
-.demo-block.demo-block--wide .chain-stage { display: grid; grid-template-columns: repeat(3, 260px); gap: 48px; justify-content: center; align-items: start; padding-bottom: 44px; }
+.demo-block.demo-block--wide .chain-stage { display: grid; grid-template-columns: 470px 260px 260px; gap: 40px; justify-content: center; align-items: start; padding-bottom: 44px; }
 .demo-block.demo-block--wide .chain-phones { display: contents; }
-.demo-block.demo-block--wide .chain-coord {
-  position: relative; box-sizing: border-box; width: 260px; min-height: 520px;
-  background: #fff; border: 10px solid #1a1a1f; border-radius: 36px;
-  padding: 40px 12px 10px;
-  box-shadow: 0 24px 60px rgba(26, 46, 74, 0.22), 0 4px 12px rgba(26, 46, 74, 0.08);
+/* The coordinator: a slice of the Roster Board in a desktop window */
+.demo-block.demo-block--wide .chain-desk {
+  position: relative; box-sizing: border-box; width: 470px; padding: 0; overflow: visible;
+  background: #fff; border: 1px solid #c9d2de; border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(26, 46, 74, 0.18), 0 4px 12px rgba(26, 46, 74, 0.08);
 }
-.demo-block.demo-block--wide .chain-coord::before {
-  content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-  width: 80px; height: 22px; background: #1a1a1f; border-radius: 18px;
-}
-.demo-block.demo-block--wide .chain-coord::after {
-  content: 'Coordinator'; position: absolute; bottom: -42px; left: 50%; transform: translateX(-50%);
+.demo-block.demo-block--wide .chain-desk::after {
+  content: 'Coordinator · Roster Board'; position: absolute; bottom: -34px; left: 50%; transform: translateX(-50%);
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text-muted); font-weight: 700; white-space: nowrap;
 }
-.demo-block.demo-block--wide .chain-log { gap: 4px; margin-top: 10px; }
-.demo-block.demo-block--wide .chain-cell { margin-bottom: 10px; }
+.desk-chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #eef1f5; border-bottom: 1px solid #dbe1e9; border-radius: 12px 12px 0 0; }
+.desk-chrome .dot { width: 10px; height: 10px; border-radius: 50%; background: #c9d2de; }
+.desk-url { flex: 1; margin-left: 10px; background: #fff; border: 1px solid #dbe1e9; border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-body { padding: 14px 16px 16px; }
+.desk-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.desk-head .t { font-family: var(--font-sans); font-size: 17px; font-weight: 700; color: var(--navy); }
+.desk-head .live { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6d1c; }
+.desk-grid { display: grid; grid-template-columns: 66px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.desk-role { background: #2d7a4f; color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; border-radius: 4px; padding: 4px 2px; }
+.desk-date { font-size: 11px; font-weight: 700; color: var(--navy); align-self: center; }
+.desk-card { border: 1px solid #b9dcc4; background: #eef7f1; border-radius: 6px; padding: 6px 8px; min-height: 40px; transition: background 0.4s, border-color 0.4s; }
+.desk-card .n { font-size: 11.5px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.desk-card .m { font-size: 10.5px; color: #4a5a6e; margin-top: 2px; }
+.desk-card--live.is-unfilled { background: #fdecef; border-color: #d98a99; }
+.desk-card--live.is-chain { background: #e4eefb; border-color: #8fb3e3; }
+.desk-card--live.is-new { box-shadow: 0 0 0 2px #2d7a4f; }
+.desk-card--live { outline: 2px dashed transparent; }
+.chain-desk .chain-tap-hint { margin: 14px auto 0; animation: desk-hint-bob 1.8s ease-in-out infinite; }
+@keyframes desk-hint-bob { 0%, 100% { opacity: 0.85; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .chain-desk .chain-tap-hint { animation: none; } }
+.chain-desk .chain-decline-btn { margin-top: 10px; }
+.demo-block.demo-block--wide .chain-desk .chain-log { gap: 4px; margin-top: 12px; min-height: 0; }
 @media (max-width: 960px) {
   .demo-block.demo-block--wide .chain-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; }
   .demo-block.demo-block--wide .demo-points { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  .demo-block.demo-block--wide .chain-coord { width: 230px; }
+  .demo-block.demo-block--wide .chain-desk { width: 100%; max-width: 470px; }
+  .desk-body { padding: 12px; }
+  .desk-grid { grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .desk-card { padding: 5px 6px; }
+  .desk-card .n { font-size: 10.5px; }
 }
 /* 6 Dec 2026 (later): Messaging in two blocks, the three volunteer phones first, then the Replies box */
 .msg-block + .msg-block { margin-top: 80px; }
