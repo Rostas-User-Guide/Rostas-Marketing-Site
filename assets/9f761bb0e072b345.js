@@ -259,6 +259,19 @@ function AppReplacementPhone(_ref2) {
   }, /*#__PURE__*/React.createElement("div", {
     className: "apph-screen apph-screen--dim"
   }, /*#__PURE__*/React.createElement("div", {
+    className: "ad-apphead app-bar"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "ad-avatar",
+    src: window.__resources && window.__resources.avatar || "",
+    alt: ""
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ad-church"
+  }, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
+    className: "ad-menu",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "menu"))), /*#__PURE__*/React.createElement("div", {
     className: "apph-push"
   }, /*#__PURE__*/React.createElement("img", {
     src: window.__resources && window.__resources.rmark || "favicon-rmark.png",

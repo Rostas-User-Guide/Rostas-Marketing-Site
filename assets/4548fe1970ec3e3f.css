@@ -2020,6 +2020,53 @@ footer.foot {
   .msg-sub { font-size: 22px; }
   .msg-block + .msg-block { margin-top: 56px; }
 }
+/* 6 Dec 2026: the app's real top bar (photo, church name, menu) on every in-app render */
+.app-bar { padding: 6px 12px 10px; gap: 8px; }
+.phone-screen:has(.app-bar) > .phone-statusbar, .phone-screen:has(.app-bar) .phone-statusbar-r { background: var(--navy); color: #fff; }
+.phone-frame.sm .app-bar .ad-avatar { width: 32px; height: 32px; }
+.phone-frame.sm .app-bar .ad-church { font-size: 12.5px; }
+.phone-frame.sm .app-bar .ad-menu { width: 30px; height: 30px; }
+.phone-frame.sm .app-bar .ad-menu .material-symbols-rounded { font-size: 18px; }
+.apph-screen--dim .app-bar { margin: -10px 0 4px; }
+.app-bar-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6d1c; padding: 12px 18px 0; }
+/* Messaging: the app's reply sheet and poll sheet */
+.msg-phone--app .phone-screen { background: var(--bg); }
+.msg-shot .msg-phone--app img.ad-avatar { width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; box-shadow: none; background: none; }
+.msg-phone--app .phone-content { position: relative; padding: 0; overflow: hidden; }
+.mapp-home { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
+.mapp-note { font-size: 13px; color: var(--text); line-height: 1.4; }
+.mapp-reply { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--navy); border: 1.5px solid var(--navy); border-radius: 999px; padding: 4px 12px; }
+.mapp-dim { position: absolute; inset: 0; background: rgba(26,46,74,0.45); display: flex; align-items: flex-end; }
+.mapp-sheet { background: #fff; width: 100%; border-radius: 18px 18px 0 0; padding: 16px 14px 18px; box-shadow: 0 -4px 24px rgba(0,0,0,0.18); }
+.mapp-sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.mapp-title { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--navy); }
+.mapp-x { font-size: 22px; line-height: 1; color: #5a6a7e; }
+.mapp-body { font-size: 13.5px; color: #4a5a6e; line-height: 1.5; margin-bottom: 12px; }
+.mapp-body b { color: var(--navy); }
+.mapp-status { font-size: 12px; color: #5a6a7e; }
+.mapp-btn { display: block; text-align: center; font-size: 14px; font-weight: 700; padding: 11px; border-radius: 10px; }
+.mapp-btn + .mapp-btn { margin-top: 8px; }
+.mapp-btn--yes { background: #2d7a4f; color: #fff; }
+.mapp-btn--no { background: #fff; color: #c0392b; border: 1.5px solid #c0392b; }
+.mapp-choice { border: 1px solid #dde4ed; border-radius: 10px; padding: 7px 9px; margin-bottom: 7px; }
+.mapp-label { font-size: 12.5px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.mapp-seg { display: flex; gap: 5px; }
+.mapp-opt { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: var(--navy); background: #fff; border: 2px solid #c8d3e0; border-radius: 8px; padding: 5px 2px; }
+.mapp-opt--Y.is-on { background: #2d7a4f; border-color: #2d7a4f; color: #fff; }
+.mapp-opt--M.is-on { background: #8a5a00; border-color: #8a5a00; color: #fff; }
+.mapp-opt--N.is-on { background: #802c20; border-color: #802c20; color: #fff; }
+.mapp-hint { font-size: 11.5px; color: #5a6a7e; margin: 2px 0 10px; }
+@media (max-width: 620px) {
+  .mapp-sheet { padding: 12px 12px 14px; }
+  .mapp-sheet-h { margin-bottom: 6px; }
+  .mapp-title { font-size: 16px; }
+  .mapp-body { font-size: 12px; line-height: 1.4; margin-bottom: 8px; }
+  .mapp-choice { padding: 5px 8px; margin-bottom: 5px; }
+  .mapp-label { font-size: 11.5px; margin-bottom: 4px; }
+  .mapp-opt { font-size: 10.5px; padding: 4px 2px; }
+  .mapp-hint { margin: 2px 0 8px; }
+  .mapp-btn { padding: 9px; font-size: 13px; }
+}
 @media (prefers-reduced-motion: reduce) { .rbw-spot, .rbw-bubble.nudge { animation: none; } }
 @media (max-width: 620px) {
   .rbw-stage { border-radius: 12px; }
