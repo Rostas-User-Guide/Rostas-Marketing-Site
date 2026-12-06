@@ -2007,6 +2007,19 @@ footer.foot {
 @media (max-width: 620px) {
   .demo-block.demo-block--wide .chain-coord { width: 230px; }
 }
+/* 6 Dec 2026 (later): Messaging in two blocks, the three volunteer phones first, then the Replies box */
+.msg-block + .msg-block { margin-top: 80px; }
+.msg-sub { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2; margin: 0 0 22px; }
+.msg-points--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; margin: 0 auto; }
+.msg-block .msg-phones { margin-top: 36px; flex-wrap: wrap; gap: 48px 40px; }
+.msg-block .msg-shot--box { margin-top: 32px; }
+.msg-phone--sms .phone-screen { background: #fff; }
+.msg-phone--sms .phone-content { padding: 0; }
+@media (max-width: 620px) {
+  .msg-points--two { grid-template-columns: 1fr; }
+  .msg-sub { font-size: 22px; }
+  .msg-block + .msg-block { margin-top: 56px; }
+}
 @media (prefers-reduced-motion: reduce) { .rbw-spot, .rbw-bubble.nudge { animation: none; } }
 @media (max-width: 620px) {
   .rbw-stage { border-radius: 12px; }
