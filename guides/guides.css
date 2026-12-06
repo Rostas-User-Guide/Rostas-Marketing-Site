@@ -355,6 +355,29 @@ table.legal-table th {
   }
 }
 
+/* 7 Dec 2026: answer-first blocks for search and AI answers.
+   Quick answer sits under the h1; FAQ sits before the related guides. */
+.updated { color: var(--muted); font-size: 14px; margin: -4px 0 20px; }
+.quick-answer {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+  max-width: 720px;
+}
+.quick-answer p { margin-bottom: 0; }
+.quick-answer .quick-answer-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 6px;
+}
+.faq h3 { font-size: 19px; margin: 24px 0 8px; }
+
 /* 24 Nov 2026: related guides at the foot of each guide (internal links for search). */
 .related-guides { margin-bottom: 40px; }
 .related-guides h2 { font-size: 22px; margin: 48px 0 12px; }
