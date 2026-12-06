@@ -1956,6 +1956,57 @@ footer.foot {
 @media (max-width: 620px) {
   .msg-phones { flex-direction: column; align-items: center; gap: 32px; margin-top: 44px; }
 }
+/* 6 Dec 2026: Messaging, list above and the Replies box below at full size so it can be read */
+.msg-main { grid-template-columns: 1fr; gap: 40px; }
+.msg-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.msg-points li, .msg-points li:first-child { border-top: 1px solid var(--border); padding: 16px 0; }
+.msg-shot--box { max-width: 900px; width: 100%; margin: 0 auto; }
+/* Volunteer pages shown inside a phone */
+.msg-phones .msg-shot--phone { width: auto; display: flex; flex-direction: column; align-items: center; }
+.msg-phone .phone-screen { background: #eef1f5; }
+.msg-phone .phone-content { padding: 8px 0 0; overflow: hidden; }
+.msg-shot .msg-phone img { width: 100%; border: none; border-radius: 0; box-shadow: none; }
+.msg-shot--phone figcaption { margin-top: 18px; max-width: 300px; }
+@media (max-width: 960px) {
+  .msg-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .msg-points { grid-template-columns: 1fr; }
+  .msg-points li:first-child { border-top: none; padding-top: 0; }
+}
+/* 6 Dec 2026: Replacements, text above and the coordinator and both volunteers as phones side by side */
+.demo-block.demo-block--wide { grid-template-columns: 1fr; gap: 40px; }
+.demo-block.demo-block--wide .demo-meta { text-align: center; max-width: 1040px; margin: 0 auto; }
+.demo-block.demo-block--wide .demo-meta p { max-width: 720px; margin-left: auto; margin-right: auto; }
+.demo-block.demo-block--wide .demo-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.demo-block.demo-block--wide .demo-points li { margin-bottom: 0; }
+.demo-block.demo-block--wide .demo-stage { order: 2; min-height: 0; }
+.demo-block.demo-block--wide .chain-stage { display: grid; grid-template-columns: repeat(3, 260px); gap: 48px; justify-content: center; align-items: start; padding-bottom: 44px; }
+.demo-block.demo-block--wide .chain-phones { display: contents; }
+.demo-block.demo-block--wide .chain-coord {
+  position: relative; box-sizing: border-box; width: 260px; min-height: 520px;
+  background: #fff; border: 10px solid #1a1a1f; border-radius: 36px;
+  padding: 40px 12px 10px;
+  box-shadow: 0 24px 60px rgba(26, 46, 74, 0.22), 0 4px 12px rgba(26, 46, 74, 0.08);
+}
+.demo-block.demo-block--wide .chain-coord::before {
+  content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 22px; background: #1a1a1f; border-radius: 18px;
+}
+.demo-block.demo-block--wide .chain-coord::after {
+  content: 'Coordinator'; position: absolute; bottom: -42px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 700; white-space: nowrap;
+}
+.demo-block.demo-block--wide .chain-log { gap: 4px; margin-top: 10px; }
+.demo-block.demo-block--wide .chain-cell { margin-bottom: 10px; }
+@media (max-width: 960px) {
+  .demo-block.demo-block--wide .chain-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; }
+  .demo-block.demo-block--wide .demo-points { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .demo-block.demo-block--wide .chain-coord { width: 230px; }
+}
 @media (prefers-reduced-motion: reduce) { .rbw-spot, .rbw-bubble.nudge { animation: none; } }
 @media (max-width: 620px) {
   .rbw-stage { border-radius: 12px; }
