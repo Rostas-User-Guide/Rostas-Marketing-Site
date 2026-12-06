@@ -120,18 +120,19 @@ function SmsScreen(_ref) {
   return /*#__PURE__*/React.createElement("div", {
     className: "apph-screen"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "apph-top"
+    className: "ad-apphead app-bar"
   }, /*#__PURE__*/React.createElement("img", {
-    src: window.__resources && window.__resources.rmark || "favicon-rmark.png",
-    alt: "",
-    className: "apph-logo"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "apph-org"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "n"
-  }, "Rostas"), /*#__PURE__*/React.createElement("div", {
-    className: "o"
-  }, "Knox Church Waitara"))), /*#__PURE__*/React.createElement("div", {
+    className: "ad-avatar",
+    src: window.__resources && window.__resources.avatar || "",
+    alt: ""
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ad-church"
+  }, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
+    className: "ad-menu",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "menu"))), /*#__PURE__*/React.createElement("div", {
     className: "apph-hi"
   }, "Hi Alex"), /*#__PURE__*/React.createElement("div", {
     className: "apph-card"
@@ -177,14 +178,21 @@ function PickerScreen(_ref2) {
   return /*#__PURE__*/React.createElement("div", {
     className: "ap-screen"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "ap-header"
+    className: "ad-apphead app-bar"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "ad-avatar",
+    src: window.__resources && window.__resources.avatar || "",
+    alt: ""
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ad-church"
+  }, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
+    className: "ad-menu",
+    "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "e"
-  }, "Rostas"), /*#__PURE__*/React.createElement("span", {
-    className: "t"
-  }, "Sunday Roster"), /*#__PURE__*/React.createElement("span", {
-    className: "s"
-  }, "Availability")), /*#__PURE__*/React.createElement("div", {
+    className: "material-symbols-rounded"
+  }, "menu"))), /*#__PURE__*/React.createElement("div", {
+    className: "app-bar-sub"
+  }, "Sunday \xB7 Future availability"), /*#__PURE__*/React.createElement("div", {
     className: "ap-greeting"
   }, /*#__PURE__*/React.createElement("div", {
     className: "name"

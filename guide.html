@@ -199,6 +199,9 @@
   body.in-pip.pip-small .step-action{ margin-bottom:10px; }
   body.in-pip.pip-small .next-btn{ font-size:14px; padding:10px 14px; }
   body.in-pip .skip-link{ display:none; }
+  /* Small size: the page can't move this window itself, so say it can be dragged */
+  .drag-hint{ display:none; }
+  body.in-pip.pip-small .drag-hint{ display:block; margin:-4px 0 10px; font-size:12.5px; line-height:1.4; color:var(--muted); text-align:center; }
 </style>
 </head>
 <body>
@@ -230,6 +233,7 @@
         <span id="pip-count">Step 1 of 6</span>
         <button class="size-btn" id="size-btn" type="button">Make smaller</button>
       </div>
+      <p class="drag-hint">Drag this window by its top edge to a corner.</p>
 
       <!-- STEP VIEW -->
       <div id="step-view">
@@ -274,7 +278,7 @@
     {
       id: 'clip1',
       title: 'Copy your spreadsheet, share it with rostasapp@gmail.com & open Apps Script',
-      caption: 'Make your own copy of the Rostas spreadsheet. Then click Share (top right), type rostasapp@gmail.com, choose Editor and click Send, so Rostas can keep your copy up to date. (This is optional: if you'd rather not share your sheet, skip it, and your copy keeps working as it is. The coordinator guide explains more.) Then open the Apps Script editor from the Extensions menu.',
+      caption: 'Make your own copy of the Rostas spreadsheet. Then click Share (top right), type rostasapp@gmail.com, choose Editor and click Send, so Rostas can keep your copy up to date. (This is optional: if you’d rather not share your sheet, skip it, and your copy keeps working as it is. The coordinator guide explains more.) Then open the Apps Script editor from the Extensions menu.',
       action: { label: 'Make your copy of Rostas →', href: COPY_URL }
     },
     {
