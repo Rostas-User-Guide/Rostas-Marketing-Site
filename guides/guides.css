@@ -81,6 +81,11 @@ header.site-header {
   text-decoration: none;
 }
 .brand:hover { text-decoration: none; opacity: 0.9; }
+.brand:has(.brand-logo) { display: inline-flex; align-items: center; line-height: 0; }
+.brand:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; border-radius: 22px; }
+/* Same lockup as the homepage nav; stable copy so it doesn't follow the build's hashed asset names */
+.brand-logo { display: block; height: 40px; width: auto; border-radius: 20px; }
+@media (max-width: 600px) { .brand-logo { height: 34px; border-radius: 17px; } }
 .header-links {
   display: flex;
   align-items: center;
