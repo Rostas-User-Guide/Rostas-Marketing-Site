@@ -377,6 +377,7 @@ table.legal-table th {
   margin-bottom: 6px;
 }
 .faq h3 { font-size: 19px; margin: 24px 0 8px; }
+.draft-note p:last-child { margin-bottom: 0; }
 
 /* 24 Nov 2026: related guides at the foot of each guide (internal links for search). */
 .related-guides { margin-bottom: 40px; }

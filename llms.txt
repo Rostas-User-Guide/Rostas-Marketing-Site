@@ -55,3 +55,4 @@ Rostas is a sole trader business in New Zealand (Guy Pilkinton trading as Rostas
 - How to roster a working bee or one-off event: https://rostas.app/guides/working-bee-event-roster
 - How to set up a sports club volunteer roster: https://rostas.app/guides/sports-club-roster
 - Rostering volunteers for a marae hui or tangihanga: https://rostas.app/guides/marae-volunteer-roster
+- Church roster software in NZ and Australia, options compared: https://rostas.app/guides/church-roster-software
