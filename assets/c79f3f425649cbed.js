@@ -79,8 +79,9 @@ var CHAIN_STAGES = [{
 }];
 var CHAIN_LAST = CHAIN_STAGES.length - 1;
 var CHAIN_PRIYA_YES = 6;
-// When each stage starts, in ms after Find sub is clicked.
-var CHAIN_TIMES = [0, 0, 3000, 7000, 11000, 15000, 19000, 22000];
+// When each stage starts, in ms after Find sub is clicked (10 Dec 2026: half the
+// original speed, so each step can be read).
+var CHAIN_TIMES = [0, 0, 6000, 14000, 22000, 30000, 38000, 44000];
 var CHAIN_BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
 var CHAIN_BOARD_ROWS = [{
   d: 'Sun 31 May',
