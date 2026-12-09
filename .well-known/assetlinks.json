@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.rostas.mobile",
+      "sha256_cert_fingerprints": [
+        "FA:51:5E:ED:9F:75:51:6A:37:18:62:59:B6:B3:FF:BB:47:3B:8B:45:A9:87:CE:8B:49:1F:4A:45:9E:FC:4C:B4"
+      ]
+    }
+  }
+]
