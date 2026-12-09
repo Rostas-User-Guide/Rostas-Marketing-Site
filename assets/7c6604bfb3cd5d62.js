@@ -51,6 +51,8 @@
   }
   function openFull() {
     full = true; root.classList.add('is-full'); bar.hidden = false;
+    /* The board is shown much bigger here, so ask for the full-size pictures rather than the phone copies. */
+    shots.forEach(function(im){ if (im.hasAttribute('srcset')) { im.setAttribute('data-sizes', im.getAttribute('sizes') || ''); im.sizes = '1600px'; } });
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Roster Board demo');
     document.documentElement.classList.add('rbw-lock');
     try { history.pushState({ rbw: 1 }, ''); pushed = true; } catch (e) {}
@@ -63,6 +65,7 @@
   function closeFull(fromBack) {
     if (!full) return;
     full = false; root.classList.remove('is-full'); bar.hidden = true;
+    shots.forEach(function(im){ if (im.hasAttribute('data-sizes')) { im.sizes = im.getAttribute('data-sizes'); im.removeAttribute('data-sizes'); } });
     root.removeAttribute('role'); root.removeAttribute('aria-modal'); root.removeAttribute('aria-label');
     document.documentElement.classList.remove('rbw-lock');
     try { if (document.fullscreenElement === root) document.exitFullscreen().catch(function(){}); else if (document.webkitFullscreenElement === root) document.webkitExitFullscreen(); } catch (e) {}
