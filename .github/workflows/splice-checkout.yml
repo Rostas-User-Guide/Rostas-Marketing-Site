@@ -29,6 +29,7 @@ on:
     paths:
       - 'raw-export.html'
       - 'scripts/**'
+      - 'guides/**'
       - '.github/workflows/splice-checkout.yml'
 
 permissions:
