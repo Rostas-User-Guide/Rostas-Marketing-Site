@@ -808,6 +808,18 @@ section.compact { padding: 70px 0; }
   font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: #fff;
 }
 .video-meta .meta-duration { font-size: 13px; color: var(--text-faint); }
+/* 10 Dec 2026: on phones the video opens full screen; a hint says to turn the phone */
+.video-rotate-hint { display: none; }
+@media (max-width: 760px) {
+  .video-frame { padding: 10px; border-radius: 14px; }
+  .video-frame-play { width: 72px; height: 72px; }
+  .video-meta { padding: 12px 6px 4px; }
+  .video-rotate-hint {
+    display: flex; align-items: center; gap: 8px;
+    margin: 10px 6px 4px; font-size: 13.5px; line-height: 1.4; color: #c8d6e8;
+  }
+  .video-rotate-hint .material-symbols-rounded { font-size: 20px; color: #f3d98a; }
+}
 
 /* ─── 6-STEP CYCLE ─────────────────────────────────────────── */
 .cycle {
@@ -2150,6 +2162,10 @@ footer.foot {
 .rp-push { position: absolute; left: 0; right: 0; top: 54px; z-index: 2; }
 .rp-dim { z-index: 3; }
 .rp-dim .apph-sheet { width: 100%; }
+/* 10 Dec 2026: Jamie's answer shows on his phone */
+.apph-btn--yes.rp-unchosen { background: #fff; color: #5b6573; border: 1.5px solid #c9d1db; }
+.rp-cant { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #b03a2e; background: #fff; border: 1.5px solid #b03a2e; border-radius: 999px; padding: 3px 11px; animation: log-in 0.4s ease-out; }
+.rp-cant-note { font-size: 11.5px; color: #4a5563; line-height: 1.4; animation: log-in 0.4s ease-out; }
 /* Priya: the text with a short link, then the Can you help? page */
 .rp-link { color: #1a5fb4; text-decoration: underline; word-break: break-all; }
 .rp-taplink { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; font-weight: 700; color: #fff; background: var(--navy); padding: 5px 10px; border-radius: 8px; animation: log-in 0.4s ease-out; }

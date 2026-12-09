@@ -79,9 +79,8 @@ var CHAIN_STAGES = [{
 }];
 var CHAIN_LAST = CHAIN_STAGES.length - 1;
 var CHAIN_PRIYA_YES = 6;
-// When each stage starts, in ms after Find sub is clicked (10 Dec 2026: half the
-// original speed, so each step can be read).
-var CHAIN_TIMES = [0, 0, 6000, 14000, 22000, 30000, 38000, 44000];
+// When each stage starts, in ms after Find sub is clicked.
+var CHAIN_TIMES = [0, 0, 3000, 7000, 11000, 15000, 19000, 22000];
 var CHAIN_BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
 var CHAIN_BOARD_ROWS = [{
   d: 'Sun 31 May',
@@ -388,13 +387,16 @@ var CHAIN_APP_BAR = /*#__PURE__*/React.createElement("div", {
   className: "material-symbols-rounded"
 }, "menu")));
 
-/* Jamie has the app: the request arrives on Home, then the Can you help? sheet. */
+/* Jamie has the app: the request arrives on Home, then the Can you help? sheet.
+   10 Dec 2026: once Jamie has answered (from the next step on), the sheet closes
+   and Home shows the request marked Can't make it, so his phone says he declined. */
 function AppReplacementPhone(_ref2) {
   var stageIdx = _ref2.stageIdx,
     role = _ref2.role,
     date = _ref2.date;
   if (stageIdx < 2) return null;
   var declined = stageIdx >= 3;
+  var answered = stageIdx >= 4;
   return /*#__PURE__*/React.createElement(PhoneFrame, {
     sm: true,
     label: "Volunteer \xB7 Jamie \xB7 app"
@@ -410,7 +412,11 @@ function AppReplacementPhone(_ref2) {
     className: "material-symbols-rounded chev"
   }, "chevron_right")), /*#__PURE__*/React.createElement("div", {
     className: "rp-req"
-  }, "Can you cover ", /*#__PURE__*/React.createElement("strong", null, role), " on ", date, "?"), /*#__PURE__*/React.createElement("span", {
+  }, "Can you cover ", /*#__PURE__*/React.createElement("strong", null, role), " on ", date, "?"), answered ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    className: "rp-cant"
+  }, "Can't make it"), /*#__PURE__*/React.createElement("div", {
+    className: "rp-cant-note"
+  }, "You said you can't make it. Rostas is asking someone else.")) : /*#__PURE__*/React.createElement("span", {
     className: "rp-respond"
   }, "Respond")), /*#__PURE__*/React.createElement("div", {
     className: "apph-card"
@@ -431,7 +437,7 @@ function AppReplacementPhone(_ref2) {
     className: "h"
   }, /*#__PURE__*/React.createElement("strong", null, "Rostas"), /*#__PURE__*/React.createElement("span", null, "now")), /*#__PURE__*/React.createElement("div", {
     className: "b"
-  }, "Can you cover ", role, " on ", date, "?"))), declined && /*#__PURE__*/React.createElement("div", {
+  }, "Can you cover ", role, " on ", date, "?"))), declined && !answered && /*#__PURE__*/React.createElement("div", {
     className: "mapp-dim rp-dim"
   }, /*#__PURE__*/React.createElement("div", {
     className: "apph-sheet"
@@ -440,7 +446,7 @@ function AppReplacementPhone(_ref2) {
   }, "Can you help?"), /*#__PURE__*/React.createElement("div", {
     className: "q"
   }, "Can you cover ", role, " on ", date, "?"), /*#__PURE__*/React.createElement("div", {
-    className: "apph-btn apph-btn--yes"
+    className: "apph-btn apph-btn--yes rp-unchosen"
   }, "Yes, I can help"), /*#__PURE__*/React.createElement("div", {
     className: "apph-btn apph-btn--no pressed"
   }, "Sorry, I can't"), /*#__PURE__*/React.createElement("div", {
