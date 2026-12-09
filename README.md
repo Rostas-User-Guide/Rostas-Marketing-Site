@@ -40,6 +40,22 @@ below does the rest. The Claude Design "Tweaks" panel was taken out of the
 page on 3 Nov: it rewrote the hero headline, intro and main buttons from
 its own saved settings on every load, so HTML edits to them never showed.
 
+The interactive demos (PhoneFrame, the role, availability and replacement
+demos, the board demo) are not in the extracted page: they are text/babel
+scripts packed in the export's manifest and loaded by id. On any machine
+with Node, `scripts/bundle_script.js` gets one out and puts it back
+(9 Dec 2026):
+
+```bash
+node scripts/bundle_script.js list raw-export.html
+node scripts/bundle_script.js get raw-export.html <id> demo.jsx
+# edit demo.jsx
+node scripts/bundle_script.js put raw-export.html <id> demo.jsx
+```
+
+To see the whole page with its pictures and demos before pushing, serve the
+repo folder with any static server and open `/raw-export.html`.
+
 Every beta link (top ribbon, menu button, hero, pricing card, final call
 to action, footer) carries `data-rostas-beta`, which makes the checkout
 script open the beta message. The message links to the beta form
