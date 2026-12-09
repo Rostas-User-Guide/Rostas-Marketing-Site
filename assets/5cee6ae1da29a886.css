@@ -1984,7 +1984,29 @@ footer.foot {
 .demo-block.demo-block--wide .demo-points li { margin-bottom: 0; }
 .demo-block.demo-block--wide .demo-stage { order: 2; min-height: 0; }
 .demo-block.demo-block--wide .chain-stage { display: grid; grid-template-columns: 470px 260px 260px; gap: 40px; justify-content: center; align-items: start; padding-bottom: 44px; }
-.demo-block.demo-block--wide .chain-phones { display: contents; }
+/* 9 Dec 2026: each screen is a column with its steps written directly above it.
+   The caption slots share one height so the three screens still line up. */
+.demo-block.demo-block--wide .chain-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.demo-block.demo-block--wide .chain-col--board { width: 470px; max-width: 100%; }
+.demo-block.demo-block--wide .chain-col--jamie, .demo-block.demo-block--wide .chain-col--priya { width: 260px; }
+.chain-cap-slot { box-sizing: border-box; width: 100%; min-height: 112px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 16px; }
+.chain-cap {
+  box-sizing: border-box; width: 100%; padding: 10px 12px; background: #fff;
+  border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: 4px 10px 10px 4px;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.chain-cap.is-active { background: var(--gold-pale); border-color: #f0e3c4; border-left-color: var(--gold); box-shadow: 0 4px 14px rgba(26, 46, 74, 0.08); }
+.chain-cap.is-empty { display: none; }
+.chain-cap .chain-log { margin: 0; min-height: 0; gap: 5px; font-size: 13px; line-height: 1.45; color: var(--navy); }
+.chain-cap .chain-log .entry .material-symbols-rounded { font-size: 16px; margin-top: 1px; flex: none; }
+.chain-cap .chain-log .scoring { background: none; border: 0; padding: 0; border-radius: 0; }
+.chain-cap .chain-log .scoring .pulse { flex: none; margin: 0 4px 0 4px; }
+.chain-cap .chain-reset { margin-top: 10px; color: var(--navy); }
+@media (prefers-reduced-motion: reduce) {
+  .chain-cap { transition: none; }
+  .chain-cap .chain-log .entry { animation: none; opacity: 1; }
+  .chain-cap .chain-log .scoring .pulse { animation: none; }
+}
 /* The coordinator: a slice of the Roster Board in a desktop window */
 .demo-block.demo-block--wide .chain-desk {
   position: relative; box-sizing: border-box; width: 470px; padding: 0; overflow: visible;
@@ -2017,13 +2039,17 @@ footer.foot {
 @keyframes desk-hint-bob { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .chain-desk .chain-tap-hint { animation: none; } }
 .chain-desk .chain-decline-btn { margin-top: 10px; }
-.demo-block.demo-block--wide .chain-desk .chain-log { gap: 4px; margin-top: 12px; min-height: 0; }
 @media (max-width: 960px) {
   .demo-block.demo-block--wide .chain-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; }
+  /* Stacked: a phone appears only when its step comes, so hide its empty column until then. */
+  .demo-block.demo-block--wide .chain-col.is-waiting { display: none; }
   .demo-block.demo-block--wide .demo-points { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .demo-block.demo-block--wide .chain-desk { width: 100%; max-width: 470px; }
+  .demo-block.demo-block--wide .chain-col--board { width: 100%; }
+  .demo-block.demo-block--wide .chain-col--jamie, .demo-block.demo-block--wide .chain-col--priya { width: 100%; max-width: 300px; }
+  .chain-cap-slot { min-height: 0; margin-bottom: 12px; }
   .desk-body { padding: 12px; }
   .desk-grid { grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 4px; }
   .desk-card { padding: 5px 6px; }

@@ -9,13 +9,20 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* ReplacementDemo — auto-playing replacement chain.
    6 Dec 2026: the coordinator clicks Find sub on the Roster Board. Jamie (has the
    app) gets the request on the app's Home and taps Sorry, I can't. Priya (no app)
-   gets a text with a short link, opens the Can you help? page and taps Yes. */
+   gets a text with a short link, opens the Can you help? page and taps Yes.
+   9 Dec 2026: each step is written directly above the screen it describes (the
+   board, Jamie's phone or Priya's phone), and the screen being described is
+   highlighted. On narrow screens, where they stack, the page scrolls to keep
+   that screen in view while the sequence plays; with reduced motion it jumps
+   instead of gliding, and it stops following once the reader scrolls. */
 
 var CHAIN_STAGES = [{
   id: 'idle',
+  screen: null,
   log: []
 }, {
   id: 'scoring',
+  screen: 'board',
   log: [{
     icon: 'search',
     text: 'Scoring available volunteers…',
@@ -23,6 +30,7 @@ var CHAIN_STAGES = [{
   }]
 }, {
   id: 'ask-jamie',
+  screen: 'jamie',
   log: [{
     icon: 'check_circle',
     text: 'Best match: Jamie K.',
@@ -34,6 +42,7 @@ var CHAIN_STAGES = [{
   }]
 }, {
   id: 'jamie-no',
+  screen: 'jamie',
   log: [{
     icon: 'cancel',
     text: 'Jamie can\'t make it. Trying next best match.',
@@ -41,6 +50,7 @@ var CHAIN_STAGES = [{
   }]
 }, {
   id: 'text-priya',
+  screen: 'priya',
   log: [{
     icon: 'send',
     text: 'Priya has no app: text sent with a link…',
@@ -48,20 +58,29 @@ var CHAIN_STAGES = [{
   }]
 }, {
   id: 'priya-page',
+  screen: 'priya',
   log: []
 }, {
   id: 'priya-yes',
+  screen: 'priya',
   log: [{
     icon: 'check_circle',
     text: 'Priya said yes on the page!',
     kind: 'success'
-  }, {
+  }]
+}, {
+  id: 'roster',
+  screen: 'board',
+  log: [{
     icon: 'verified',
     text: 'Roster updated. Confirmation sent.',
     kind: 'success'
   }]
 }];
 var CHAIN_LAST = CHAIN_STAGES.length - 1;
+var CHAIN_PRIYA_YES = 6;
+// When each stage starts, in ms after Find sub is clicked.
+var CHAIN_TIMES = [0, 0, 3000, 7000, 11000, 15000, 19000, 22000];
 var CHAIN_BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
 var CHAIN_BOARD_ROWS = [{
   d: 'Sun 31 May',
@@ -76,6 +95,50 @@ var CHAIN_BOARD_ROWS = [{
   dd: '14 Jun',
   c: ['Hannah Tane', 'Liam Fraser', 'Emma Larsen']
 }];
+
+/* The steps so far for one screen, shown directly above it. */
+function ChainCaption(_ref) {
+  var screen = _ref.screen,
+    stageIdx = _ref.stageIdx,
+    children = _ref.children;
+  var entries = [];
+  var _loop = function _loop(i) {
+    if (CHAIN_STAGES[i].screen === screen) {
+      CHAIN_STAGES[i].log.forEach(function (e) {
+        return entries.push(e.kind === 'scoring' && i < stageIdx ? {
+          icon: 'search',
+          text: 'Scored available volunteers.',
+          kind: ''
+        } : e);
+      });
+    }
+  };
+  for (var i = 1; i <= stageIdx; i++) {
+    _loop(i);
+  }
+  var active = CHAIN_STAGES[stageIdx].screen === screen;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "chain-cap-slot"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "chain-cap" + (active ? " is-active" : "") + (entries.length || children ? "" : " is-empty")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "chain-log",
+    role: "status",
+    "aria-live": "polite"
+  }, entries.map(function (e, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: e.text,
+      className: "entry " + (e.kind || '')
+    }, e.kind === 'scoring' ? /*#__PURE__*/React.createElement("div", {
+      className: "scoring"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "pulse"
+    }), /*#__PURE__*/React.createElement("span", null, e.text)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+      className: "material-symbols-rounded",
+      "aria-hidden": "true"
+    }, e.icon), /*#__PURE__*/React.createElement("span", null, e.text)));
+  })), children));
+}
 function ReplacementDemo() {
   var _React$useState = React.useState(0),
     _React$useState2 = _slicedToArray(_React$useState, 2),
@@ -86,6 +149,12 @@ function ReplacementDemo() {
     running = _React$useState4[0],
     setRunning = _React$useState4[1];
   var timeoutsRef = React.useRef([]);
+  var colRefs = {
+    board: React.useRef(null),
+    jamie: React.useRef(null),
+    priya: React.useRef(null)
+  };
+  var followRef = React.useRef(false);
   function clearTimers() {
     timeoutsRef.current.forEach(function (t) {
       return clearTimeout(t);
@@ -101,39 +170,72 @@ function ReplacementDemo() {
       return clearTimers();
     };
   }, []);
+
+  // Once the reader scrolls for themselves, stop moving the page for them.
+  React.useEffect(function () {
+    function stop() {
+      followRef.current = false;
+    }
+    var opts = {
+      passive: true
+    };
+    window.addEventListener('wheel', stop, opts);
+    window.addEventListener('touchmove', stop, opts);
+    window.addEventListener('keydown', stop);
+    return function () {
+      window.removeEventListener('wheel', stop, opts);
+      window.removeEventListener('touchmove', stop, opts);
+      window.removeEventListener('keydown', stop);
+    };
+  }, []);
+
+  // Where the screens stack (phones), keep the one being described in view.
+  React.useEffect(function () {
+    var screen = CHAIN_STAGES[stageIdx].screen;
+    if (!followRef.current || !screen || !window.matchMedia('(max-width: 960px)').matches) return;
+    var raf = requestAnimationFrame(function () {
+      var el = colRefs[screen].current;
+      if (!el) return;
+      var nav = document.querySelector('nav');
+      var top = nav && getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().bottom : 0;
+      var r = el.getBoundingClientRect();
+      var room = window.innerHeight - top;
+      if (r.top >= top && r.bottom <= window.innerHeight) return; // already in view
+      // Centre it in the room below the menu bar, or show its top if it's taller than that.
+      var y = window.scrollY + r.top - top - Math.max(12, (room - r.height) / 2);
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, y),
+        behavior: still ? 'auto' : 'smooth'
+      });
+    });
+    return function () {
+      return cancelAnimationFrame(raf);
+    };
+  }, [stageIdx]);
   function start() {
     if (running) return;
+    followRef.current = true;
     setRunning(true);
     setStageIdx(1);
+    var _loop2 = function _loop2(i) {
+      schedule(function () {
+        return setStageIdx(i);
+      }, CHAIN_TIMES[i]);
+    };
+    for (var i = 2; i <= CHAIN_LAST; i++) {
+      _loop2(i);
+    }
     schedule(function () {
-      return setStageIdx(2);
-    }, 3000); // ask Jamie in the app
-    schedule(function () {
-      return setStageIdx(3);
-    }, 7000); // Jamie taps Sorry, I can't
-    schedule(function () {
-      return setStageIdx(4);
-    }, 11000); // text to Priya
-    schedule(function () {
-      return setStageIdx(5);
-    }, 15000); // Priya opens the link
-    schedule(function () {
-      return setStageIdx(6);
-    }, 19000); // Priya taps Yes
-    schedule(function () {
-      return setRunning(false);
-    }, 19600);
+      setRunning(false);
+      followRef.current = false;
+    }, CHAIN_TIMES[CHAIN_LAST] + 600);
   }
   function reset() {
     clearTimers();
+    followRef.current = false;
     setStageIdx(0);
     setRunning(false);
-  }
-  var visibleEntries = [];
-  for (var i = 0; i <= stageIdx; i++) {
-    (CHAIN_STAGES[i].log || []).forEach(function (e) {
-      return visibleEntries.push(e);
-    });
   }
 
   // The 7 Jun Welcome team card, in the board's own colours.
@@ -147,7 +249,7 @@ function ReplacementDemo() {
     cellClass = 'is-chain';
     cellName = 'Asking Jamie K.';
     cellMeta = 'Subs chain';
-  } else if (stageIdx === 4 || stageIdx === 5) {
+  } else if (stageIdx >= 4 && stageIdx < CHAIN_LAST) {
     cellClass = 'is-chain';
     cellName = 'Asking Priya R.';
     cellMeta = 'Subs chain';
@@ -155,9 +257,23 @@ function ReplacementDemo() {
     cellClass = 'is-filled is-new';
     cellName = 'Priya R.';
   }
+  var on = CHAIN_STAGES[stageIdx].screen;
   return /*#__PURE__*/React.createElement("div", {
-    className: "chain-stage"
+    className: "chain-stage" + (stageIdx > 0 ? " is-playing" : "")
   }, /*#__PURE__*/React.createElement("div", {
+    className: "chain-col chain-col--board" + (on === 'board' ? " is-on" : ""),
+    ref: colRefs.board
+  }, /*#__PURE__*/React.createElement(ChainCaption, {
+    screen: "board",
+    stageIdx: stageIdx
+  }, stageIdx === CHAIN_LAST && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "chain-reset",
+    onClick: reset
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded",
+    "aria-hidden": "true"
+  }, "restart_alt"), "Play again")), /*#__PURE__*/React.createElement("div", {
     className: "chain-coord chain-desk"
   }, /*#__PURE__*/React.createElement("div", {
     className: "desk-chrome",
@@ -234,30 +350,22 @@ function ReplacementDemo() {
         className: "m"
       }, row.dd));
     }));
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "chain-log"
-  }, visibleEntries.map(function (e, i) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      className: "entry " + (e.kind || '')
-    }, e.kind === 'scoring' ? /*#__PURE__*/React.createElement("div", {
-      className: "scoring"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "pulse"
-    }), /*#__PURE__*/React.createElement("span", null, e.text)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
-      className: "material-symbols-rounded"
-    }, e.icon), /*#__PURE__*/React.createElement("span", null, e.text)));
-  })), stageIdx === CHAIN_LAST && /*#__PURE__*/React.createElement("button", {
-    className: "chain-reset",
-    onClick: reset
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "restart_alt"), "Play again"))), /*#__PURE__*/React.createElement("div", {
-    className: "chain-phones"
-  }, /*#__PURE__*/React.createElement(AppReplacementPhone, {
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: "chain-col chain-col--jamie" + (on === 'jamie' ? " is-on" : "") + (stageIdx < 2 ? " is-waiting" : ""),
+    ref: colRefs.jamie
+  }, /*#__PURE__*/React.createElement(ChainCaption, {
+    screen: "jamie",
+    stageIdx: stageIdx
+  }), /*#__PURE__*/React.createElement(AppReplacementPhone, {
     stageIdx: stageIdx,
     role: "Welcome team",
     date: "Sun 7 Jun"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "chain-col chain-col--priya" + (on === 'priya' ? " is-on" : "") + (stageIdx < 4 ? " is-waiting" : ""),
+    ref: colRefs.priya
+  }, /*#__PURE__*/React.createElement(ChainCaption, {
+    screen: "priya",
+    stageIdx: stageIdx
   }), /*#__PURE__*/React.createElement(TextReplacementPhone, {
     stageIdx: stageIdx,
     role: "Welcome team",
@@ -280,10 +388,10 @@ var CHAIN_APP_BAR = /*#__PURE__*/React.createElement("div", {
 }, "menu")));
 
 /* Jamie has the app: the request arrives on Home, then the Can you help? sheet. */
-function AppReplacementPhone(_ref) {
-  var stageIdx = _ref.stageIdx,
-    role = _ref.role,
-    date = _ref.date;
+function AppReplacementPhone(_ref2) {
+  var stageIdx = _ref2.stageIdx,
+    role = _ref2.role,
+    date = _ref2.date;
   if (stageIdx < 2) return null;
   var declined = stageIdx >= 3;
   return /*#__PURE__*/React.createElement(PhoneFrame, {
@@ -340,10 +448,10 @@ function AppReplacementPhone(_ref) {
 }
 
 /* Priya has no app: a text with a short link, which opens the Can you help? page. */
-function TextReplacementPhone(_ref2) {
-  var stageIdx = _ref2.stageIdx,
-    role = _ref2.role,
-    date = _ref2.date;
+function TextReplacementPhone(_ref3) {
+  var stageIdx = _ref3.stageIdx,
+    role = _ref3.role,
+    date = _ref3.date;
   if (stageIdx < 4) return null;
   if (stageIdx === 4) {
     return /*#__PURE__*/React.createElement(PhoneFrame, {
@@ -377,7 +485,7 @@ function TextReplacementPhone(_ref2) {
       className: "material-symbols-rounded"
     }, "touch_app"), "Priya taps the link")));
   }
-  var yes = stageIdx >= CHAIN_LAST;
+  var yes = stageIdx >= CHAIN_PRIYA_YES;
   return /*#__PURE__*/React.createElement(PhoneFrame, {
     sm: true,
     label: "Volunteer \xB7 Priya \xB7 link"

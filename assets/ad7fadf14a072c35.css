@@ -845,7 +845,7 @@
 @media (max-width: 620px) {
   .phone-frame { width: 280px; height: 580px; padding: 11px; }
   .phone-frame.sm { width: 230px; height: 470px; }
-  .chain-phones .phone-frame.sm { width: 210px; height: 430px; }
+  .chain-col .phone-frame.sm { width: 210px; height: 430px; }
   .mini-board-grid { grid-template-columns: 50px 1fr 1fr 1fr 1fr; }
 }
 
