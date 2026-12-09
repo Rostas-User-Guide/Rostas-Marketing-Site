@@ -34,7 +34,7 @@
 <main class="legal">
   <div class="eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="legal-meta">Last updated: 7 December 2026</p>
+  <p class="legal-meta">Last updated: 9 December 2026</p>
 
   <ol class="legal-toc">
     <li><a href="#s1">Who we are</a></li>
@@ -95,7 +95,7 @@
     <tbody>
       <tr><td data-label="What">A volunteer's mobile number and the text of a message</td><td data-label="When">Each time Rostas sends a text through our text service</td><td data-label="What we keep">Nothing. We pass it to the phone carrier and do not store the number or the message. We keep only the count of texts used.</td></tr>
       <tr><td data-label="What">The title and wording of an app notification, and the volunteer's ID number</td><td data-label="When">Each time Rostas sends an app notification</td><td data-label="What we keep">Nothing after it is sent.</td></tr>
-      <tr><td data-label="What">App notification details for each phone: a technical address and keys issued by the phone's browser, phone type, browser description, volunteer ID number, your licence key, and the dates first and last seen</td><td data-label="When">When a volunteer turns notifications on</td><td data-label="What we keep">Kept until the volunteer turns notifications off, or 90 days after the app was last opened.</td></tr>
+      <tr><td data-label="What">App notification details for each phone. For the app installed from a link: a technical address and keys issued by the phone's browser, phone type and browser description. For the app from Google Play or the App Store: a notification ID issued by Google's Firebase service, and whether the phone is Android or iPhone. In both cases also the volunteer ID number, your licence key, and the dates first and last seen</td><td data-label="When">When a volunteer turns notifications on</td><td data-label="What we keep">Kept until the volunteer turns notifications off, or 90 days after the app was last opened.</td></tr>
       <tr><td data-label="What">Short links (the rostas.app/r links in texts): the address the link leads to, how many times it was opened and when it was last opened</td><td data-label="When">Each time Rostas creates a link</td><td data-label="What we keep">Kept for 12 months after Rostas last sent the link, then deleted.</td></tr>
       <tr><td data-label="What">A volunteer's profile photo, if they choose to add one in the app: a small square picture, with your organisation's licence key, the volunteer's ID number and the date it was added</td><td data-label="When">When the volunteer adds or changes their photo</td><td data-label="What we keep">The current photo only; adding a new one deletes the old one. It is kept until the volunteer removes it in the app's Settings or a coordinator removes it. See <a href="#s9">section 9</a>.</td></tr>
     </tbody>
@@ -110,12 +110,22 @@
   </ul>
 
   <h2 id="s6">6. The Rostas app</h2>
-  <p>The app is optional. It installs from a personal link, with no password and no app store account.</p>
+  <p>The app is optional, and there are two ways to get it. Both need no password and no Rostas account.</p>
+  <ul>
+    <li><strong>From a personal link.</strong> The volunteer opens the link their coordinator sent and adds the app to their home screen. No app store account is needed.</li>
+    <li><strong>From Google Play</strong> (and later the Apple App Store). The volunteer installs the Rostas app from the store, then signs in by pasting their personal link into it. Google or Apple handles the download and updates under the volunteer's own store account and the store's own privacy policy; we do not receive the volunteer's store account details.</li>
+  </ul>
+  <p>Both versions show the same screens. In both:</p>
   <ul>
     <li>On the phone, the app stores the volunteer's name, the organisation's name, the details that keep them signed in, and a history of notifications received.</li>
     <li>A volunteer can choose to add a profile photo in the app's Settings, so coordinators can see who is who. The app sends us only a small square copy of the one picture they choose, and only if they add one. The photo is shown at a web address that cannot be guessed, so anyone who has that exact address can see it, much like a link. <a href="#s5">Section 5</a> says what we keep.</li>
     <li>The app does not collect location, contacts or anything else from the phone.</li>
-    <li>Notifications are delivered by the phone maker's notification service (Google for Android and Chrome, Apple for iPhone and iPad). The content is encrypted in transit so those services cannot read it.</li>
+    <li>Notifications are delivered by the phone maker's notification service (Google for Android and Chrome, Apple for iPhone and iPad). Connections are encrypted in both versions, but there is one difference:
+      <ul>
+        <li>In the app installed from a link, the notification's title and wording are also encrypted so that only the phone can read them. Google and Apple cannot read them.</li>
+        <li>In the app from Google Play or the App Store, notifications go through Google's Firebase Cloud Messaging (and, for iPhones, on to Apple). Google can see the notification's title and wording while delivering it, under its terms as our service provider.</li>
+      </ul>
+    </li>
     <li>A volunteer can turn notifications off, or remove the app, from the app's Settings at any time.</li>
   </ul>
 
@@ -132,7 +142,8 @@
       <tr><td data-label="Company">Anthropic</td><td data-label="What they do for us">Reads past rosters with AI (Claude) when you start a new roster from one</td><td data-label="Where">United States</td></tr>
       <tr><td data-label="Company">OpenAI</td><td data-label="What they do for us">Matches names in the older AI roster import, only if your organisation adds its own OpenAI key</td><td data-label="Where">United States</td></tr>
       <tr><td data-label="Company">Planning Center</td><td data-label="What they do for us">Supplies your volunteer list, only if your organisation connects Planning Center</td><td data-label="Where">United States</td></tr>
-      <tr><td data-label="Company">Google and Apple notification services</td><td data-label="What they do for us">Deliver app notifications</td><td data-label="Where">Worldwide</td></tr>
+      <tr><td data-label="Company">Google (Firebase Cloud Messaging) and Apple notification services</td><td data-label="What they do for us">Deliver app notifications. In the store app, Google's Firebase Cloud Messaging carries each notification and issues the notification ID for each phone</td><td data-label="Where">Worldwide</td></tr>
+      <tr><td data-label="Company">Google (Google Play) and Apple (App Store)</td><td data-label="What they do for us">Distribute the store version of the app and its updates. They do so under the volunteer's own store account and their own privacy policies</td><td data-label="Where">Worldwide</td></tr>
       <tr><td data-label="Company">Porkbun and Google (Gmail)</td><td data-label="What they do for us">Forward and hold email you send to info@rostas.app</td><td data-label="Where">United States</td></tr>
     </tbody>
   </table>
