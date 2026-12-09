@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: url("/assets/3e6f8d18aacd8fb3.woff2") format('woff2');
+  src: url("/assets/444feebbf259ae0e.woff2") format('woff2');
 }
 
 .material-symbols-rounded {
@@ -47,7 +47,7 @@
   -webkit-font-smoothing: antialiased;
 }
 </style>
-<link rel="stylesheet" href="/assets/b1366edd986e160c.css">
+<link rel="stylesheet" href="/assets/9760780c71b9e17d.css">
 <link rel="stylesheet" href="/assets/ad7fadf14a072c35.css">
 <link rel="canonical" href="https://rostas.app/">
 <meta property="og:url" content="https://rostas.app/">
@@ -55,7 +55,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/3e6f8d18aacd8fb3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/444feebbf259ae0e.woff2" as="font" type="font/woff2" crossorigin>
 <style id="readable-colours">
 /* Added by scripts/prerender.py (readable_colours). Do not edit index.html by hand. */
 .eyebrow, .cycle-step .num, .shot-caption .e, .shots-grid--3 .shot-caption .e { color: #8a6d1c; }
@@ -196,6 +196,7 @@
         </div>
         <div class="meta-duration">3 min · MP4 · HD</div>
       </div>
+      <p class="video-rotate-hint"><span class="material-symbols-rounded" aria-hidden="true">screen_rotation</span>The video opens full screen. Turn your phone sideways to see it full size.</p>
     </div>
   </div>
 </section>
@@ -1082,15 +1083,31 @@
   }
 
   // ── Video "play" — swap the still for the real video ─────
+  // 10 Dec 2026: on phones the video is too small to read inside the frame, so it
+  // opens full screen (iPhones do this themselves for a video without playsinline;
+  // elsewhere we ask for full screen) and, where allowed, turns sideways.
   function playVideo() {
     const frame = document.querySelector('.video-frame-inner');
+    const phone = window.matchMedia('(max-width: 760px)').matches;
     frame.style.background = '#000';
     frame.innerHTML = `
-      <video controls autoplay style="width:100%;height:100%;object-fit:contain;background:#000;">
+      <video controls autoplay ${phone ? '' : 'playsinline'} style="width:100%;height:100%;object-fit:contain;background:#000;">
         <source src="https://rostas-user-guide.github.io/Rostas-User-Guide/Introducing_Rostas.mp4" type="video/mp4">
         Your browser does not support video playback.
       </video>
     `;
+    if (!phone) return;
+    const v = frame.querySelector('video');
+    const turn = () => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+    const unturn = () => { if (!document.fullscreenElement) { try { screen.orientation.unlock(); } catch (e) {} } };
+    document.addEventListener('fullscreenchange', unturn);
+    if (v.requestFullscreen) {
+      v.requestFullscreen().then(turn).catch(() => {});
+    } else if (v.webkitRequestFullscreen) {
+      v.webkitRequestFullscreen();
+    } else if (v.webkitEnterFullscreen) {
+      v.addEventListener('loadedmetadata', () => { try { v.webkitEnterFullscreen(); } catch (e) {} }, { once: true });
+    }
   }
 </script>
 
