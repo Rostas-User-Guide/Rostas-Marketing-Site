@@ -7,12 +7,16 @@
   var caption = root.querySelector('.appdemo-caption');
   
   var cur = 0;
+  var tryit = root.querySelector('[data-tryit]');
+  var TRYIT = ['Try it: tap Respond', 'Try it: tap Yes or Sorry', 'Try it: tap Can’t make it', 'Try it: tap a date to change it'];
+  root.querySelector('.appdemo-phone').addEventListener('click', function(e){ if (e.target.closest('button')) root.classList.add('is-touched'); });
   
   function go(i){
     cur = i;
     steps.forEach(function(s,k){ s.classList.toggle('is-active', k===i); s.querySelector('.appdemo-tab').setAttribute('aria-current', k===i ? 'step' : 'false'); });
     screens.forEach(function(s,k){ s.hidden = k!==i; s.scrollTop = 0; }); notesEl.hidden = true; respModal.hidden = true; if (i===0) screens[0].scrollTop = screens[0].scrollHeight;
     caption.textContent = steps[i].querySelector('.appdemo-side').textContent;
+    tryit.textContent = TRYIT[i];
   }
   steps.forEach(function(s,k){ s.querySelector('.appdemo-tab').addEventListener('click', function(){ go(k); }); });
   requestAnimationFrame(function(){ screens[0].scrollTop = screens[0].scrollHeight; });
