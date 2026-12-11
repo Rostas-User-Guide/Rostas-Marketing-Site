@@ -13,7 +13,8 @@
     "/README",
     "/readme.md",
     "/raw-export",
-    "/raw-export.html"
+    "/raw-export.html",
+    "/api/guide-miss"
   ],
   "exclude": []
 }
