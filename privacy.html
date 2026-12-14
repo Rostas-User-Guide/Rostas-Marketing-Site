@@ -34,7 +34,7 @@
 <main class="legal">
   <div class="eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="legal-meta">Last updated: 14 December 2026</p>
+  <p class="legal-meta">Last updated: 15 December 2026</p>
 
   <ol class="legal-toc">
     <li><a href="#s1">Who we are</a></li>
@@ -85,7 +85,7 @@
     </tbody>
   </table>
   <p>The rostas.app website does not use advertising or analytics cookies. To count visits, the site and the volunteer app at mobile.rostas.app use Cloudflare Web Analytics, which sets no cookies, does not track you across other websites and does not identify you; it records the page you viewed, the site that sent you, and your country, browser and device type. Like most websites, our hosting provider (Cloudflare) records technical details of each visit, such as IP address, for security. The site loads fonts from Google, which means Google receives your IP address when the page loads.</p>
-  <p>When a search in the online Coordinator Guide finds nothing, we record the words that were searched for, so we can improve the guide. We record only those words: not who searched, their IP address or any cookie. We keep them for three months.</p>
+  <p>When a search in the online Coordinator Guide finds nothing, we record the words that were searched for, so we can improve the guide. We record only those words: not who searched, their IP address or any cookie. We keep them for three months. If you choose Ask AI in the guide, see section 5.</p>
 
   <h2 id="s5">5. Information about volunteers</h2>
   <p><strong>Held in your Google account, not by us:</strong> names, mobile numbers, email addresses, roles and role preferences, availability, household and buddy links, how often each person serves, notes, rosters, message history, a record of which devices have the Rostas app, and the address of any profile photo a volunteer has added.</p>
@@ -108,6 +108,7 @@
     <li><strong>Infoodle.</strong> If your organisation connects Infoodle, names, mobile numbers and email addresses are copied from Infoodle into your spreadsheet.</li>
     <li><strong>Planning Center.</strong> If your organisation connects Planning Center, the names, mobile numbers, email addresses and household links of people in your Planning Center roster groups are copied into your spreadsheet. To keep the connection working, our licence system holds your organisation's Planning Center access keys, encrypted. They are deleted when you disconnect Planning Center.</li>
     <li><strong>Reading past rosters with AI.</strong> When you start a new roster from a past one, Rostas reads it on your own spreadsheet first. Only if it can't work out the layout does it ask Claude, an AI from Anthropic, through our licence system. For a pasted table or a Word, Excel or .csv file, the table goes with phone numbers and email addresses removed, and only the positions of dates, roles and names come back. For a photo or PDF of a printed roster, the picture itself is sent, including the names in it, so that Claude can copy the table out; phone numbers and email addresses are removed from what comes back. Your volunteer list is never sent. Anthropic does not use this information to train its AI.</li>
+    <li><strong>Ask AI in the Coordinator Guide.</strong> If you choose Ask AI, your question is sent through our own service on Cloudflare to Claude, an AI from Anthropic, which answers from the guide. Email addresses and phone numbers are removed first, but please don't include anyone's name. Nothing from your roster, spreadsheet or volunteer list is sent. Your IP address is used only to limit how many questions come in each minute; we don't store it with your question or send it to Anthropic. We keep a question only if the guide couldn't answer it, so we can improve the guide, for three months. Anthropic does not use your question to train its AI.</li>
     <li><strong>Older AI roster import.</strong> An older import tool sends the roster you paste in, together with your volunteer names and role names, to OpenAI so the names can be matched. It is switched off unless your organisation adds its own OpenAI key, and it asks for confirmation each time before anything is sent.</li>
   </ul>
 
@@ -141,7 +142,7 @@
       <tr><td data-label="Company">Amazon Web Services</td><td data-label="What they do for us">Delivers texts to other countries, and in New Zealand and Australia if TNZ is unavailable</td><td data-label="Where">Australia (Sydney)</td></tr>
       <tr><td data-label="Company">Stripe</td><td data-label="What they do for us">Takes payments</td><td data-label="Where">United States and elsewhere</td></tr>
       <tr><td data-label="Company">Resend</td><td data-label="What they do for us">Sends licence and account emails from noreply@rostas.app</td><td data-label="Where">United States</td></tr>
-      <tr><td data-label="Company">Anthropic</td><td data-label="What they do for us">Reads past rosters with AI (Claude) when you start a new roster from one</td><td data-label="Where">United States</td></tr>
+      <tr><td data-label="Company">Anthropic</td><td data-label="What they do for us">Reads past rosters with AI (Claude) when you start a new roster from one, and answers Ask AI questions in the Coordinator Guide</td><td data-label="Where">United States</td></tr>
       <tr><td data-label="Company">OpenAI</td><td data-label="What they do for us">Matches names in the older AI roster import, only if your organisation adds its own OpenAI key</td><td data-label="Where">United States</td></tr>
       <tr><td data-label="Company">Planning Center</td><td data-label="What they do for us">Supplies your volunteer list, only if your organisation connects Planning Center</td><td data-label="Where">United States</td></tr>
       <tr><td data-label="Company">Google (Firebase Cloud Messaging) and Apple notification services</td><td data-label="What they do for us">Deliver app notifications. In the store app, Google's Firebase Cloud Messaging carries each notification and issues the notification ID for each phone</td><td data-label="Where">Worldwide</td></tr>
