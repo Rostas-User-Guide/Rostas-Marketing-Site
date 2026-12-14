@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Lost your Rostas licence key?</title>
-<meta name="description" content="Enter the email address your church used to sign up for Rostas and we'll send your licence key to it.">
+<meta name="description" content="Enter the email address your organisation used to sign up for Rostas and we'll send your licence key to it.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,11 +77,11 @@
   <div id="ask">
     <div class="eyebrow">Licence key</div>
     <h1>Lost your licence key?</h1>
-    <p class="muted">Enter the email address your church used to sign up for Rostas. We'll send the key to it.</p>
+    <p class="muted">Enter the email address your organisation used to sign up for Rostas. We'll send the key to it.</p>
 
     <form id="recover-form" novalidate>
       <label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="office@yourchurch.org.nz" maxlength="254">
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="office@example.org.nz" maxlength="254">
       <button id="go" type="submit">Email me my key</button>
       <div id="msg" class="msg err" role="alert"></div>
     </form>
@@ -94,7 +94,7 @@
     <div class="eyebrow">Licence key</div>
     <h1>Check your inbox</h1>
     <div class="ok" role="status">If <strong id="sent-to"></strong> has a Rostas subscription, the key is on its way. It usually arrives within a minute.</div>
-    <p>Not there? Check your spam folder, or try the other email address your church uses.</p>
+    <p>Not there? Check your spam folder, or try the other email address your organisation uses.</p>
     <p><button type="button" class="link-btn" id="again">Try another email address</button></p>
     <p class="small">Still stuck? Email <a href="mailto:support@rostas.app">support@rostas.app</a> and we'll sort it out.</p>
   </div>
@@ -110,7 +110,7 @@
   var ask = document.getElementById("ask");
   var sent = document.getElementById("sent");
   var MESSAGES = {
-    missing_email: "Please enter the email address your church used to sign up.",
+    missing_email: "Please enter the email address your organisation used to sign up.",
     not_an_email: "That doesn't look like an email address. Check it and try again.",
     rate_limited: "Too many tries from this connection. Please wait an hour, or email support@rostas.app.",
     other: "Something went wrong sending your key. Please try again in a minute, or email support@rostas.app."
