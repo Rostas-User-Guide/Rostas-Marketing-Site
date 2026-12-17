@@ -918,3 +918,23 @@
 .rp-none     .rp-role-state-label { color: #991B1B; }
 .rp-primary  .rp-role-state-label { color: #2D7A4F; }
 .rp-fillable .rp-role-state-label { color: #B45309; }
+
+/* 17 Dec 2026: drawn app phones match the live app (v185): Settings gear, plain card headings, bottom bar */
+.ad-menu .ad-gear { width: 22px; height: 22px; color: #fff; }
+.phone-frame.sm .app-bar .ad-menu .ad-gear { width: 17px; height: 17px; }
+.ad-hcard-top { justify-content: flex-start !important; gap: 10px; }
+.ad-navpill, .ad-hcard .ad-navpill { background: none !important; color: var(--navy); min-width: 0 !important; padding: 0; font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none; border-radius: 4px; }
+.ad-navpill .material-symbols-rounded { display: none; }
+.ad-navpill:hover { background: none; text-decoration: underline; }
+.apph-pill { background: none; color: var(--navy); padding: 0 2px; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.apph-pill .material-symbols-rounded { font-size: 20px; }
+.apph-pill .chev { display: none; }
+.apph-hi { display: none; }
+.appdemo-phone .ad-back { display: none !important; }
+.mock-tabs { display: flex; justify-content: space-around; align-items: center; background: #fff; border-top: 1px solid #e3e8ef; padding: 6px 4px 8px; flex-shrink: 0; }
+.mock-tab { display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: var(--font-sans); font-size: 10px; font-weight: 500; color: #5b6b80; background: none; border: 0; padding: 2px 6px; }
+.mock-tab .material-symbols-rounded { font-size: 22px; }
+.mock-tab.is-on { color: #8a6d1c; font-weight: 700; }
+.mock-tabs--demo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; }
+.appdemo-phone .ad-screen { bottom: 52px; }
+.apph-screen > .mock-tabs { margin-top: auto; }

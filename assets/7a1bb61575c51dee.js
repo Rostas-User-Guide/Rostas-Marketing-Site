@@ -130,9 +130,21 @@ function SmsScreen(_ref) {
   }, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
     className: "ad-menu",
     "aria-hidden": "true"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "menu"))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "ad-gear",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.4",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+  })))), /*#__PURE__*/React.createElement("div", {
     className: "apph-hi"
   }, "Hi Alex"), /*#__PURE__*/React.createElement("div", {
     className: "apph-card"
@@ -140,7 +152,7 @@ function SmsScreen(_ref) {
     className: "apph-pill"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "event_available"), "Roster"), /*#__PURE__*/React.createElement("div", {
+  }, "event_available"), "Rosters"), /*#__PURE__*/React.createElement("div", {
     className: "apph-row"
   }, /*#__PURE__*/React.createElement("strong", null, "Sun, 31 May"), /*#__PURE__*/React.createElement("span", null, "Welcome team"))), /*#__PURE__*/React.createElement("div", {
     className: "apph-card apph-card--tap",
@@ -149,7 +161,7 @@ function SmsScreen(_ref) {
     className: "apph-pill"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "calendar_month"), "Future availability", /*#__PURE__*/React.createElement("span", {
+  }, "calendar_month"), "Away - Sunday", /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded chev"
   }, "chevron_right")), /*#__PURE__*/React.createElement("div", {
     className: "apph-dates"
@@ -168,7 +180,26 @@ function SmsScreen(_ref) {
     className: "sms-tap-hint"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "touch_app"), "Tap here to see how volunteers set their availability"));
+  }, "touch_app"), "Tap here to see how volunteers set their availability"), /*#__PURE__*/React.createElement("div", {
+    className: "mock-tabs",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "mock-tab is-on"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "home"), "Home"), /*#__PURE__*/React.createElement("span", {
+    className: "mock-tab"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "calendar_month"), "Roster"), /*#__PURE__*/React.createElement("span", {
+    className: "mock-tab"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "event_available"), "Away"), /*#__PURE__*/React.createElement("span", {
+    className: "mock-tab"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "campaign"), "Alerts")));
 }
 function PickerScreen(_ref2) {
   var dates = _ref2.dates,
@@ -188,9 +219,21 @@ function PickerScreen(_ref2) {
   }, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
     className: "ad-menu",
     "aria-hidden": "true"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "menu"))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "ad-gear",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.4",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+  })))), /*#__PURE__*/React.createElement("div", {
     className: "app-bar-sub"
   }, "Sunday \xB7 Future availability"), /*#__PURE__*/React.createElement("div", {
     className: "ap-greeting"
