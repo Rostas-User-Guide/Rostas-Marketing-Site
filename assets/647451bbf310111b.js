@@ -52,22 +52,46 @@
 
   var modal = root.querySelector('#ad-screen-3 .ad-modal'), mDate = modal.querySelector('[data-cant-date]'), activeCard = null, opener = null;
   function closeModal(){ modal.hidden = true; if (opener) opener.focus(); }
+  function sheetPart(k){ [].forEach.call(modal.querySelector('.ad-sheet').children, function(c){ c.hidden = (' ' + (c.getAttribute('data-part') || '') + ' ').indexOf(' ' + k + ' ') === -1; }); }
+  var modalScreen = modal.parentNode;
+  new MutationObserver(function(){ if (modal.hidden) { modalScreen.style.overflowY = ''; modal.style.top = modal.style.bottom = ''; } }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+  function pinModal(){ var y = modalScreen.scrollTop; modal.style.top = y + 'px'; modal.style.bottom = (-y) + 'px'; modalScreen.style.overflowY = 'hidden'; }
   root.querySelectorAll('[data-cant]').forEach(function(b){ b.addEventListener('click', function(){
     activeCard = b.closest('.ad-rcard'); opener = b; mDate.textContent = activeCard.getAttribute('data-short'); modal.querySelector('[data-cant-role]').textContent = b.getAttribute('data-role');
-    [].forEach.call(modal.querySelector('.ad-sheet').children, function(c){ c.hidden = c.hasAttribute('data-cant-done'); });
+    modal.querySelector('#ad-cant-h').textContent = 'Can’t make it?'; sheetPart('ask'); pinModal();
     modal.hidden = false; modal.querySelector('[data-cant-yes]').focus();
   }); });
   modal.querySelector('[data-cant-yes]').addEventListener('click', function(){
     var chip = activeCard.querySelector('[data-you]'); chip.classList.add('is-finding'); chip.textContent = 'Finding a replacement…';
     var note = activeCard.querySelector('.ad-note'); note.textContent = 'Thanks for letting us know. We’ll find a replacement.'; note.hidden = false;
     opener.hidden = true; opener = null;
-    [].forEach.call(modal.querySelector('.ad-sheet').children, function(c){ c.hidden = !c.hasAttribute('data-cant-done'); });
+    sheetPart('done');
     var done = modal.querySelector('[data-cant-done]'); done.hidden = false; done.focus();
   });
   modal.querySelector('[data-cant-no]').addEventListener('click', function(){
     var note = activeCard.querySelector('.ad-note'); note.textContent = 'You’re still down for ' + activeCard.getAttribute('data-date') + '.'; note.hidden = false; closeModal();
   });
   modal.querySelector('[data-cant-close]').addEventListener('click', closeModal);
+  var fMate = modal.querySelector('[data-found-mate]'), fOk = modal.querySelector('[data-found-ok]'), fBook = modal.querySelector('[data-found-book]');
+  function foundReady(){ fBook.disabled = !(fMate.value && fOk.checked); }
+  fMate.addEventListener('change', foundReady); fOk.addEventListener('change', foundReady);
+  modal.querySelector('[data-cant-found]').addEventListener('click', function(){
+    modal.querySelector('#ad-cant-h').textContent = 'Who’s covering for you?';
+    modal.querySelector('[data-found-what]').textContent = (opener ? opener.getAttribute('data-role') : '') + ' on ' + activeCard.getAttribute('data-short');
+    fMate.value = ''; fOk.checked = false; foundReady(); sheetPart('found'); fMate.focus();
+  });
+  function backToAsk(){ modal.querySelector('#ad-cant-h').textContent = 'Can’t make it?'; sheetPart('ask'); modal.querySelector('[data-cant-found]').focus(); }
+  modal.querySelector('[data-found-back]').addEventListener('click', backToAsk);
+  fBook.addEventListener('click', function(){
+    if (fBook.disabled) return; var who = fMate.value, first = who.split(' ')[0];
+    var chip = activeCard.querySelector('[data-you]'); chip.className = 'ad-chip ad-chip--other'; chip.removeAttribute('data-you'); chip.textContent = first;
+    var note = activeCard.querySelector('.ad-note'); note.textContent = first + ' is covering for you. Thanks for sorting it.'; note.hidden = false;
+    opener.hidden = true; opener = null;
+    modal.querySelector('[data-found-msg]').innerHTML = '<b>' + who + '</b> is now rostered for ' + modal.querySelector('[data-found-what]').textContent + ', and we’ve let them know.';
+    modal.querySelector('#ad-cant-h').textContent = 'Can’t make it?';
+    sheetPart('founddone'); var d = modal.querySelector('[data-part="founddone"]'); d.focus();
+  });
+  modal.querySelector('[data-found-ok-done]').addEventListener('click', function(){ modal.hidden = true; var n = activeCard && activeCard.querySelector('.ad-note'); if (n) { n.setAttribute('tabindex','-1'); n.focus(); } });
   modal.querySelector('[data-cant-ok]').addEventListener('click', function(){ modal.hidden = true; var n = activeCard && activeCard.querySelector('.ad-note'); if (n) { n.setAttribute('tabindex','-1'); n.focus(); } });
   modal.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
 

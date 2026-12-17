@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: url("/assets/521c000be4e4fc1e.woff2") format('woff2');
+  src: url("/assets/c018364ff5aa21b5.woff2") format('woff2');
 }
 
 .material-symbols-rounded {
@@ -48,14 +48,14 @@
 }
 </style>
 <link rel="stylesheet" href="/assets/74dcfeda95b890c8.css">
-<link rel="stylesheet" href="/assets/274e846bdb3d4852.css">
+<link rel="stylesheet" href="/assets/361659158a12e80d.css">
 <link rel="canonical" href="https://rostas.app/">
 <meta property="og:url" content="https://rostas.app/">
 <meta property="og:image" content="https://rostas.app/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/521c000be4e4fc1e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/c018364ff5aa21b5.woff2" as="font" type="font/woff2" crossorigin>
 <style id="readable-colours">
 /* Added by scripts/prerender.py (readable_colours). Do not edit index.html by hand. */
 .eyebrow, .cycle-step .num, .shot-caption .e, .shots-grid--3 .shot-caption .e { color: #8a6d1c; }
@@ -345,11 +345,21 @@
             </div>
             <div class="ad-modal" hidden="">
               <div class="ad-sheet" role="dialog" aria-modal="true" aria-labelledby="ad-cant-h">
-                <div class="ad-sheet-h"><h4 class="ad-h" id="ad-cant-h">Can’t make it?</h4><button type="button" class="ad-x" data-cant-close="" aria-label="Close">×</button></div>
-                <p>Are you sure you can’t make <b data-cant-role="">Welcome</b> on <b data-cant-date="">Sun 18 Oct</b>? We’ll ask someone else to cover for you.</p>
-                <button type="button" class="ad-btn ad-btn--red" data-cant-yes="">Yes, please find a replacement</button>
-                <button type="button" class="ad-btn ad-btn--greenfill" data-cant-no="">Actually, I can make it</button>
-                <div class="ad-result" data-cant-done="" role="status" tabindex="-1" hidden="">
+                <div class="ad-sheet-h" data-part="ask found"><h4 class="ad-h" id="ad-cant-h">Can’t make it?</h4><button type="button" class="ad-x" data-cant-close="" aria-label="Close">×</button></div>
+                <p data-part="ask">Are you sure you can’t make <b data-cant-role="">Welcome</b> on <b data-cant-date="">Sun 18 Oct</b>? We’ll ask someone else to cover for you.</p>
+                <button type="button" class="ad-btn ad-btn--red" data-part="ask" data-cant-yes="">Yes, please find a replacement</button>
+                <button type="button" class="ad-btn ad-btn--goldfill" data-part="ask" data-cant-found="">I’ve found a replacement</button>
+                <button type="button" class="ad-btn ad-btn--greenfill" data-part="ask" data-cant-no="">Actually, I can make it</button>
+                <p data-part="found" hidden="">Choose the person who has agreed to do <b data-found-what="">Welcome on Sun 18 Oct</b>. We’ll book them in and let them know.</p>
+                <div class="ad-found-form" data-part="found" hidden=""><label class="ad-found-label" for="ad-found-mate">Who’s covering</label><select class="ad-found-select" id="ad-found-mate" data-found-mate=""><option value="">Choose a name…</option><option>Hannah Tane</option><option>Liam Fraser</option><option>Grace Hohepa</option></select><p class="ad-found-small">Only people who do this role and are free that day are listed.</p><label class="ad-found-check"><input type="checkbox" data-found-ok=""><span>I’ve checked with them and they’ve said yes</span></label></div>
+                <button type="button" class="ad-btn ad-btn--greenfill" data-part="found" data-found-book="" disabled="" hidden="">Book them in</button>
+                <button type="button" class="ad-btn ad-btn--outline" data-part="found" data-found-back="" hidden="">Back</button>
+                <div class="ad-result" data-part="founddone" role="status" tabindex="-1" hidden="">
+                  <span class="ad-tick" aria-hidden="true"><span class="material-symbols-rounded">check</span></span>
+                  <p class="ad-result-msg"><b>All sorted, thank you!</b><br><span data-found-msg=""></span></p>
+                  <button type="button" class="ad-btn ad-btn--navy" data-found-ok-done="">Done</button>
+                </div>
+                <div class="ad-result" data-part="done" data-cant-done="" role="status" tabindex="-1" hidden="">
                   <span class="ad-tick" aria-hidden="true"><span class="material-symbols-rounded">check</span></span>
                   <p class="ad-result-msg">All good. Thanks for letting us know.<br>We’ll find a replacement.</p>
                   <button type="button" class="ad-btn ad-btn--navy" data-cant-ok="">Done</button>
@@ -1131,7 +1141,7 @@
 
 
 
-<script src="/assets/85023cfc52ccd7e7.js" defer></script>
+<script src="/assets/647451bbf310111b.js" defer></script>
 
 
 
