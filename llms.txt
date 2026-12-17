@@ -10,9 +10,9 @@
 - Builds a roster that honours those limits and spreads the load fairly
 - When someone declines, asks the next eligible person one at a time, by app
   notification or text, until someone accepts, then tells the coordinator
-- Volunteer app at mobile.rostas.app: installs from a link on Android and
-  iPhone, no app store and no password. Volunteers without it get emails and
-  texts with a link
+- Volunteer app: on Google Play for Android, and added to the Home Screen
+  from a link on iPhone (App Store version coming). No password. Volunteers
+  without it get emails and texts with a link
 - Roster Board for coordinators: the whole season on one screen
 - Messaging: send any group of volunteers a message (by app, email or text,
   once each), ask for a thumbs up or down, or send a poll to find a date that
