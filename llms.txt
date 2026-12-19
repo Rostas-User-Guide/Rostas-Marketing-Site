@@ -14,13 +14,16 @@
   from a link on iPhone (App Store version coming). No password. Volunteers
   without it get emails and texts with a link
 - Roster Board for coordinators: the whole season on one screen
+- Daily rosters for shops and food banks open several days a week: choose
+  the days you're open, each volunteer's usual days and how many days a
+  week they'll do; the Roster Board shows a Daily roster as a calendar
 - Messaging: send any group of volunteers a message (by app, email or text,
   once each), ask for a thumbs up or down, or send a poll to find a date that
   suits everyone. Answers come back to one Replies box
 
 ## Who it's for
-Churches first. Also sports clubs, community meals, school PTAs and other
-groups running recurring volunteer rosters.
+Churches first. Also sports clubs, community meals, op shops, food banks,
+school PTAs and other groups running recurring volunteer rosters.
 
 ## How it runs
 Rostas runs in a Google Sheet in the organisation's own Google account. The
@@ -56,3 +59,4 @@ Rostas is a sole trader business in New Zealand (Guy Pilkinton trading as Rostas
 - How to set up a sports club volunteer roster: https://rostas.app/guides/sports-club-roster
 - Rostering volunteers for a marae hui or tangihanga: https://rostas.app/guides/marae-volunteer-roster
 - Church roster software in NZ and Australia, options compared: https://rostas.app/guides/church-roster-software
+- How to roster volunteers for an op shop or food bank: https://rostas.app/guides/volunteer-shop-roster

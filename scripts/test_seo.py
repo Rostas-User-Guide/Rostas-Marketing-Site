@@ -295,7 +295,8 @@ class StaticFiles(unittest.TestCase):
                  "guides/no-show-replacement-guide.html", "guides/church-volunteer-roster.html",
                  "guides/volunteer-reminder-templates.html", "guides/prevent-volunteer-burnout.html",
                  "guides/recruiting-volunteers.html", "guides/working-bee-event-roster.html",
-                 "guides/sports-club-roster.html", "guides/marae-volunteer-roster.html"]
+                 "guides/sports-club-roster.html", "guides/marae-volunteer-roster.html",
+                 "guides/volunteer-shop-roster.html"]
         for name in pages:
             self.assertIn('href="/favicon.ico"', open(os.path.join(ROOT, name),
                                                       encoding="utf-8").read(), name)
@@ -307,7 +308,7 @@ class Guides(unittest.TestCase):
     (23 Oct 2026: three new guides; 22 Oct evening: three more; 5 Nov: marae)."""
     NEW = ("church-volunteer-roster", "volunteer-reminder-templates", "prevent-volunteer-burnout",
            "recruiting-volunteers", "working-bee-event-roster", "sports-club-roster",
-           "marae-volunteer-roster")
+           "marae-volunteer-roster", "volunteer-shop-roster")
 
     @classmethod
     def setUpClass(cls):
