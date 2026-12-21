@@ -17,12 +17,23 @@
     screens.forEach(function(s,k){ s.hidden = k!==i; s.scrollTop = 0; }); notesEl.hidden = true; respModal.hidden = true; if (i===0) screens[0].scrollTop = screens[0].scrollHeight;
     caption.textContent = steps[i].querySelector('.appdemo-side').textContent;
     tryit.textContent = TRYIT[i];
-    if (typeof markTab === 'function') markTab(['home','alerts','roster','away'][i]);
+    if (typeof markTab === 'function') markTab(['home','alerts','roster','away'][i]); showSub('');
   }
   steps.forEach(function(s,k){ s.querySelector('.appdemo-tab').addEventListener('click', function(){ go(k); }); });
   requestAnimationFrame(function(){ screens[0].scrollTop = screens[0].scrollHeight; });
   window.addEventListener('load', function(){ if (cur===0) screens[0].scrollTop = screens[0].scrollHeight; });
   root.querySelector('[data-next]').addEventListener('click', function(){ go((cur+1)%4); });
+  var TABCAP = { news: 'News: this week’s news sheet, in the same app as the roster.', casts: 'Casts: Sunday messages to listen to again, any time.' };
+  function showSub(k){ ['news','casts'].forEach(function(n){ var s = root.querySelector('#ad-screen-' + n); s.hidden = n !== k; s.scrollTop = 0; }); }
+  function openSub(k){
+    go(0); cur = -1; screens[0].hidden = true; showSub(k); markTab(k);
+    steps.forEach(function(s){ s.classList.remove('is-active'); s.querySelector('.appdemo-tab').setAttribute('aria-current','false'); });
+    caption.textContent = TABCAP[k]; tryit.textContent = 'Try it: tap the icons along the bottom';
+  }
+  root.querySelectorAll('[data-play]').forEach(function(b){ b.addEventListener('click', function(){
+    var on = !b.classList.contains('is-playing');
+    root.querySelectorAll('[data-play]').forEach(function(o){ var y = on && o === b; o.classList.toggle('is-playing', y); o.querySelector('[data-play-word]').textContent = y ? 'Playing' : 'Play'; });
+  }); });
   function showHome(){ go(0); var f = screens[0].querySelector('.ad-navpill'); if (f) f.focus(); }
   function openCant(date){ go(2); var b = root.querySelector('.ad-rcard[data-date="'+date+'"] [data-cant]'); if (b && !b.hidden) b.click(); }
   root.querySelector('[data-home-notes]').addEventListener('click', function(){ go(0); screens[0].hidden = true; notesEl.hidden = false; markTab('alerts'); notesEl.scrollTop = 0; notesEl.querySelector('.ad-back').focus(); });
@@ -38,7 +49,7 @@
   root.querySelectorAll('[data-home]').forEach(function(b){ b.addEventListener('click', showHome); });
   var mockTabs = [].slice.call(root.querySelectorAll('[data-mock-tab]'));
   function markTab(k){ mockTabs.forEach(function(t){ var on = t.getAttribute('data-mock-tab')===k; t.classList.toggle('is-on', on); if (on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); }); }
-  mockTabs.forEach(function(t){ t.addEventListener('click', function(){ var k = t.getAttribute('data-mock-tab'); if (k==='home') showHome(); else if (k==='roster') go(2); else if (k==='away') go(3); else root.querySelector('[data-home-notes]').click(); markTab(k); }); });
+  mockTabs.forEach(function(t){ t.addEventListener('click', function(){ var k = t.getAttribute('data-mock-tab'); if (k==='news' || k==='casts') openSub(k); else if (k==='roster') go(2); else if (k==='away') go(3); else root.querySelector('[data-home-notes]').click(); markTab(k); }); });
   root.querySelectorAll('[data-home-go]').forEach(function(b){ b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-home-go'),10)); }); });
   root.querySelectorAll('[data-home-cant]').forEach(function(b){ b.addEventListener('click', function(){ openCant(b.getAttribute('data-home-cant')); }); });
 

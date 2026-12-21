@@ -938,6 +938,29 @@
 .mock-tabs--demo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; }
 .appdemo-phone .ad-screen { bottom: 52px; }
 .apph-screen > .mock-tabs { margin-top: auto; }
+.mock-tabs--demo .mock-tab { flex: 1; min-width: 0; padding: 2px 0; }
+.mock-svg { width: 22px; height: 22px; display: block; }
+.ad-homebtn { position: relative; background: none; border: 0; padding: 0; color: #fff; cursor: pointer; border-radius: 50%; flex-shrink: 0; line-height: 0; }
+.ad-homebtn svg { position: absolute; left: -11px; top: 50%; transform: translateY(-50%); }
+.ad-homebtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.appdemo-phone .ad-h--lg { font-family: var(--font-sans); }
+.appdemo-phone .ad-h--av { font-family: var(--font-sans); font-size: 17px; }
+.appdemo-phone .ad-avkey { gap: 5px; }
+.appdemo-phone .ad-avkey span { border: 1px solid currentColor; border-radius: 999px; padding: 2px 7px; font-size: 11.5px; white-space: nowrap; }
+.appdemo-phone .ad-avkey .g { background: #e8f4ed; } .appdemo-phone .ad-avkey .a { background: #fdf2cf; } .appdemo-phone .ad-avkey .r { background: #fdeaea; }
+.ad-news { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; padding-bottom: 12px; }
+.ad-news-top { background: var(--navy); color: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.ad-news-top b { font-size: 18px; }
+.ad-news h4 { margin: 12px 14px 2px; font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--navy); }
+.ad-news p { margin: 0 14px; font-size: 14px; line-height: 1.45; color: var(--text); }
+.ad-cast { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+.ad-cast b { font-size: 15.5px; color: var(--navy); }
+.ad-cast > span, .ad-cast div > span { font-size: 12.5px; color: #4a5a6e; }
+.ad-cast div { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.ad-play { display: inline-flex; align-items: center; gap: 3px; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: 6px 14px 6px 9px; font-family: var(--font-sans); font-size: 14px; font-weight: 700; cursor: pointer; }
+.ad-play .material-symbols-rounded { font-size: 20px; }
+.ad-play.is-playing { background: var(--green); }
+.ad-play:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* 17 Dec 2026: "I've found a replacement" in the Try it demo, as in the app */
 .ad-btn--goldfill { background: #8a6d1c; color: #fff; border: 1.5px solid #8a6d1c; }

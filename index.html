@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Plain HTML made by scripts/prerender.py from raw-export.html. Do not edit by hand. -->
-<html lang="en"><head><script>window.__resources = {"boardImg":"/assets/c47cce395f1da70b.webp","rmark":"/assets/c3e8ea39b5c85c18.webp","avatar":"/assets/216bdd7ff5955677.webp"};</script>
+<html lang="en"><head><script>window.__resources = {"boardImg":"/assets/f448594555a2f5bc.webp","rmark":"/assets/c3e8ea39b5c85c18.webp","avatar":"/assets/216bdd7ff5955677.webp"};</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rostas — Church Volunteer Roster Software for NZ &amp; Australia</title>
@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: url("/assets/792cdb4650e93bca.woff2") format('woff2');
+  src: url("/assets/e8d8b71024f37a8c.woff2") format('woff2');
 }
 
 .material-symbols-rounded {
@@ -47,15 +47,15 @@
   -webkit-font-smoothing: antialiased;
 }
 </style>
-<link rel="stylesheet" href="/assets/74dcfeda95b890c8.css">
-<link rel="stylesheet" href="/assets/fdee14bb39e2bbe0.css">
+<link rel="stylesheet" href="/assets/c6bb1ccf04a93452.css">
+<link rel="stylesheet" href="/assets/a2e0456a90f252c1.css">
 <link rel="canonical" href="https://rostas.app/">
 <meta property="og:url" content="https://rostas.app/">
 <meta property="og:image" content="https://rostas.app/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/792cdb4650e93bca.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/e8d8b71024f37a8c.woff2" as="font" type="font/woff2" crossorigin>
 <style id="readable-colours">
 /* Added by scripts/prerender.py (readable_colours). Do not edit index.html by hand. */
 .eyebrow, .cycle-step .num, .shot-caption .e, .shots-grid--3 .shot-caption .e { color: #8a6d1c; }
@@ -138,7 +138,7 @@
 
     <div class="hero-vis">
       <div class="hero-vis-frame">
-        <img src="/assets/c47cce395f1da70b.webp" alt="The Rostas Roster Board showing a full season view with colour-coded roles and volunteers" width="1912" height="1022" srcset="/assets/548835f5997e035c.webp 800w, /assets/c47cce395f1da70b.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async">
+        <img src="/assets/f448594555a2f5bc.webp" alt="The Rostas Roster Board showing a full season view with colour-coded roles and volunteers" width="1912" height="1022" srcset="/assets/8b60698be6c113a5.webp 800w, /assets/f448594555a2f5bc.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async">
       </div>
       <div class="hero-vis-tag hero-vis-tag-1">
         <span class="dot"><span class="material-symbols-rounded">grid_view</span></span>
@@ -148,11 +148,39 @@
         <span class="dot"><span class="material-symbols-rounded">favorite</span></span>
         Rostered together
       </div>
-      <img src="/assets/a0d70f8ecf7ce201.webp" alt="The Rostas app on a volunteer's phone: their notifications, their next rostered dates and their availability" class="hero-phone" width="420" height="858" decoding="async">
+      <div class="hero-phone" id="hero-phone" role="group" aria-label="The Rostas app: tap the icons along the bottom">
+        <img src="/assets/6738f4e0662f7f6c.webp" alt="The Rostas app on a volunteer's phone: their notifications, their next rostered dates and their availability" aria-live="polite" width="420" height="858" decoding="async">
+        <button type="button" class="hp-home" data-hp="home" aria-label="Home"></button>
+        <div class="hp-bar"><button type="button" data-hp="alerts" aria-label="Alerts"></button><button type="button" data-hp="roster" aria-label="Roster"></button><button type="button" data-hp="away" aria-label="Away"></button><button type="button" data-hp="news" aria-label="News"></button><button type="button" data-hp="casts" aria-label="Casts"></button></div>
+      </div>
     </div>
   </div>
 </header>
 
+<!-- The top phone's other screens (22 Dec 2026): real app screens, fetched only when someone taps its bar. Its script follows. -->
+<div id="hero-shots" hidden="">
+  <img data-shot="home" src="/assets/6738f4e0662f7f6c.webp" alt="The Rostas app on a volunteer's phone: their notifications, their next rostered dates and their availability" width="420" height="858" decoding="async" loading="lazy">
+  <img data-shot="alerts" src="/assets/4e2f1352be91ff66.webp" alt="The notifications screen in the Rostas app: a request to cover Barista Coffee, with a Respond button" width="420" height="858" decoding="async" loading="lazy">
+  <img data-shot="roster" src="/assets/6072d43884df589a.webp" alt="The roster screen in the Rostas app: the next date, who is on each role, and a Can’t make it button" width="420" height="858" decoding="async" loading="lazy">
+  <img data-shot="away" src="/assets/f86705121c363a90.webp" alt="The availability screen in the Rostas app: a card for each Sunday, marked available, unsure or unavailable" width="420" height="858" decoding="async" loading="lazy">
+  <img data-shot="news" src="/assets/2b5b9b7485791cd4.webp" alt="The news screen in the Rostas app: this week’s news sheet" width="420" height="858" decoding="async" loading="lazy">
+  <img data-shot="casts" src="/assets/ac203035d8750da3.webp" alt="The podcasts screen in the Rostas app: Sunday messages, each with a Play button" width="420" height="858" decoding="async" loading="lazy">
+</div>
+
+<script>
+/* The phone at the top of the page: each icon on its bottom bar shows that screen of the app; its photo goes Home. */
+(function(){
+  var ph = document.getElementById('hero-phone'), box = document.getElementById('hero-shots'); if (!ph || !box) return;
+  var img = ph.querySelector('img'), got = false;
+  function shot(k){ return box.querySelector('[data-shot="' + k + '"]'); }
+  function fetchAll(){ if (got) return; got = true; [].forEach.call(box.querySelectorAll('img'), function(s){ new Image().src = s.src; }); }
+  ph.addEventListener('pointerenter', fetchAll); ph.addEventListener('focusin', fetchAll);
+  [].forEach.call(ph.querySelectorAll('[data-hp]'), function(b){ b.addEventListener('click', function(){
+    var s = shot(b.getAttribute('data-hp')); img.removeAttribute('srcset'); img.src = s.src; img.alt = s.alt;
+    [].forEach.call(ph.querySelectorAll('.hp-bar button'), function(o){ if (o === b) o.setAttribute('aria-current','page'); else o.removeAttribute('aria-current'); });
+  }); });
+})();
+</script>
 <!-- ═══════════ APP STRIP (3 Nov 2026) ═══════════ -->
 <section class="app-strip" aria-label="The Rostas app">
   <div class="container app-strip-grid">
@@ -247,7 +275,7 @@
         <p class="appdemo-caption" aria-live="polite">When someone can’t make it, Rostas asks the next person by app notification first. A notification costs nothing; a text is only sent if the app can’t reach them.</p>
         <p class="appdemo-tryit" aria-live="polite"><span class="material-symbols-rounded" aria-hidden="true">touch_app</span><span data-tryit="">Try it: tap Respond</span></p>
         <div class="appdemo-phone" role="region" aria-label="Rostas app demo">
-          <nav class="mock-tabs mock-tabs--demo" aria-label="App tabs"><button type="button" class="mock-tab is-on" data-mock-tab="home"><span class="material-symbols-rounded" aria-hidden="true">home</span>Home</button><button type="button" class="mock-tab" data-mock-tab="roster"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>Roster</button><button type="button" class="mock-tab" data-mock-tab="away"><span class="material-symbols-rounded" aria-hidden="true">event_available</span>Away</button><button type="button" class="mock-tab" data-mock-tab="alerts"><span class="material-symbols-rounded" aria-hidden="true">campaign</span>Alerts</button></nav>
+          <nav class="mock-tabs mock-tabs--demo" aria-label="App tabs"><button type="button" class="mock-tab" data-mock-tab="alerts"><span class="material-symbols-rounded" aria-hidden="true">campaign</span>Alerts</button><button type="button" class="mock-tab" data-mock-tab="roster"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>Roster</button><button type="button" class="mock-tab" data-mock-tab="away"><svg class="mock-svg" aria-hidden="true" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Z"></path><path d="M388-452l184 184M572-452l-184 184" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"></path></svg>Away</button><button type="button" class="mock-tab" data-mock-tab="news"><span class="material-symbols-rounded" aria-hidden="true">newspaper</span>News</button><button type="button" class="mock-tab" data-mock-tab="casts"><span class="material-symbols-rounded" aria-hidden="true">podcasts</span>Casts</button></nav>
           <div class="ad-screen ad-home" id="ad-screen-1">
             <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
             <div class="ad-body">
@@ -258,7 +286,7 @@
                 <p class="ad-note" data-home-resp-note="" role="status" hidden=""></p>
               </div>
               <div class="ad-hcard">
-                <div class="ad-hcard-top"><span class="material-symbols-rounded ad-hicon" aria-hidden="true">event_available</span><button type="button" class="ad-navpill" data-home-go="2">Rosters<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button></div>
+                <div class="ad-hcard-top"><span class="material-symbols-rounded ad-hicon" aria-hidden="true">calendar_month</span><button type="button" class="ad-navpill" data-home-go="2">Rosters<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button></div>
                 <div class="ad-hrow"><div class="ad-hrow-top"><b>Sun 18 Oct</b><button type="button" class="ad-pill ad-pill--red" data-home-cant="Sunday 18 Oct" aria-label="Can’t make it: Welcome on Sun 18 Oct">Can’t make it</button></div><span>Welcome — Sunday</span></div>
                 <div class="ad-hrow"><div class="ad-hrow-top"><b>Sun 25 Oct</b><button type="button" class="ad-pill ad-pill--red" data-home-cant="Sunday 25 Oct" aria-label="Can’t make it: Sound on Sun 25 Oct">Can’t make it</button></div><span>Sound — Sunday</span></div>
               </div>
@@ -270,7 +298,7 @@
             </div>
           </div>
           <div class="ad-screen ad-subscreen" id="ad-screen-notes" hidden="">
-            <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
             <div class="ad-body">
               <button type="button" class="ad-back" data-home="" aria-label="Back to home" style="align-self:flex-start">← Back</button>
               <span class="ad-eyebrow">Notifications</span>
@@ -279,6 +307,31 @@
                 <div class="ad-ncard"><b>Riverside</b><p>Can you cover Sound on Sun 25 Oct?</p><span>Today · 9:41</span></div>
                 <div class="ad-ncard"><b>Rostas</b><p>Alex asked to swap Welcome on Sun 1 Nov — can you cover?</p><span>4 Oct · 14:25</span></div>
                 <div class="ad-ncard"><b>Riverside</b><p>You’ve been added to Music on Sun 1 Nov</p><span>23 Sept · 14:05</span></div>
+            </div>
+          </div>
+          <div class="ad-screen ad-subscreen" id="ad-screen-news" hidden="">
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-body">
+              <span class="ad-eyebrow">News</span>
+              <h3 class="ad-h ad-h--lg">News sheet</h3>
+              <p class="ad-avsub">Sunday 18 October</p>
+              <div class="ad-news">
+                <div class="ad-news-top"><b>Riverside News</b><span>Sunday 18 October</span></div>
+                <h4>Working bee</h4><p>Saturday 24 October, 9am. Bring gloves and a spade if you have them.</p>
+                <h4>Community Meal</h4><p>Two more pairs of hands would help in the kitchen on Monday.</p>
+                <h4>Summer holiday programme</h4><p>Sign up at the welcome desk from this Sunday.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ad-screen ad-subscreen" id="ad-screen-casts" hidden="">
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-body">
+              <span class="ad-eyebrow">Podcasts</span>
+              <h3 class="ad-h ad-h--lg">Sunday messages</h3>
+              <p class="ad-avsub">Tap Play to listen. Each one is a large file, so Wi-Fi is best.</p>
+                <div class="ad-cast"><b>Waiting well</b><span>Ruth · Sunday 11 October</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Waiting well"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 24 MB</span></div></div>
+                <div class="ad-cast"><b>Good news for everyone</b><span>Tom · Sunday 4 October</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Good news for everyone"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 38 MB</span></div></div>
+                <div class="ad-cast"><b>Small towns, big hope</b><span>Fiona · Sunday 27 September</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Small towns, big hope"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 31 MB</span></div></div>
             </div>
           </div>
           <div class="ad-modal ad-modal--phone" data-resp-modal="" hidden="">
@@ -290,7 +343,7 @@
             </div>
           </div>
           <div class="ad-screen" id="ad-screen-2" hidden="">
-            <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
             <div class="ad-body">
               <div class="ad-eyerow"><span class="ad-eyebrow">Notifications</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
               <div class="ad-card">
@@ -317,7 +370,7 @@
             </div>
           </div>
           <div class="ad-screen" id="ad-screen-3" hidden="">
-            <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
             <div class="ad-body">
               <div class="ad-eyerow"><span class="ad-eyebrow">Roster</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
               <h3 class="ad-h ad-h--lg">Your roster</h3>
@@ -369,10 +422,10 @@
             </div>
           </div>
           <div class="ad-screen" id="ad-screen-4" hidden="">
-            <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
+            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
             <div class="ad-body">
               <div class="ad-eyerow"><span class="ad-eyebrow">Availability</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
-              <p class="ad-avsub">Edit Unsure &amp; Unavailable Dates</p>
+              <h3 class="ad-h ad-h--av">Future Availability - Sunday</h3>
               <div class="ad-avkey"><span class="g">✓ Available</span><span class="a">? Unsure</span><span class="r">✗ Unavailable</span></div>
               <p class="ad-sub" role="status" data-av-status="">Tap a date to change it. Saves as you go.</p>
               <div class="ad-av-grid">
@@ -469,7 +522,7 @@
             <li><span class="material-symbols-rounded">save</span>Update any time — replaces last response</li>
           </ul>
         </div>
-        <div class="demo-stage" id="demo-availability"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-statusbar"><span>9:41</span><span class="phone-statusbar-r"><span class="material-symbols-rounded">signal_cellular_alt</span><span class="material-symbols-rounded">wifi</span><span class="material-symbols-rounded">battery_full</span></span></div><div class="phone-content"><div class="apph-screen"><div class="ad-apphead app-bar"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div><div class="apph-hi">Hi Alex</div><div class="apph-card"><div class="apph-pill"><span class="material-symbols-rounded">event_available</span>Rosters</div><div class="apph-row"><strong>Sun, 31 May</strong><span>Welcome team</span></div></div><div class="apph-card apph-card--tap"><div class="apph-pill"><span class="material-symbols-rounded">calendar_month</span>Away - Sunday<span class="material-symbols-rounded chev">chevron_right</span></div><div class="apph-dates"><div class="apph-date"><span class="d">7</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">14</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">21</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">28</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">5</span><span class="m">Jul</span><span class="c">✓</span></div><div class="apph-date"><span class="d">12</span><span class="m">Jul</span><span class="c">✓</span></div></div></div><div class="sms-tap-hint"><span class="material-symbols-rounded">touch_app</span>Tap here to see how volunteers set their availability</div><div class="mock-tabs" aria-hidden="true"><span class="mock-tab is-on"><span class="material-symbols-rounded">home</span>Home</span><span class="mock-tab"><span class="material-symbols-rounded">calendar_month</span>Roster</span><span class="mock-tab"><span class="material-symbols-rounded">event_available</span>Away</span><span class="mock-tab"><span class="material-symbols-rounded">campaign</span>Alerts</span></div></div></div></div><div class="phone-label">Volunteer · Alex</div></div></div>
+        <div class="demo-stage" id="demo-availability"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-statusbar"><span>9:41</span><span class="phone-statusbar-r"><span class="material-symbols-rounded">signal_cellular_alt</span><span class="material-symbols-rounded">wifi</span><span class="material-symbols-rounded">battery_full</span></span></div><div class="phone-content"><div class="apph-screen"><div class="ad-apphead app-bar"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div><div class="apph-hi">Hi Alex</div><div class="apph-card"><div class="apph-pill"><span class="material-symbols-rounded">calendar_month</span>Rosters</div><div class="apph-row"><strong>Sun, 31 May</strong><span>Welcome team</span></div></div><div class="apph-card apph-card--tap"><div class="apph-pill"><span class="material-symbols-rounded">event_busy</span>Away - Sunday<span class="material-symbols-rounded chev">chevron_right</span></div><div class="apph-dates"><div class="apph-date"><span class="d">7</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">14</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">21</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">28</span><span class="m">Jun</span><span class="c">✓</span></div><div class="apph-date"><span class="d">5</span><span class="m">Jul</span><span class="c">✓</span></div><div class="apph-date"><span class="d">12</span><span class="m">Jul</span><span class="c">✓</span></div></div></div><div class="sms-tap-hint"><span class="material-symbols-rounded">touch_app</span>Tap here to see how volunteers set their availability</div><div class="mock-tabs" aria-hidden="true"><span class="mock-tab"><span class="material-symbols-rounded">campaign</span>Alerts</span><span class="mock-tab"><span class="material-symbols-rounded">calendar_month</span>Roster</span><span class="mock-tab"><svg class="mock-svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Z"></path><path d="M388-452l184 184M572-452l-184 184" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"></path></svg>Away</span><span class="mock-tab"><span class="material-symbols-rounded">newspaper</span>News</span><span class="mock-tab"><span class="material-symbols-rounded">podcasts</span>Casts</span></div></div></div></div><div class="phone-label">Volunteer · Alex</div></div></div>
       </div>
 
       <!-- DEMO 3 — SMS replacement chain (6 Dec 2026: text above, coordinator and both volunteers in phone frames side by side) -->
@@ -501,17 +554,18 @@
       <h2>The whole season’s volunteer roster, on one screen.</h2>
       <p>
         Coordinators tell us this is the page they live in. Six weeks, every role, every volunteer —
-        colour-coded by fill state. Try it below: find a replacement in three clicks.
+        colour-coded by fill state. Try it below: find a replacement and tell them, in four clicks.
       </p>
     </div>
 
-    <!-- Guided replacement on the real Roster Board (1 Dec 2026): four screenshots, a speech bubble and a click target per step. Script at the end of the page. -->
+    <!-- Guided replacement on the real Roster Board (1 Dec 2026): five screenshots, a speech bubble and a click target per step. Script at the end of the page. -->
     <div class="rbw" id="rbw">
       <div class="rbw-stage">
-        <img class="rbw-shot is-on" data-shot="1" src="/assets/c2dd777ac83490bc.webp" alt="The Sunday Roster Board: Baking &amp; Morning Tea, Barista Coffee, Door &amp; Offering and Prayer Ministry for each Sunday from 13 Dec, with Sophie Anderson on Baking &amp; Morning Tea on 13 Dec" width="1632" height="820" srcset="/assets/e8a49d22473760b2.webp 800w, /assets/c2dd777ac83490bc.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
-        <img class="rbw-shot" data-shot="2" src="/assets/f36c5f458e803ce8.webp" alt="Sophie's card selected. The navy bar above the board shows Open Sophie's Profile, Find sub, Empty, Tell Sophie, Replace, Swap with and Close" width="1632" height="820" srcset="/assets/e44173c4b8ac0574.webp 800w, /assets/f36c5f458e803ce8.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
-        <img class="rbw-shot" data-shot="3" src="/assets/e4b767a1740a0182.webp" alt="Available replacements for Baking &amp; Morning Tea on 13 Dec: Best fit, On call, people who haven't ticked the role and people on another roster, each with how recently they were on" width="1632" height="820" srcset="/assets/df2e82ce349044a5.webp 800w, /assets/e4b767a1740a0182.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
-        <img class="rbw-shot" data-shot="4" src="/assets/f5f81a3f8724c5cd.webp" alt="The board again with Tom Bradshaw in Sophie's place on 13 Dec, under a green message: Replaced Sophie Anderson with Tom Bradshaw. Tom will be included in the next Send Notifications run" width="1632" height="820" srcset="/assets/dc59a688fa826a35.webp 800w, /assets/f5f81a3f8724c5cd.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot is-on" data-shot="1" src="/assets/256226032c1ed236.webp" alt="The Sunday Roster Board: Baking &amp; Morning Tea, Barista Coffee, Door &amp; Offering and Prayer Ministry for each Sunday from 13 Dec, with Sophie Anderson on Baking &amp; Morning Tea on 13 Dec" width="1632" height="820" srcset="/assets/9cc5c14fa014241f.webp 800w, /assets/256226032c1ed236.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="2" src="/assets/7bebb26419519365.webp" alt="Sophie's card selected. The navy bar above the board shows Open Sophie's Profile, Find sub, Empty, Tell Sophie, Replace, Swap with and Close" width="1632" height="820" srcset="/assets/868ed627119b78a3.webp 800w, /assets/7bebb26419519365.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="3" src="/assets/5de49cfa2e0c766e.webp" alt="Available replacements for Baking &amp; Morning Tea on 13 Dec: Best fit, other options, people who haven't ticked the role and people on another roster, each with how recently they were on" width="1632" height="820" srcset="/assets/a336c93d6e777588.webp 800w, /assets/5de49cfa2e0c766e.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="4" src="/assets/71c498d5a377d894.webp" alt="Tom Bradshaw is in Sophie's place, and Rostas asks: Message Tom? with the buttons Don't message Tom and Message Tom" width="1632" height="820" srcset="/assets/c09186d8777af3d0.webp 800w, /assets/71c498d5a377d894.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img class="rbw-shot" data-shot="5" src="/assets/86a9348a9bcb99d8.webp" alt="The board again with Tom Bradshaw on Baking &amp; Morning Tea on 13 Dec, next to Ben Nakamura" width="1632" height="820" srcset="/assets/7d34c2517a6e7180.webp 800w, /assets/86a9348a9bcb99d8.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
         <button type="button" class="rbw-spot" hidden=""></button>
         <div class="rbw-bubble" role="status" aria-live="polite" hidden="">
           <span class="rbw-n"></span>
@@ -521,7 +575,7 @@
         <button type="button" class="rbw-start">
           <span class="rbw-start-card">
             <span class="material-symbols-rounded" aria-hidden="true">touch_app</span>
-            <span><span class="rbw-start-t">Try it: find a replacement</span><span class="rbw-start-s">Sophie can’t make it on 13 Dec. Find her cover in three clicks.</span></span>
+            <span><span class="rbw-start-t">Try it: find a replacement</span><span class="rbw-start-s">Sophie can’t make it on 13 Dec. Find her cover and tell them, in four clicks.</span></span>
           </span>
         </button>
       </div>
@@ -537,14 +591,16 @@
   var num = root.querySelector('.rbw-n'), say = root.querySelector('.rbw-say');
   var again = root.querySelector('.rbw-again'), start = root.querySelector('.rbw-start');
   var STEPS = [
-    { shot: 1, spot: [327, 260, 171, 68], label: 'Sophie Anderson, Baking and Morning Tea, Sunday 13 December',
+    { shot: 1, spot: [608, 275, 171, 69], label: 'Sophie Anderson, Baking and Morning Tea, Sunday 13 December',
       say: 'Sophie can’t make it on Sun 13 Dec. Click her card.' },
-    { shot: 2, spot: [1318, 215, 98, 32], label: 'Replace',
+    { shot: 2, spot: [1329, 224, 94, 31], label: 'Replace',
       say: 'Everything you can do for Sophie’s spot is in this bar. Click Replace.' },
-    { shot: 3, spot: [890, 315, 171, 64], label: 'Tom Bradshaw',
+    { shot: 3, spot: [608, 323, 173, 65], label: 'Tom Bradshaw',
       say: 'Rostas lists the best fits first, with how recently each person was on. Click Tom Bradshaw.' },
-    { shot: 4, spot: [327, 336, 171, 68], done: true,
-      say: 'Done. Tom has Sophie’s place, and he’ll be told when the roster is sent.' }
+    { shot: 4, spot: [903, 455, 151, 48], label: 'Message Tom',
+      say: 'Tom has Sophie’s place. Rostas asks if you want to tell him. Click Message Tom.' },
+    { shot: 5, spot: [608, 275, 171, 69], done: true,
+      say: 'Done. Tom is on, and he and Sophie have both been told.' }
   ];
   var cur = -1;
   function pct(v, t) { return (v / t * 100) + '%'; }
@@ -569,7 +625,7 @@
     spot.classList.toggle('is-done', !!st.done);
     spot.disabled = !!st.done;
     if (st.label) spot.setAttribute('aria-label', st.label); else spot.removeAttribute('aria-label');
-    num.textContent = st.done ? 'Done' : 'Step ' + (i + 1) + ' of 3';
+    num.textContent = st.done ? 'Done' : 'Step ' + (i + 1) + ' of 4';
     say.textContent = st.say;
     again.hidden = !st.done;
     bub.hidden = false;
@@ -895,7 +951,7 @@
           <div class="t">From spreadsheet to volunteer list</div>
           <div class="d">Upload, check the matching, import.</div>
         </div>
-        <img src="/assets/de799dec1d44556c.webp" alt="Import" width="1920" height="989" srcset="/assets/8aa2ebf84a18cc31.webp 800w, /assets/de799dec1d44556c.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/4542f37a698293cb.webp" alt="Import" width="1920" height="989" srcset="/assets/82bcc8e58ea7cdbc.webp 800w, /assets/4542f37a698293cb.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
       <div class="shot">
         <div class="shot-caption">
@@ -903,7 +959,7 @@
           <div class="t">Everything about each volunteer</div>
           <div class="d">Roles, availability, buddy pairings, contact preferences and whether they have the app.</div>
         </div>
-        <img src="/assets/c06014c11be56535.webp" alt="Volunteer Profile" width="1920" height="989" srcset="/assets/0ebb2925520d4b5b.webp 800w, /assets/c06014c11be56535.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/8ca39b2935f513de.webp" alt="Volunteer Profile" width="1920" height="989" srcset="/assets/7f9258230e1c9869.webp 800w, /assets/8ca39b2935f513de.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
       <div class="shot">
         <div class="shot-caption">
@@ -911,7 +967,7 @@
           <div class="t">Enough people, before you build</div>
           <div class="d">Each role against its minimum and ideal numbers, with suggestions.</div>
         </div>
-        <img src="/assets/4100b3edcc692f72.webp" alt="Insights" width="1834" height="945" srcset="/assets/661ec936cb59472b.webp 800w, /assets/4100b3edcc692f72.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/67659d2d7787d01c.webp" alt="Insights" width="1834" height="945" srcset="/assets/ad35282e50900572.webp 800w, /assets/67659d2d7787d01c.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
       <div class="shot">
         <div class="shot-caption">
@@ -919,7 +975,7 @@
           <div class="t">Build rosters fast with step-by-step wizards</div>
           <div class="d">The New Roster Wizard can even import a roster you made without Rostas, so your roles, dates and volunteer settings are set up in minutes.</div>
         </div>
-        <img src="/assets/8377648ca4b07a5f.webp" alt="Build Dashboard: one row per roster with its upcoming dates and a button for the next step" width="1902" height="678" srcset="/assets/5193335fcf27c9a2.webp 800w, /assets/8377648ca4b07a5f.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/349a04dbc804d556.webp" alt="Build Dashboard: one row per roster with its upcoming dates and a button for the next step" width="1902" height="800" srcset="/assets/7d54411a7be2d013.webp 800w, /assets/349a04dbc804d556.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
       <div class="shot shot--wide">
         <div class="shot-caption">
@@ -927,7 +983,7 @@
           <div class="t">The whole season at a glance</div>
           <div class="d">Every role, every week, every volunteer — colour-coded by fill state. Click any cell to replace or reassign.</div>
         </div>
-        <img src="/assets/da77c2577de5285b.webp" alt="Roster Board" width="1912" height="988" srcset="/assets/41af1722489cf70a.webp 800w, /assets/da77c2577de5285b.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/317a08a581f976f4.webp" alt="Roster Board" width="1912" height="988" srcset="/assets/ad36ba5056f238d7.webp 800w, /assets/317a08a581f976f4.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
       <div class="shot">
         <div class="shot-caption">
@@ -935,7 +991,7 @@
           <div class="t">See that everything is working</div>
           <div class="d">System Status shows each replacement request and who said yes, every text, email and app notification sent, and any problem with how to fix it.</div>
         </div>
-        <img src="/assets/d4af46a0df75f2ff.webp" alt="Settings, System Status: recent replacement requests, communications sent this week, and the latest problem with what to do about it" width="1897" height="1078" srcset="/assets/d7f19a4e3154f94a.webp 800w, /assets/d4af46a0df75f2ff.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
+        <img src="/assets/c2f5002f56215785.webp" alt="Settings, System Status: recent replacement requests, communications sent this week, and the latest problem with what to do about it" width="1897" height="1078" srcset="/assets/960e79fa85fc1086.webp 800w, /assets/c2f5002f56215785.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" decoding="async" loading="lazy">
       </div>
     </div>
   </div>
@@ -1185,7 +1241,7 @@
 <script src="/assets/35f4f974f4b2bcd4.js" defer></script>
 <!-- Interactive demos — load React components, then mount into the 3 demo-stage divs. -->
 <script src="/assets/713978be8ab4e543.js" defer></script>
-<script src="/assets/7a1bb61575c51dee.js" defer></script>
+<script src="/assets/f4336575138a2b1e.js" defer></script>
 <script src="/assets/fc4edf87071ef0ab.js" defer></script>
 <script src="/assets/d693152c9ad740d6.js" defer></script>
 <script src="/assets/56625133360cbefc.js" defer></script>
@@ -1197,7 +1253,7 @@
 
 
 
-<script src="/assets/647451bbf310111b.js" defer></script>
+<script src="/assets/793148192edd1207.js" defer></script>
 
 
 

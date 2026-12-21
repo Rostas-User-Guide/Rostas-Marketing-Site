@@ -152,7 +152,7 @@ function SmsScreen(_ref) {
     className: "apph-pill"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "event_available"), "Rosters"), /*#__PURE__*/React.createElement("div", {
+  }, "calendar_month"), "Rosters"), /*#__PURE__*/React.createElement("div", {
     className: "apph-row"
   }, /*#__PURE__*/React.createElement("strong", null, "Sun, 31 May"), /*#__PURE__*/React.createElement("span", null, "Welcome team"))), /*#__PURE__*/React.createElement("div", {
     className: "apph-card apph-card--tap",
@@ -161,7 +161,7 @@ function SmsScreen(_ref) {
     className: "apph-pill"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "calendar_month"), "Away - Sunday", /*#__PURE__*/React.createElement("span", {
+  }, "event_busy"), "Away - Sunday", /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded chev"
   }, "chevron_right")), /*#__PURE__*/React.createElement("div", {
     className: "apph-dates"
@@ -184,22 +184,36 @@ function SmsScreen(_ref) {
     className: "mock-tabs",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "mock-tab is-on"
+    className: "mock-tab"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "home"), "Home"), /*#__PURE__*/React.createElement("span", {
+  }, "campaign"), "Alerts"), /*#__PURE__*/React.createElement("span", {
     className: "mock-tab"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
   }, "calendar_month"), "Roster"), /*#__PURE__*/React.createElement("span", {
     className: "mock-tab"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "event_available"), "Away"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "mock-svg",
+    viewBox: "0 -960 960 960",
+    fill: "currentColor"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M388-452l184 184M572-452l-184 184",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "72",
+    strokeLinecap: "round"
+  })), "Away"), /*#__PURE__*/React.createElement("span", {
     className: "mock-tab"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "campaign"), "Alerts")));
+  }, "newspaper"), "News"), /*#__PURE__*/React.createElement("span", {
+    className: "mock-tab"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "podcasts"), "Casts")));
 }
 function PickerScreen(_ref2) {
   var dates = _ref2.dates,
