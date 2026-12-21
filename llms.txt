@@ -45,6 +45,7 @@ Rostas is a sole trader business in New Zealand (Guy Pilkinton trading as Rostas
 ## Key pages
 - Home, features, pricing and FAQ: https://rostas.app/
 - Free roster guides: https://rostas.app/guides/
+- Rostas for sports clubs: https://rostas.app/sports-clubs
 - Privacy policy: https://rostas.app/privacy
 - Terms of service: https://rostas.app/terms
 

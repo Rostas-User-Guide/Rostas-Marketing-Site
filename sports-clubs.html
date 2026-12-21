@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Sports Club Volunteer Roster Software for NZ &amp; Australia | Rostas</title>
+<meta name="description" content="Canteen, set-up, scoring and pack-down rostered fairly from each family's availability, with cover found automatically when a parent can't make it.">
+<link rel="canonical" href="https://rostas.app/sports-clubs">
+<meta property="og:title" content="Rostas for Sports Clubs: Volunteer Duty Rosters Without the Chasing">
+<meta property="og:description" content="Rostas asks families when they're free, builds a fair duty roster for your home games, and finds a fill-in when someone can't make it.">
+<meta property="og:site_name" content="Rostas">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rostas.app/sports-clubs">
+<meta property="og:image" content="https://rostas.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+<style>
+/* Sports clubs landing page (21 Dec 2026). Page-only styles; tokens come from guides.css. */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 8px 0 8px; }
+.hero-actions .text-link { font-weight: 600; }
+.points { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+.points li { margin: 0; }
+.points li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+.board { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(26,46,74,0.10), 0 2px 8px rgba(26,46,74,0.06); margin: 36px 0 8px; overflow: hidden; }
+.board-head { background: var(--navy); color: #fff; padding: 12px 18px; font-weight: 600; font-size: 15px;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.board-head span { color: var(--nav-link); font-weight: 500; }
+.board-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.board table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px; }
+.board th, .board td { border-bottom: 1px solid var(--card-border); padding: 10px 12px; text-align: left; vertical-align: top; }
+.board th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f3f6f9; }
+.board td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.board tr.away td { color: var(--muted); background: #f7f8fa; font-style: italic; }
+.board tr.away td:first-child { font-style: normal; color: var(--muted); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.pill-ask { background: #fff4d6; color: #6b5310; }
+.pill-fam { background: var(--green-bg); color: var(--green); }
+.board-note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 20px 0 8px; }
+.feature { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px 20px; }
+.feature h3 { margin: 0 0 8px; font-size: 18px; }
+.feature p { margin: 0; font-size: 16px; color: var(--text); }
+
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: center; margin: 12px 0 8px; }
+.ask-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 18px;
+  box-shadow: 0 12px 36px rgba(26,46,74,0.10); font-size: 15px; }
+.ask-card .from { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.ask-card .q { font-weight: 600; color: var(--navy); margin-bottom: 14px; }
+.ask-card .yes, .ask-card .no { display: block; text-align: center; border-radius: 10px; padding: 9px; font-weight: 600; margin-top: 8px; }
+.ask-card .yes { background: var(--navy); color: #fff; }
+.ask-card .no { border: 1px solid var(--card-border); color: var(--navy); }
+@media (max-width: 640px) { .ask { grid-template-columns: 1fr; } .ask-card { max-width: 320px; } }
+
+.price-card { background: var(--card-bg); border: 1px solid var(--card-border); border-top: 4px solid var(--gold); border-radius: 12px; padding: 20px 24px; margin: 16px 0 8px; max-width: 720px; }
+.price-card p:last-child { margin-bottom: 0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://rostas.app/sports-clubs#page",
+      "name": "Sports Club Volunteer Roster Software for NZ & Australia",
+      "description": "Canteen, set-up, scoring and pack-down rostered fairly from each family's availability, with cover found automatically when a parent can't make it.",
+      "url": "https://rostas.app/sports-clubs",
+      "inLanguage": "en-NZ",
+      "about": { "@id": "https://rostas.app/sports-clubs#app" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://rostas.app/#org",
+        "name": "Rostas",
+        "url": "https://rostas.app/",
+        "logo": { "@type": "ImageObject", "url": "https://rostas.app/apple-touch-icon.png" }
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://rostas.app/sports-clubs#app",
+      "name": "Rostas",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://rostas.app/",
+      "description": "Volunteer roster software for churches, sports clubs and community groups in New Zealand and Australia.",
+      "offers": {
+        "@type": "Offer",
+        "price": "30",
+        "priceCurrency": "NZD",
+        "description": "NZ$30 a month or NZ$299 a year after the beta, with a 30-day free trial. No subscription charge during the beta; texts 12.5c each."
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rostas.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Sports clubs", "item": "https://rostas.app/sports-clubs" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rostas.app/sports-clubs#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Rostas only for churches?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It was first built for a church, but it works for any group with a regular volunteer roster, and a sports club's duty roster is a good fit: the same jobs every home game, shared among the same families." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it skip away games and byes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pause the dates when you're away or have a bye, and Rostas doesn't ask anyone about them or roster anyone on them. You can add extra dates, such as a tournament or club day, at any time." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a family be rostered together?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. People in the same household are rostered on the same date by default, so a family makes one trip to the ground. A household that shares an email or phone gets one message between them." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do parents need to install an app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The app is optional: it's on Google Play for Android, and iPhones add it to the Home Screen from the parent's own link. Anyone who doesn't install it gets emails and texts with a link to tap. There's no password either way." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we bring in our member list?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Import volunteers from any CSV or spreadsheet, such as an export from your registration system, or keep them in sync from a Google Sheet." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "While Rostas is in beta there's no subscription charge. You pay only for texts, at 12.5c each; app notifications and emails are free. After the beta it's NZ$30 a month or NZ$299 a year (AU$30 or AU$299 in Australia), after a 30-day free trial, and we'll tell you at least 30 days before the beta ends." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/guides/rostas-logo.webp" alt="Rostas" width="270" height="120" class="brand-logo"></a>
+    <nav class="header-links">
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a class="btn" href="/#pricing">Join the beta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">FOR SPORTS CLUBS</div>
+  <h1>Volunteer rosters for sports clubs, without the chasing</h1>
+  <p class="lede" style="font-size:19px; color:var(--muted);">Canteen, set-up, scoring, pack-down: every home game needs the same jobs done, and the same few parents usually end up doing them. Rostas asks every family when they're free, builds a fair duty roster for your home games, and when someone can't make it on Saturday morning, it finds a fill-in without a phone call from you.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/#pricing">Join the free beta</a>
+    <a class="text-link" href="/guides/sports-club-roster">Read the free guide to rostering a club →</a>
+  </div>
+  <ul class="points">
+    <li>Free while in beta</li>
+    <li>For clubs in NZ and Australia</li>
+    <li>Parents answer in one tap</li>
+  </ul>
+
+  <figure class="board" aria-label="Example duty roster for a junior football club, drawn with made-up names">
+    <div class="board-head">Saturday Roster Board <span>Riverside Junior Football Club</span></div>
+    <div class="board-scroll">
+      <table>
+        <thead>
+          <tr><th>Home game</th><th>Set-up · 8am</th><th>Canteen</th><th>Scorer</th><th>Pack-down</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sat 6 Feb</td><td>Aroha Ngata</td><td>Kate &amp; Ben Smith <span class="pill pill-fam">Family</span></td><td>Priya Kumar</td><td>Sam Brown</td></tr>
+          <tr><td>Sat 13 Feb</td><td>Daniel Lee</td><td>Mele Tui <span class="pill pill-ask">Asking…</span></td><td>Mark Reid</td><td>Kate Smith</td></tr>
+          <tr class="away"><td>Sat 20 Feb</td><td colspan="4">Away game: nobody asked, nobody rostered</td></tr>
+          <tr><td>Sat 27 Feb</td><td>Sam Brown</td><td>Jo Wilson</td><td>Priya Kumar</td><td>Daniel Lee</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+  <p class="board-note">Drawn with made-up names. Mele can't make the canteen on the 13th, so Rostas is asking the next-best parent.</p>
+
+  <h2>Built for the way clubs roster</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Availability first</h3>
+      <p>Before each block of home games, every parent is asked which Saturdays they can't make. One tap per date, no spreadsheet, no group chat.</p>
+    </div>
+    <div class="feature">
+      <h3>Fair shares</h3>
+      <p>Set "max once a month" for each person, and Rostas never over-rosters anyone. The willing few stop doing everything.</p>
+    </div>
+    <div class="feature">
+      <h3>Families together</h3>
+      <p>People in the same household are rostered on the same day, so a family makes one trip to the ground, not two.</p>
+    </div>
+    <div class="feature">
+      <h3>The right person for skilled jobs</h3>
+      <p>Only people who do a role are offered it. Your scorers keep the scorebook; nobody gets landed with refereeing by accident.</p>
+    </div>
+    <div class="feature">
+      <h3>Away games and byes skipped</h3>
+      <p>Pause the Saturdays you're away, and Rostas never asks anyone about them. Add a tournament or club day whenever you need one.</p>
+    </div>
+    <div class="feature">
+      <h3>Reminders sent for you</h3>
+      <p>An email three days before, then an app notification or a text the day before the game. Fewer no-shows, no chasing.</p>
+    </div>
+  </div>
+
+  <h2>When a parent can't make it, Rostas finds the cover</h2>
+  <div class="ask">
+    <div>
+      <p>A parent taps "Can't make it" in the app, or from the link in their email. Rostas picks the next-best person who does that job and is free that day, and asks them. If they say no, it asks the next. You get told when it's sorted.</p>
+      <p>People with the app get a notification. Everyone else gets a text with a link. Quiet hours are respected, so nobody's phone goes off at midnight.</p>
+      <p>If nobody can do it, Rostas emails you, and you can fill the gap yourself in one tap from the Roster Board.</p>
+    </div>
+    <div class="ask-card" aria-label="Example request on a parent's phone">
+      <div class="from">Riverside Junior Football Club</div>
+      <div class="q">Can you cover the canteen on Sat 13 Feb?</div>
+      <span class="yes">Yes, I'll be there</span>
+      <span class="no">Sorry, I can't make it</span>
+    </div>
+  </div>
+
+  <h2>Rained out? Tell everyone at once</h2>
+  <p>Tick the people, type the message, and Rostas sends it once to each person: in the app if they have it, otherwise by email, otherwise by text. Cancel a game, ask for a 👍 or 👎 on extra helpers for prizegiving, or send a poll to find a date for the working bee. Every answer comes back to one Replies box, and you see what any texts will cost before anything is sent.</p>
+
+  <h2>How a block of home games works</h2>
+  <ol class="step-list">
+    <li><strong>Set the dates and jobs.</strong> Your home games, and how many people each job needs.</li>
+    <li><strong>Ask for availability.</strong> One tap sends the request to every family. You can text a nudge to anyone who hasn't answered.</li>
+    <li><strong>Build the roster.</strong> Rostas fills every job from availability, preferences, fair-share limits and households.</li>
+    <li><strong>Check it.</strong> Filled, waiting and unfilled jobs show at a glance. Make any swaps before anyone is told.</li>
+    <li><strong>Send it.</strong> Parents get their dates by email and in the app, with reminders before each game.</li>
+  </ol>
+
+  <h2>What it costs</h2>
+  <div class="price-card">
+    <p><strong>Free while Rostas is in beta.</strong> You pay only for texts, at 12.5c each. App notifications and emails are free, so the more parents use the app, the less you spend.</p>
+    <p>After the beta: NZ$30 a month or NZ$299 a year (AU$30 or AU$299 in Australia), after a 30-day free trial. We'll tell you at least 30 days before the beta ends, and you won't be charged unless you choose to subscribe.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>Your data stays with your club.</strong> Rostas runs in a Google Sheet in your club's own Google account, so your member list and rosters stay there. Bring members in from any CSV or spreadsheet, such as an export from your registration system.</p>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Common questions</h2>
+    <h3>Is Rostas only for churches?</h3>
+    <p>No. It was first built for a church, but it works for any group with a regular volunteer roster, and a sports club's duty roster is a good fit: the same jobs every home game, shared among the same families.</p>
+    <h3>Can it skip away games and byes?</h3>
+    <p>Yes. Pause the dates when you're away or have a bye, and Rostas doesn't ask anyone about them or roster anyone on them. You can add extra dates, such as a tournament or club day, at any time.</p>
+    <h3>Can a family be rostered together?</h3>
+    <p>Yes. People in the same household are rostered on the same date by default, so a family makes one trip to the ground. A household that shares an email or phone gets one message between them.</p>
+    <h3>Do parents need to install an app?</h3>
+    <p>No. The app is optional: it's on Google Play for Android, and iPhones add it to the Home Screen from the parent's own link. Anyone who doesn't install it gets emails and texts with a link to tap. There's no password either way.</p>
+    <h3>Can we bring in our member list?</h3>
+    <p>Yes. Import volunteers from any CSV or spreadsheet, such as an export from your registration system, or keep them in sync from a Google Sheet.</p>
+    <h3>What does it cost?</h3>
+    <p>While Rostas is in beta there's no subscription charge. You pay only for texts, at 12.5c each; app notifications and emails are free. After the beta it's NZ$30 a month or NZ$299 a year (AU$30 or AU$299 in Australia), after a 30-day free trial, and we'll tell you at least 30 days before the beta ends.</p>
+  </section>
+
+  <nav class="related-guides" aria-label="Related guides">
+    <h2>Free guides for club volunteers</h2>
+    <ul>
+      <li><a href="/guides/sports-club-roster">How to roster a sports club</a></li>
+      <li><a href="/guides/volunteer-roster-template">Free volunteer roster template</a></li>
+      <li><a href="/guides/no-show-replacement-guide">Handling no-shows and finding replacements fast</a></li>
+      <li><a href="/guides/volunteer-reminder-templates">Volunteer reminder message templates</a></li>
+      <li><a href="/guides/recruiting-volunteers">How to recruit volunteers</a></li>
+    </ul>
+  </nav>
+
+  <div class="cta-band">
+    <h2>Give your committee its Saturdays back</h2>
+    <p>Rostas is free for a small number of clubs and community groups in New Zealand and Australia while we finish it.</p>
+    <a class="btn" href="/#pricing">Join the beta</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;">Rostas</strong>
+      <p style="max-width:320px; margin-top:8px;">Volunteer rostering for churches, sports clubs and community groups, with an app for your volunteers. Made in New Zealand.</p>
+    </div>
+    <div>
+      <a href="/">Home</a><br>
+      <a href="/guides/">Guides</a><br>
+      <a href="/#pricing">Pricing</a>
+    </div>
+    <div>
+      <a href="mailto:info@rostas.app">info@rostas.app</a><br>
+      <a href="/privacy">Privacy</a><br>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Guy Pilkinton trading as Rostas. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
