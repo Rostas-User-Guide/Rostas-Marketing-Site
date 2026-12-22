@@ -709,6 +709,15 @@
         showMissingSession();
         return;
       }
+      // 22 Dec 2026: one free trial per email address (rostas-licence worker).
+      if (body && body.reason === 'trial_used'){
+        showError(
+          "You've already had a free trial",
+          "This email address has already had a Rostas free trial, so we haven't started another one. You haven't been charged. We've emailed you the licence key you already have, and how to carry on. Can't find it? Go to rostas.app/recover."
+        );
+        document.getElementById('retry-btn').style.display = 'none';
+        return;
+      }
       if (body && body.reason === 'no_customer_on_session'){
         showError(
           "We couldn't find your customer record",
