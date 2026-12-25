@@ -373,105 +373,115 @@ function ReplacementDemo() {
     date: "Sun 7 Jun"
   })));
 }
-var CHAIN_APP_BAR = /*#__PURE__*/React.createElement("div", {
-  className: "ad-apphead app-bar"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "ad-avatar",
-  src: window.__resources && window.__resources.avatar || "",
-  alt: ""
-}), /*#__PURE__*/React.createElement("span", {
-  className: "ad-church"
-}, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", {
-  className: "ad-menu",
-  "aria-hidden": "true"
-}, /*#__PURE__*/React.createElement("svg", {
-  className: "ad-gear",
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: "1.4",
-  strokeLinecap: "round",
-  strokeLinejoin: "round"
-}, /*#__PURE__*/React.createElement("circle", {
-  cx: "12",
-  cy: "12",
-  r: "3"
-}), /*#__PURE__*/React.createElement("path", {
-  d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
-}))));
 
-/* Jamie has the app: the request arrives on Home, then the Can you help? sheet.
-   10 Dec 2026: once Jamie has answered (from the next step on), the sheet closes
-   and Home shows the request marked Can't make it, so his phone says he declined. */
-function AppReplacementPhone(_ref2) {
-  var stageIdx = _ref2.stageIdx,
-    role = _ref2.role,
-    date = _ref2.date;
+/* Jamie has the app (v208): the request arrives on Home, Jamie opens it, taps
+   Sorry, I can't, and gets the app's thank you. From the next step on the sheet
+   is closed and Home shows the request as answered. */
+var JAMIE_DATES = [['Jul', 5], ['Jul', 12], ['Jul', 19], ['Jul', 26]].map(function (_ref2) {
+  var _ref3 = _slicedToArray(_ref2, 2),
+    m = _ref3[0],
+    d = _ref3[1];
+  return {
+    m: m,
+    d: d,
+    s: 'Available'
+  };
+});
+function AppReplacementPhone(_ref4) {
+  var stageIdx = _ref4.stageIdx,
+    role = _ref4.role,
+    date = _ref4.date;
+  var _React$useState5 = React.useState(false),
+    _React$useState6 = _slicedToArray(_React$useState5, 2),
+    later = _React$useState6[0],
+    setLater = _React$useState6[1]; // part-way through a step
+  React.useEffect(function () {
+    setLater(false);
+    if (stageIdx !== 2 && stageIdx !== 3) return;
+    var t = setTimeout(function () {
+      return setLater(true);
+    }, stageIdx === 2 ? 4000 : 2000);
+    return function () {
+      return clearTimeout(t);
+    };
+  }, [stageIdx]);
   if (stageIdx < 2) return null;
-  var declined = stageIdx >= 3;
-  var answered = stageIdx >= 4;
-  return /*#__PURE__*/React.createElement(PhoneFrame, {
-    sm: true,
-    label: "Volunteer \xB7 Jamie \xB7 app"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "apph-screen rp-home"
-  }, CHAIN_APP_BAR, /*#__PURE__*/React.createElement("div", {
-    className: "apph-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "apph-pill"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "campaign"), "Notifications", /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded chev"
-  }, "chevron_right")), /*#__PURE__*/React.createElement("div", {
-    className: "rp-req"
-  }, "Can you cover ", /*#__PURE__*/React.createElement("strong", null, role), " on ", date, "?"), answered ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
-    className: "rp-cant"
-  }, "Can't make it"), /*#__PURE__*/React.createElement("div", {
-    className: "rp-cant-note"
-  }, "You said you can't make it. Rostas is asking someone else.")) : /*#__PURE__*/React.createElement("span", {
-    className: "rp-respond"
-  }, "Respond")), /*#__PURE__*/React.createElement("div", {
-    className: "apph-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "apph-pill"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded"
-  }, "event_available"), "Rosters", /*#__PURE__*/React.createElement("span", {
-    className: "material-symbols-rounded chev"
-  }, "chevron_right")), /*#__PURE__*/React.createElement("div", {
-    className: "apph-row"
-  }, /*#__PURE__*/React.createElement("strong", null, "Sun 14 Jun"), /*#__PURE__*/React.createElement("span", null, "Welcome team"))), !declined && /*#__PURE__*/React.createElement("div", {
-    className: "apph-push rp-push"
+  var said = stageIdx > 3 || stageIdx === 3 && later;
+  var ask = "Hi Jamie, can you cover " + role + " on " + date + "?";
+  var sheet = null;
+  if (stageIdx === 3 && later) {
+    sheet = /*#__PURE__*/React.createElement(ApSheet, {
+      title: "Thanks for letting us know",
+      body: /*#__PURE__*/React.createElement(React.Fragment, null, "That\u2019s all good, Jamie. We\u2019ll see if someone else can cover ", /*#__PURE__*/React.createElement("strong", null, role), " on ", /*#__PURE__*/React.createElement("strong", null, date), ".")
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "ap-response-sheet__btn ap-response-sheet__btn--yes"
+    }, "Done"));
+  } else if (stageIdx === 3 || stageIdx === 2 && later) {
+    sheet = /*#__PURE__*/React.createElement(ApSheet, {
+      title: "Can you help?",
+      body: ask
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "ap-response-sheet__btn ap-response-sheet__btn--yes"
+    }, "Yes, I can help"), /*#__PURE__*/React.createElement("div", {
+      className: "ap-response-sheet__btn ap-response-sheet__btn--no" + (stageIdx === 3 ? " ad-pressed" : "")
+    }, "Sorry, I can\u2019t"));
+  }
+  var push = stageIdx === 2 && !later ? /*#__PURE__*/React.createElement("div", {
+    className: "ad-push"
   }, /*#__PURE__*/React.createElement("img", {
     src: window.__resources && window.__resources.rmark || "favicon-rmark.png",
     alt: ""
   }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "h"
-  }, /*#__PURE__*/React.createElement("strong", null, "Rostas"), /*#__PURE__*/React.createElement("span", null, "now")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "Riverside Community Church"), /*#__PURE__*/React.createElement("span", null, "now")), /*#__PURE__*/React.createElement("div", {
     className: "b"
-  }, "Can you cover ", role, " on ", date, "?"))), declined && !answered && /*#__PURE__*/React.createElement("div", {
-    className: "mapp-dim rp-dim"
+  }, "Can you cover ", role, " on ", date, "?"))) : null;
+  return /*#__PURE__*/React.createElement(AppPhone, {
+    sm: true,
+    label: "Volunteer \xB7 Jamie \xB7 app",
+    sheet: sheet,
+    push: push
   }, /*#__PURE__*/React.createElement("div", {
-    className: "apph-sheet"
+    className: "ap-home-screen ap-home-screen--tight"
+  }, /*#__PURE__*/React.createElement(ApHomeCard, {
+    icon: "campaign",
+    title: "Notifications",
+    time: "9.14am"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "t"
-  }, "Can you help?"), /*#__PURE__*/React.createElement("div", {
-    className: "q"
-  }, "Can you cover ", role, " on ", date, "?"), /*#__PURE__*/React.createElement("div", {
-    className: "apph-btn apph-btn--yes rp-unchosen"
-  }, "Yes, I can help"), /*#__PURE__*/React.createElement("div", {
-    className: "apph-btn apph-btn--no pressed"
-  }, "Sorry, I can't"), /*#__PURE__*/React.createElement("div", {
-    className: "apph-note"
-  }, "Thanks for letting us know.")))));
+    className: "ap-notif-bubble-wrap"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ap-notif-item"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ap-notif-item__body"
+  }, ask)), /*#__PURE__*/React.createElement("div", {
+    className: "ap-notif-bubble-wrap__actions"
+  }, said ? /*#__PURE__*/React.createElement("span", {
+    className: "ap-home-card__answered ap-home-card__answered--no"
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true"
+  }, "Responded"), /*#__PURE__*/React.createElement(ApIcon, {
+    n: "close",
+    c: "ap-home-card__answered-icon"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ap-sr-only"
+  }, "Responded: no")) : /*#__PURE__*/React.createElement("span", {
+    className: "ap-home-card__respond-link"
+  }, "Respond")))), /*#__PURE__*/React.createElement(ApHomeCard, {
+    icon: "calendar_month",
+    title: "Next Rostered"
+  }, /*#__PURE__*/React.createElement(ApNextDate, {
+    date: "Sun 14 Jun",
+    role: role
+  })), /*#__PURE__*/React.createElement(ApAwayCard, {
+    dates: JAMIE_DATES
+  })));
 }
 
 /* Priya has no app: a text with a short link, which opens the Can you help? page. */
-function TextReplacementPhone(_ref3) {
-  var stageIdx = _ref3.stageIdx,
-    role = _ref3.role,
-    date = _ref3.date;
+function TextReplacementPhone(_ref5) {
+  var stageIdx = _ref5.stageIdx,
+    role = _ref5.role,
+    date = _ref5.date;
   if (stageIdx < 4) return null;
   if (stageIdx === 4) {
     return /*#__PURE__*/React.createElement(PhoneFrame, {
