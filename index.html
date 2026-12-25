@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: url("/assets/a56de1c791a496ed.woff2") format('woff2');
+  src: url("/assets/bd5316c0b4b8a30b.woff2") format('woff2');
 }
 
 .material-symbols-rounded {
@@ -47,15 +47,15 @@
   -webkit-font-smoothing: antialiased;
 }
 </style>
-<link rel="stylesheet" href="/assets/c6bb1ccf04a93452.css">
-<link rel="stylesheet" href="/assets/a2e0456a90f252c1.css">
+<link rel="stylesheet" href="/assets/71ccff317c3b865c.css">
+<link rel="stylesheet" href="/assets/d752b29534ccf5e0.css">
 <link rel="canonical" href="https://rostas.app/">
 <meta property="og:url" content="https://rostas.app/">
 <meta property="og:image" content="https://rostas.app/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/a56de1c791a496ed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/bd5316c0b4b8a30b.woff2" as="font" type="font/woff2" crossorigin>
 <style id="readable-colours">
 /* Added by scripts/prerender.py (readable_colours). Do not edit index.html by hand. */
 .eyebrow, .cycle-step .num, .shot-caption .e, .shots-grid--3 .shot-caption .e { color: #8a6d1c; }
@@ -255,19 +255,19 @@
     <div class="appdemo" id="appdemo">
       <ol class="appdemo-steps" aria-label="App demo steps">
         <li class="appdemo-step is-active">
-          <button type="button" class="appdemo-tab" aria-controls="ad-screen-1" aria-current="step"><span class="n" aria-hidden="true">1</span><span>A request arrives</span></button>
+          <button type="button" class="appdemo-tab" aria-controls="ad-view" aria-current="step"><span class="n" aria-hidden="true">1</span><span>A request arrives</span></button>
           <p class="appdemo-side">When someone can’t make it, Rostas asks the next person by app notification first. A notification costs nothing; a text is only sent if the app can’t reach them.</p>
         </li>
         <li class="appdemo-step">
-          <button type="button" class="appdemo-tab" aria-controls="ad-screen-2" aria-current="false"><span class="n" aria-hidden="true">2</span><span>Answer in one tap</span></button>
+          <button type="button" class="appdemo-tab" aria-controls="ad-view" aria-current="false"><span class="n" aria-hidden="true">2</span><span>Answer in one tap</span></button>
           <p class="appdemo-side">Yes or no, done. Nobody has to ring the coordinator.</p>
         </li>
         <li class="appdemo-step">
-          <button type="button" class="appdemo-tab" aria-controls="ad-screen-3" aria-current="false"><span class="n" aria-hidden="true">3</span><span>Your roster</span></button>
+          <button type="button" class="appdemo-tab" aria-controls="ad-view" aria-current="false"><span class="n" aria-hidden="true">3</span><span>Your roster</span></button>
           <p class="appdemo-side">Their dates and who they’re serving with. Can’t make it? One tap starts the search for a replacement.</p>
         </li>
         <li class="appdemo-step">
-          <button type="button" class="appdemo-tab" aria-controls="ad-screen-4" aria-current="false"><span class="n" aria-hidden="true">4</span><span>Your availability</span></button>
+          <button type="button" class="appdemo-tab" aria-controls="ad-view" aria-current="false"><span class="n" aria-hidden="true">4</span><span>Your availability</span></button>
           <p class="appdemo-side">Volunteers tell you when they’re away, before the roster is built, not after. Tap cards to change availability.</p>
         </li>
       </ol>
@@ -275,168 +275,17 @@
         <p class="appdemo-caption" aria-live="polite">When someone can’t make it, Rostas asks the next person by app notification first. A notification costs nothing; a text is only sent if the app can’t reach them.</p>
         <p class="appdemo-tryit" aria-live="polite"><span class="material-symbols-rounded" aria-hidden="true">touch_app</span><span data-tryit="">Try it: tap Respond</span></p>
         <div class="appdemo-phone" role="region" aria-label="Rostas app demo">
-          <nav class="mock-tabs mock-tabs--demo" aria-label="App tabs"><button type="button" class="mock-tab" data-mock-tab="alerts"><span class="material-symbols-rounded" aria-hidden="true">campaign</span>Alerts</button><button type="button" class="mock-tab" data-mock-tab="roster"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>Roster</button><button type="button" class="mock-tab" data-mock-tab="away"><svg class="mock-svg" aria-hidden="true" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Z"></path><path d="M388-452l184 184M572-452l-184 184" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"></path></svg>Away</button><button type="button" class="mock-tab" data-mock-tab="news"><span class="material-symbols-rounded" aria-hidden="true">newspaper</span>News</button><button type="button" class="mock-tab" data-mock-tab="casts"><span class="material-symbols-rounded" aria-hidden="true">podcasts</span>Casts</button></nav>
-          <div class="ad-screen ad-home" id="ad-screen-1">
-            <div class="ad-apphead"><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <div class="ad-hcard">
-                <div class="ad-hcard-top"><span class="material-symbols-rounded ad-hicon" aria-hidden="true">campaign</span><button type="button" class="ad-navpill" data-home-notes="">Notifications<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button></div>
-                <div class="ad-hmsg">Can you cover Sound on Sun 25 Oct?</div>
-                <div class="ad-hright"><button type="button" class="ad-pill ad-pill--green ad-beckon" data-home-resp="">Respond</button></div>
-                <p class="ad-note" data-home-resp-note="" role="status" hidden=""></p>
-              </div>
-              <div class="ad-hcard">
-                <div class="ad-hcard-top"><span class="material-symbols-rounded ad-hicon" aria-hidden="true">calendar_month</span><button type="button" class="ad-navpill" data-home-go="2">Rosters<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button></div>
-                <div class="ad-hrow"><div class="ad-hrow-top"><b>Sun 18 Oct</b><button type="button" class="ad-pill ad-pill--red" data-home-cant="Sunday 18 Oct" aria-label="Can’t make it: Welcome on Sun 18 Oct">Can’t make it</button></div><span>Welcome — Sunday</span></div>
-                <div class="ad-hrow"><div class="ad-hrow-top"><b>Sun 25 Oct</b><button type="button" class="ad-pill ad-pill--red" data-home-cant="Sunday 25 Oct" aria-label="Can’t make it: Sound on Sun 25 Oct">Can’t make it</button></div><span>Sound — Sunday</span></div>
-              </div>
-              <div class="ad-hcard">
-                <div class="ad-tabs" aria-hidden="true"><span class="ad-tab is-on"><span class="material-symbols-rounded">church</span>Sunday</span><span class="ad-tab"><span class="material-symbols-rounded">soup_kitchen</span>Community Meal</span></div>
-                <button type="button" class="ad-strip" data-home-go="3" aria-label="Open availability"><span class="ad-mini" data-mini="0" data-state="0"><b>8</b><span>NOV</span><i>✓</i></span><span class="ad-mini" data-mini="1" data-state="0"><b>15</b><span>NOV</span><i>✓</i></span><span class="ad-mini" data-mini="2" data-state="0"><b>22</b><span>NOV</span><i>✓</i></span><span class="ad-mini" data-mini="3" data-state="0"><b>29</b><span>NOV</span><i>✓</i></span><span class="ad-mini" data-mini="4" data-state="0"><b>6</b><span>DEC</span><i>✓</i></span><span class="ad-mini" data-mini="5" data-state="0"><b>13</b><span>DEC</span><i>✓</i></span></button>
-                <button type="button" class="ad-more" data-home-go="3">Tap to change future availability<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
-              </div>
+          <div class="ap-root" style="--s: 0.7526881720430108;">
+            <div class="ap-app-header">
+              <span class="ap-app-header__home-chev" data-ap-chev="" aria-hidden="true" hidden=""><svg viewBox="0 0 12 26" width="12" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5L4 13l6 6.5"></path></svg></span>
+              <button type="button" class="ap-app-header__mark ap-app-header__mark--photo" data-ap-home="" data-do="home" aria-label="Rostas, go to Home"><img src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button>
+              <div class="ap-app-header__text"><div class="ap-app-header__title ap-app-header__title--church">Riverside Community Church</div></div>
+              <button type="button" class="ap-app-header__menu" data-do="hint" data-hint="In the app this opens Settings" aria-label="Settings"><svg class="ap-app-header__gear" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
             </div>
-          </div>
-          <div class="ad-screen ad-subscreen" id="ad-screen-notes" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <button type="button" class="ad-back" data-home="" aria-label="Back to home" style="align-self:flex-start">← Back</button>
-              <span class="ad-eyebrow">Notifications</span>
-              <h3 class="ad-h ad-h--lg" style="font-family:var(--font-sans)">Your notifications</h3>
-              <p class="ad-avsub">The last few updates sent to this device.</p>
-                <div class="ad-ncard"><b>Riverside</b><p>Can you cover Sound on Sun 25 Oct?</p><span>Today · 9:41</span></div>
-                <div class="ad-ncard"><b>Rostas</b><p>Alex asked to swap Welcome on Sun 1 Nov — can you cover?</p><span>4 Oct · 14:25</span></div>
-                <div class="ad-ncard"><b>Riverside</b><p>You’ve been added to Music on Sun 1 Nov</p><span>23 Sept · 14:05</span></div>
-            </div>
-          </div>
-          <div class="ad-screen ad-subscreen" id="ad-screen-news" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <span class="ad-eyebrow">News</span>
-              <h3 class="ad-h ad-h--lg">News sheet</h3>
-              <p class="ad-avsub">Sunday 18 October</p>
-              <div class="ad-news">
-                <div class="ad-news-top"><b>Riverside News</b><span>Sunday 18 October</span></div>
-                <h4>Working bee</h4><p>Saturday 24 October, 9am. Bring gloves and a spade if you have them.</p>
-                <h4>Community Meal</h4><p>Two more pairs of hands would help in the kitchen on Monday.</p>
-                <h4>Summer holiday programme</h4><p>Sign up at the welcome desk from this Sunday.</p>
-              </div>
-            </div>
-          </div>
-          <div class="ad-screen ad-subscreen" id="ad-screen-casts" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <span class="ad-eyebrow">Podcasts</span>
-              <h3 class="ad-h ad-h--lg">Sunday messages</h3>
-              <p class="ad-avsub">Tap Play to listen. Each one is a large file, so Wi-Fi is best.</p>
-                <div class="ad-cast"><b>Waiting well</b><span>Ruth · Sunday 11 October</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Waiting well"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 24 MB</span></div></div>
-                <div class="ad-cast"><b>Good news for everyone</b><span>Tom · Sunday 4 October</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Good news for everyone"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 38 MB</span></div></div>
-                <div class="ad-cast"><b>Small towns, big hope</b><span>Fiona · Sunday 27 September</span><div><button type="button" class="ad-play" data-play="" aria-label="Play Small towns, big hope"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span><span data-play-word="">Play</span></button><span>About 31 MB</span></div></div>
-            </div>
-          </div>
-          <div class="ad-modal ad-modal--phone" data-resp-modal="" hidden="">
-            <div class="ad-sheet" role="dialog" aria-modal="true" aria-labelledby="ad-resp-h">
-              <div class="ad-sheet-h"><h4 class="ad-h" id="ad-resp-h">Can you help?</h4><button type="button" class="ad-x" data-resp-close="" aria-label="Close">×</button></div>
-              <p>Can you cover <b>Sound</b> on <b>Sun 25 Oct</b>?</p>
-              <button type="button" class="ad-btn ad-btn--greenfill" data-resp="yes">Yes, I’ll be there</button>
-              <button type="button" class="ad-btn ad-btn--red" data-resp="no">Sorry, I can’t make it</button>
-            </div>
-          </div>
-          <div class="ad-screen" id="ad-screen-2" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <div class="ad-eyerow"><span class="ad-eyebrow">Notifications</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
-              <div class="ad-card">
-                <div class="ad-ask-q">
-                  <h4 class="ad-h">Can you help?</h4>
-                  <p class="ad-ask-meta">Sound · Sunday 25 October</p>
-                  <p class="ad-sub">Please let us know if you can help with this.</p>
-                  <div class="ad-ask-actions">
-                    <button type="button" class="ad-btn ad-btn--greenfill ad-beckon" data-ask="yes">Yes, I can help</button>
-                    <button type="button" class="ad-btn ad-btn--red" data-ask="no">Sorry, I can’t</button>
-                  </div>
-                </div>
-                <div class="ad-result" data-result="yes" role="status" tabindex="-1" hidden="">
-                  <span class="ad-tick" aria-hidden="true"><span class="material-symbols-rounded">check</span></span>
-                  <p class="ad-result-msg">You’re rostered in! Thanks for stepping up.</p>
-                  <button type="button" class="ad-link" data-reset="">Try again</button>
-                </div>
-                <div class="ad-result" data-result="no" role="status" tabindex="-1" hidden="">
-                  <p class="ad-result-msg">Thanks for letting us know. That’s all good.</p>
-                  <p class="ad-sub">Rostas asks the next person.</p>
-                  <button type="button" class="ad-link" data-reset="">Try again</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="ad-screen" id="ad-screen-3" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <div class="ad-eyerow"><span class="ad-eyebrow">Roster</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
-              <h3 class="ad-h ad-h--lg">Your roster</h3>
-              <div class="ad-key">
-                <span><i class="k-you"></i>You</span>
-                <span><i class="k-other"></i>Others on your roster</span>
-                <span><i class="k-await"></i>Awaiting confirmation</span>
-              </div>
-            <div class="ad-rcard is-next" data-date="Sunday 18 Oct" data-short="Sun 18 Oct">
-              <div class="ad-rcard-h"><span class="ad-nextup">NEXT UP</span><h4>Sunday 18 Oct</h4></div>
-                <div class="ad-rrow"><div class="ad-role">Welcome</div><div class="chips"><span class="ad-chip ad-chip--other">Alex</span><span class="ad-chip ad-chip--you" data-you="">Sam<span class="ad-sr"> (you)</span></span><button type="button" class="ad-pill ad-pill--red ad-beckon" data-cant="" data-role="Welcome" aria-label="Can’t make it: Welcome on Sunday 18 Oct">Can’t make it</button></div></div>
-                <div class="ad-rrow"><div class="ad-role">Music</div><div class="chips"><span class="ad-chip ad-chip--other">Jordan</span><span class="ad-chip ad-chip--other">Priya</span></div></div>
-              <p class="ad-note" role="status" hidden=""></p>
-            </div>
-            <div class="ad-rcard" data-date="Sunday 25 Oct" data-short="Sun 25 Oct">
-              <div class="ad-rcard-h"><h4>Sunday 25 Oct</h4></div>
-                <div class="ad-rrow"><div class="ad-role">Sound</div><div class="chips"><span class="ad-chip ad-chip--you" data-you="">Sam<span class="ad-sr"> (you)</span></span><button type="button" class="ad-pill ad-pill--red" data-cant="" data-role="Sound" aria-label="Can’t make it: Sound on Sunday 25 Oct">Can’t make it</button></div></div>
-                <div class="ad-rrow"><div class="ad-role">Welcome</div><div class="chips"><span class="ad-chip ad-chip--await">Chris<span class="ad-sr"> (awaiting confirmation)</span></span></div></div>
-              <p class="ad-note" role="status" hidden=""></p>
-            </div>
-            <div class="ad-rcard" data-date="Sunday 1 Nov" data-short="Sun 1 Nov">
-              <div class="ad-rcard-h"><h4>Sunday 1 Nov</h4></div>
-                <div class="ad-rrow"><div class="ad-role">Music</div><div class="chips"><span class="ad-chip ad-chip--other">Taylor</span><span class="ad-chip ad-chip--you" data-you="">Sam<span class="ad-sr"> (you)</span></span><button type="button" class="ad-pill ad-pill--red" data-cant="" data-role="Music" aria-label="Can’t make it: Music on Sunday 1 Nov">Can’t make it</button></div></div>
-              <p class="ad-note" role="status" hidden=""></p>
-            </div>
-            </div>
-            <div class="ad-modal" hidden="">
-              <div class="ad-sheet" role="dialog" aria-modal="true" aria-labelledby="ad-cant-h">
-                <div class="ad-sheet-h" data-part="ask found"><h4 class="ad-h" id="ad-cant-h">Can’t make it?</h4><button type="button" class="ad-x" data-cant-close="" aria-label="Close">×</button></div>
-                <p data-part="ask">Are you sure you can’t make <b data-cant-role="">Welcome</b> on <b data-cant-date="">Sun 18 Oct</b>? We’ll ask someone else to cover for you.</p>
-                <button type="button" class="ad-btn ad-btn--red" data-part="ask" data-cant-yes="">Yes, please find a replacement</button>
-                <button type="button" class="ad-btn ad-btn--goldfill" data-part="ask" data-cant-found="">I’ve found a replacement</button>
-                <button type="button" class="ad-btn ad-btn--greenfill" data-part="ask" data-cant-no="">Actually, I can make it</button>
-                <p data-part="found" hidden="">Choose the person who has agreed to do <b data-found-what="">Welcome on Sun 18 Oct</b>. We’ll book them in and let them know.</p>
-                <div class="ad-found-form" data-part="found" hidden=""><label class="ad-found-label" for="ad-found-mate">Who’s covering</label><select class="ad-found-select" id="ad-found-mate" data-found-mate=""><option value="">Choose a name…</option><option>Hannah Tane</option><option>Liam Fraser</option><option>Grace Hohepa</option></select><p class="ad-found-small">Only people who do this role and are free that day are listed.</p><label class="ad-found-check"><input type="checkbox" data-found-ok=""><span>I’ve checked with them and they’ve said yes</span></label></div>
-                <button type="button" class="ad-btn ad-btn--greenfill" data-part="found" data-found-book="" disabled="" hidden="">Book them in</button>
-                <button type="button" class="ad-btn ad-btn--outline" data-part="found" data-found-back="" hidden="">Back</button>
-                <div class="ad-result" data-part="founddone" role="status" tabindex="-1" hidden="">
-                  <span class="ad-tick" aria-hidden="true"><span class="material-symbols-rounded">check</span></span>
-                  <p class="ad-result-msg"><b>All sorted, thank you!</b><br><span data-found-msg=""></span></p>
-                  <button type="button" class="ad-btn ad-btn--navy" data-found-ok-done="">Done</button>
-                </div>
-                <div class="ad-result" data-part="done" data-cant-done="" role="status" tabindex="-1" hidden="">
-                  <span class="ad-tick" aria-hidden="true"><span class="material-symbols-rounded">check</span></span>
-                  <p class="ad-result-msg">All good. Thanks for letting us know.<br>We’ll find a replacement.</p>
-                  <button type="button" class="ad-btn ad-btn--navy" data-cant-ok="">Done</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="ad-screen" id="ad-screen-4" hidden="">
-            <div class="ad-apphead"><button type="button" class="ad-homebtn" data-home="" aria-label="Home"><svg viewBox="0 0 12 26" width="10" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5L4 13l6 6.5"></path></svg><img class="ad-avatar" src="/assets/216bdd7ff5955677.webp" alt="" width="160" height="160" decoding="async" loading="lazy"></button><span class="ad-church">Riverside Community Church</span><span class="ad-menu" aria-hidden="true"><svg class="ad-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span></div>
-            <div class="ad-body">
-              <div class="ad-eyerow"><span class="ad-eyebrow">Availability</span><button type="button" class="ad-back" data-home="" aria-label="Back to home">← Back</button></div>
-              <h3 class="ad-h ad-h--av">Future Availability - Sunday</h3>
-              <div class="ad-avkey"><span class="g">✓ Available</span><span class="a">? Unsure</span><span class="r">✗ Unavailable</span></div>
-              <p class="ad-sub" role="status" data-av-status="">Tap a date to change it. Saves as you go.</p>
-              <div class="ad-av-grid">
-                <button type="button" class="ad-av ad-beckon" data-state="0" aria-label="Sunday, 8 Nov: Available. Tap to change."><span class="d">Sunday, 8 Nov</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-                <button type="button" class="ad-av" data-state="0" aria-label="Sunday, 15 Nov: Available. Tap to change."><span class="d">Sunday, 15 Nov</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-                <button type="button" class="ad-av" data-state="0" aria-label="Sunday, 22 Nov: Available. Tap to change."><span class="d">Sunday, 22 Nov</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-                <button type="button" class="ad-av" data-state="0" aria-label="Sunday, 29 Nov: Available. Tap to change."><span class="d">Sunday, 29 Nov</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-                <button type="button" class="ad-av" data-state="0" aria-label="Sunday, 6 Dec: Available. Tap to change."><span class="d">Sunday, 6 Dec</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-                <button type="button" class="ad-av" data-state="0" aria-label="Sunday, 13 Dec: Available. Tap to change."><span class="d">Sunday, 13 Dec</span><span class="sym" aria-hidden="true">✓</span><span class="s">Available</span></button>
-              </div>
-            </div>
+            <div class="ap-view" data-ap-view="" id="ad-view"><div class="ap-home-screen ap-home-screen--tight"><div class="ap-home-card"><div class="ap-notif-card__header"><button type="button" class="ap-home-card__header-btn" data-do="tab" data-tab="alerts" aria-label="Notifications, latest 9.41am"><span class="ap-home-card__icon ap-home-card__icon--gold"><span class="ap-msr" aria-hidden="true">campaign</span></span><span class="ap-home-card__header-btn__pill"><span class="ap-home-card__header-btn__label">Notifications</span></span><span class="ap-notif-card__time">9.41am</span></button></div><div class="ap-notif-bubble-wrap"><div class="ap-notif-item"><div class="ap-notif-item__body">Hi Sam, can you cover Sound on Sun 25 Oct?</div></div><div class="ap-notif-bubble-wrap__actions"><button type="button" class="ap-home-card__respond-link ad-beckon" data-do="respond">Respond</button></div></div></div><div class="ap-home-card"><button type="button" class="ap-home-card__header-btn" data-do="tab" data-tab="roster"><span class="ap-home-card__icon ap-home-card__icon--navy"><span class="ap-msr" aria-hidden="true">calendar_month</span></span><span class="ap-home-card__header-btn__pill"><span class="ap-home-card__header-btn__label">Next Rostered</span></span></button><div class="ap-next-assignment-list"><div class="ap-next-assignment-item"><div class="ap-home-card__title ap-next-assignment-item__title"><span>Sun 18 Oct</span><span class="ap-next-assignment-item__action"><button type="button" class="ap-home-card__cant-make-it-link" data-do="cant" data-id="a1" aria-label="Can’t make it: Welcome on Sunday 18 Oct">Can’t make it</button></span></div><div class="ap-home-card__body">Welcome — Sunday</div></div><div class="ap-next-assignment-item ap-next-assignment-item--stacked"><div class="ap-home-card__title ap-next-assignment-item__title"><span>Sun 1 Nov</span><span class="ap-next-assignment-item__action"><button type="button" class="ap-home-card__cant-make-it-link" data-do="cant" data-id="a3" aria-label="Can’t make it: Music on Sunday 1 Nov">Can’t make it</button></span></div><div class="ap-home-card__body">Music — Sunday</div></div></div></div><div class="ap-home-card ap-home-card--avail"><div class="ap-avail-home__head"><span class="ap-avail-home__icon"><svg class="ap-avail-home__away" aria-hidden="true" viewBox="0 -960 960 960" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><path d="M194-774h572q28 0 28 28v600q0 28-28 28H194q-28 0-28-28v-600q0-28 28-28ZM166-602h628M300-868v94M660-868v94M392-448l176 176M568-448l-176 176"></path></svg></span><h3 class="ap-avail-home__title">Away</h3><div class="ap-avail-roster-type-row ap-avail-home__tabs" role="group" aria-label="Rosters"><button type="button" class="ap-avail-roster-type-pill ap-avail-home__tab ap-avail-roster-type-pill--active" aria-pressed="true" data-do="pick" data-roster="Sunday"><span class="ap-msr ap-roster-icon" aria-hidden="true">church</span><span class="ap-avail-home__tab-name">Sunday</span></button><button type="button" class="ap-avail-roster-type-pill ap-avail-home__tab" aria-pressed="false" data-do="pick" data-roster="Community Meal"><span class="ap-msr ap-roster-icon" aria-hidden="true">soup_kitchen</span><span class="ap-avail-home__tab-name">Community Meal</span></button></div></div><div class="ap-avail-strip"><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="0" aria-label="Sunday 8 Nov, Available"><span class="ap-avail-strip__chip-day">8</span><span class="ap-avail-strip__chip-month">NOV</span><span class="ap-avail-strip__chip-icon">✓</span></button><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="1" aria-label="Sunday 15 Nov, Available"><span class="ap-avail-strip__chip-day">15</span><span class="ap-avail-strip__chip-month">NOV</span><span class="ap-avail-strip__chip-icon">✓</span></button><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="2" aria-label="Sunday 22 Nov, Available"><span class="ap-avail-strip__chip-day">22</span><span class="ap-avail-strip__chip-month">NOV</span><span class="ap-avail-strip__chip-icon">✓</span></button><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="3" aria-label="Sunday 29 Nov, Available"><span class="ap-avail-strip__chip-day">29</span><span class="ap-avail-strip__chip-month">NOV</span><span class="ap-avail-strip__chip-icon">✓</span></button><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="4" aria-label="Sunday 6 Dec, Available"><span class="ap-avail-strip__chip-day">6</span><span class="ap-avail-strip__chip-month">DEC</span><span class="ap-avail-strip__chip-icon">✓</span></button><button type="button" class="ap-avail-strip__chip ap-avail-strip__chip--available" data-do="strip" data-i="5" aria-label="Sunday 13 Dec, Available"><span class="ap-avail-strip__chip-day">13</span><span class="ap-avail-strip__chip-month">DEC</span><span class="ap-avail-strip__chip-icon">✓</span></button></div><button type="button" class="ap-avail-home__open" data-do="tab" data-tab="away"><span class="ap-avail-home__open-text">Tap to change future availability</span><span class="ap-msr" aria-hidden="true">chevron_right</span></button></div></div></div>
+            <nav class="ap-app-tabs" aria-label="App tabs"><button type="button" class="ap-app-tab" data-do="tab" data-tab="alerts"><span class="ap-msr" aria-hidden="true">campaign</span><span class="ap-app-tab__label">Alerts</span></button><button type="button" class="ap-app-tab" data-do="tab" data-tab="roster"><span class="ap-msr" aria-hidden="true">calendar_month</span><span class="ap-app-tab__label">Roster</span></button><button type="button" class="ap-app-tab" data-do="tab" data-tab="away"><svg class="ap-app-tab__svg" data-icon="event_busy" aria-hidden="true" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Z"></path><path d="M388-452l184 184M572-452l-184 184" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"></path></svg><span class="ap-app-tab__label">Away</span><span class="ap-sr-only">, your availability</span></button><button type="button" class="ap-app-tab" data-do="tab" data-tab="news"><span class="ap-msr" aria-hidden="true">newspaper</span><span class="ap-app-tab__label">News</span></button><button type="button" class="ap-app-tab" data-do="tab" data-tab="casts" aria-label="Podcasts"><span class="ap-msr" aria-hidden="true">podcasts</span><span class="ap-app-tab__label">Casts</span></button></nav>
+            <div class="ap-modal-overlay" data-ap-sheet="" role="dialog" aria-modal="true" aria-labelledby="ad-sheet-title" hidden=""></div>
+            <div class="ap-sr-only" data-ap-say="" aria-live="polite"></div>
           </div>
         </div>
         <div class="appdemo-foot">
@@ -1253,7 +1102,7 @@
 
 
 
-<script src="/assets/793148192edd1207.js" defer></script>
+<script src="/assets/f0e0b9a7d08f194f.js" defer></script>
 
 
 
