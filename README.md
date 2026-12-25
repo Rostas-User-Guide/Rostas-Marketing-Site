@@ -56,6 +56,22 @@ node scripts/bundle_script.js put raw-export.html <id> demo.jsx
 To see the whole page with its pictures and demos before pushing, serve the
 repo folder with any static server and open `/raw-export.html`.
 
+### The app phone on the home page (26 Dec 2026)
+
+The clickable phone in "The Rostas app" section is the volunteer app's own
+markup and CSS (class names prefixed `ap-`), its fonts and its icons, with
+made-up data and nothing sent anywhere. It matches app v208. When the app's
+look changes, refresh it after `extract` and before `pack`:
+
+```bash
+node scripts/app_demo_css.js ../MobileRostas/css/app.css page.html
+```
+
+That copies the app's current styling. Wording or layout changes in the
+app's `js/app.js` are copied by hand into the demo's script in the page:
+each function there mirrors one screen of the app. A new icon also needs its
+font swapped (`--add-image` takes `.woff2` files; use a new id).
+
 Every beta link (top ribbon, menu button, hero, pricing card, final call
 to action, footer) carries `data-rostas-beta`, which makes the checkout
 script open the beta message. The message links to the beta form

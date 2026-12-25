@@ -27,7 +27,8 @@ import sys
 TEMPLATE_RE = re.compile(r'(<script type="__bundler/template"[^>]*>)(.*?)(</script>)', re.S)
 MANIFEST_RE = re.compile(r'(<script type="__bundler/manifest"[^>]*>)(\s*\{)', re.S)
 ID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+        ".woff2": "font/woff2"}
 
 
 def encode(page):
