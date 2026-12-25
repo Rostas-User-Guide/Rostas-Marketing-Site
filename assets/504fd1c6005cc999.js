@@ -79,9 +79,9 @@ var CHAIN_STAGES = [{
 }];
 var CHAIN_LAST = CHAIN_STAGES.length - 1;
 var CHAIN_PRIYA_YES = 6;
-// When each stage starts, in ms after Find sub is clicked (10 Dec 2026: half the
-// original speed, so each step can be read).
-var CHAIN_TIMES = [0, 0, 6000, 14000, 22000, 30000, 38000, 44000];
+// When each stage starts, in ms after Find sub is clicked (26 Dec 2026: 28 seconds
+// in all; it was 22 at first, then 44).
+var CHAIN_TIMES = [0, 0, 3500, 9000, 14000, 19000, 24000, 28000];
 var CHAIN_BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
 var CHAIN_BOARD_ROWS = [{
   d: 'Sun 31 May',
@@ -400,7 +400,7 @@ function AppReplacementPhone(_ref4) {
     if (stageIdx !== 2 && stageIdx !== 3) return;
     var t = setTimeout(function () {
       return setLater(true);
-    }, stageIdx === 2 ? 4000 : 2000);
+    }, stageIdx === 2 ? 2800 : 1300);
     return function () {
       return clearTimeout(t);
     };
