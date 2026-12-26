@@ -124,10 +124,18 @@
     el.className = 'ap-avail-save-status' + (st.saved === 'saved' ? ' ap-avail-save-status--saved' : '');
     el.textContent = st.saved === 'saving' ? 'Saving…' : st.saved === 'saved' ? '✓ Saved' : 'Tap a date to change it. Saves as you go.';
   }
+  /* Home opens a touch scrolled, so the Notifications heading and the line at
+     the foot of Away ("Tap to change future availability") both show. */
+  function homeTop(){
+    var y = view.offsetTop, head = view.querySelector('.ap-home-card__header-btn__label'), foot = view.querySelector('.ap-avail-home__open');
+    var at = function(el){ var t = 0; for (; el && el !== view && view.contains(el); el = el.offsetParent) t += el.offsetTop; return t; };
+    var bar = app.querySelector('.ap-app-tabs').offsetTop - y;
+    return Math.max(0, Math.min(at(foot) + foot.offsetHeight - bar, at(head) - 10));
+  }
   function draw(keepPlace){
     var top = view.scrollTop;
     view.innerHTML = HTML[screen]();
-    view.scrollTop = keepPlace ? top : 0;
+    view.scrollTop = keepPlace ? top : screen === 'home' ? homeTop() : 0;
     showStatus(); beckon();
     chev.hidden = screen === 'home';
     [].forEach.call(app.querySelectorAll('.ap-app-tab'), function(t){
@@ -191,8 +199,12 @@
     caption.textContent = text; tryit.textContent = tip;
   }
   function side(i){ return steps[i].querySelector('.appdemo-side').textContent; }
-  function go(i){   /* a step always starts from the same made-up roster */
-    fresh(); closeSheet(true);
+  /* A step keeps what the visitor has done. Steps 1 and 2 need a request to
+     answer, and step 3 a date to give up, so only those come back. */
+  function go(i){
+    closeSheet(true); st.playing = -1;
+    if (i < 2) { st.answered = ''; byId('a2').on = false; }
+    if (i === 2 && !mine().length) byId('a1').on = byId('a3').on = true;
     screen = ['home', 'home', 'roster', 'away'][i]; draw();
     mark_(i, side(i), TRYIT[i]);
     if (i === 1) helpSheet(true);
@@ -244,7 +256,8 @@
   });
 
   /* The app is drawn at its 372px width and scaled to the phone. */
-  function fit(){ var w = phone.clientWidth; if (w) app.style.setProperty('--s', w / 372); }
+  function fit(){ var w = phone.clientWidth; if (w) app.style.setProperty('--s', w / 372); if (screen === 'home' && !root.classList.contains('is-touched') && view.firstChild) view.scrollTop = homeTop(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('resize', fit); window.addEventListener('load', fit); fit();
-  go(0);
+  fresh(); go(0);
 })();

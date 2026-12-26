@@ -64,13 +64,22 @@ made-up data and nothing sent anywhere. It matches app v208. When the app's
 look changes, refresh it after `extract` and before `pack`:
 
 ```bash
-node scripts/app_demo_css.js ../MobileRostas/css/app.css page.html
+node scripts/app_demo_css.js ../MobileRostas/css/app.css page.html frame.jsx avail.jsx replace.jsx
 ```
+
+The three .jsx files are the PhoneFrame, AvailabilityDemo and ReplacementDemo
+scripts from `bundle_script.js get`. Leave them out and their styling is lost.
 
 That copies the app's current styling. Wording or layout changes in the
 app's `js/app.js` are copied by hand into the demo's script in the page:
 each function there mirrors one screen of the app. A new icon also needs its
 font swapped (`--add-image` takes `.woff2` files; use a new id).
+
+The other app phones match the app too (26 Dec 2026): `AppPhone` in the
+PhoneFrame script draws the availability phone and Jamie's phone, the two
+message phones (`.msg-phone--app`) are the same markup in the page, and the
+phone at the top is six screenshots of the real app (420×858 with the frame,
+ids in `#hero-shots`).
 
 Every beta link (top ribbon, menu button, hero, pricing card, final call
 to action, footer) carries `data-rostas-beta`, which makes the checkout

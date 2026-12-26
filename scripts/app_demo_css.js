@@ -1,24 +1,24 @@
 #!/usr/bin/env node
-/* The app phone on the home page (#appdemo) wears the volunteer app's own CSS.
+/* The app phones on the home page wear the volunteer app's own CSS.
  *
- *   node scripts/app_demo_css.js path/to/MobileRostas/css/app.css page.html
+ *   node scripts/app_demo_css.js path/to/MobileRostas/css/app.css page.html frame.jsx avail.jsx replace.jsx
  *
- * Reads page.html (from export_template.py extract), finds every ap-… class
- * the demo uses, takes the matching light-mode rules from the app's app.css
+ * Reads page.html (from export_template.py extract) and the packed demo
+ * scripts (from bundle_script.js get), finds every ap-… class they use, takes the matching light-mode rules from the app's app.css
  * as they apply on a 372px-wide phone, prefixes them, and rewrites the block
  * between the "from the volunteer app" markers in page.html. Needs Playwright.
  * Then compare the demo's markup with js/app.js: this only copies the look.
  */
 const fs = require('fs');
 const { chromium } = require('playwright');
-const [appCss, pagePath] = process.argv.slice(2);
-if (!appCss || !pagePath) { console.error('usage: app_demo_css.js app.css page.html'); process.exit(1); }
+const [appCss, pagePath, ...demoPaths] = process.argv.slice(2);
+if (!appCss || !pagePath) { console.error('usage: app_demo_css.js app.css page.html [demo.jsx …]'); process.exit(1); }
 const START = '/* ═══ from the volunteer app: made by scripts/app_demo_css.js, do not edit ═══ */';
 const END = '/* ═══ end of the volunteer app ═══ */';
 const page = fs.readFileSync(pagePath, 'utf8');
 const a = page.indexOf(START), b = page.indexOf(END);
 if (a === -1 || b < a) { console.error('Markers not found in the page.'); process.exit(1); }
-const rest = page.slice(0, a) + page.slice(b);
+const rest = page.slice(0, a) + page.slice(b) + demoPaths.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 const used = [...new Set((rest.match(/\bap-[a-z][\w-]*/g) || []).map((c) => c.slice(3)))];
 // Class names the demo's script finishes with a status, e.g. 'ap-avail-card--' + key.
 const stems = used.filter((c) => c.endsWith('-'));
