@@ -63,6 +63,6 @@ function RosterBoardShowcase() {
     className: "bc"
   }, /*#__PURE__*/React.createElement("span", {
     className: "material-symbols-rounded"
-  }, "trending_up"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, "Frequency at a glance"), /*#__PURE__*/React.createElement("p", null, "A per-volunteer counter shows ", /*#__PURE__*/React.createElement("em", null, "4 assignments / 8 weeks"), " \u2014 nobody gets over-rostered.")))));
+  }, "trending_up"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, "Frequency at a glance"), /*#__PURE__*/React.createElement("p", null, "A per-volunteer counter shows ", /*#__PURE__*/React.createElement("em", null, "4 assignments / 8 weeks"), ", so you can see who is doing a lot.")))));
 }
 window.RosterBoardShowcase = RosterBoardShowcase;
