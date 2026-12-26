@@ -19,7 +19,7 @@
   week they'll do; the Roster Board shows a Daily roster as a calendar
 - Messaging: send any group of volunteers a message (by app, email or text,
   once each), ask for a thumbs up or down, or send a poll to find a date that
-  suits everyone. Answers come back to one Replies box
+  suits everyone. Answers come back to one Messages and replies page
 
 ## Who it's for
 Churches first. Also sports clubs, community meals, op shops, food banks,
