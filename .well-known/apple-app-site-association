@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["L5A2TQ4GVM.app.rostas.mobile"],
+        "components": [
+          { "/": "/r", "comment": "Short links in texts and emails: rostas.app/r?t=..." },
+          { "/": "/r/" }
+        ]
+      }
+    ]
+  }
+}
