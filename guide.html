@@ -289,7 +289,7 @@
     {
       id: 'clip3a',
       title: 'The verification warning',
-      caption: "Google will show an “unverified app” warning. It shows this for every new copy of Rostas, because your copy lives in your own Google account and Google hasn't reviewed it. Click Advanced, then Go to… (unsafe)."
+      caption: "Google will show an “unverified app” warning. It shows this for every new copy of Rostas, because your copy lives in your own Google account and Google hasn't reviewed it. Click Go to… (unsafe), not Back to safety. If you see Google's older screen, click Advanced first."
     },
     {
       id: 'clip3b',
@@ -398,7 +398,7 @@
     el('skip-link').classList.toggle('hidden', !s.id);
     el('pop-video-btn').style.display = s.id ? '' : 'none';
     if (s.id){
-      video.src = '/videos/' + s.id + '.mp4?v=20261224c';
+      video.src = '/videos/' + s.id + '.mp4?v=20261228a';
       video.load();
       if (autoplay) play();
     }
