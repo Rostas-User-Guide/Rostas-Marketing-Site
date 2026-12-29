@@ -114,16 +114,18 @@
     // Wording agreed with Guy 12 Oct 2026: first group is ten churches (five
     // until 4 Nov 2026); no subscription charge in the beta, texts are still
     // paid for. 23 Nov 2026 (bug hunt S4, Guy): New Zealand and Australia.
+    // 29 Dec 2026 (Guy): welcomes every kind of volunteer organisation, not
+    // only churches, and no longer gives a number.
     var body = document.createElement("p");
     body.setAttribute("style", "color:#3d4a5c;font-size:15px;line-height:1.5;margin:0 0 20px 0;");
-    body.textContent = "We're starting with ten churches in New Zealand and Australia. There's no subscription charge during the beta, and you pay only for the texts you send. Tell us about your church and we'll be in touch.";
+    body.textContent = "We're inviting a small number of volunteer organisations in New Zealand and Australia: community groups, clubs, op shops, charities, churches and more. There's no subscription charge during the beta, and you pay only for the texts you send. Tell us about your organisation and we'll be in touch.";
 
     var formLink = document.createElement("a");
     formLink.id = "rostas-beta-form-link";
     formLink.href = BETA_FORM_URL;
     formLink.target = "_blank";
     formLink.rel = "noopener";
-    formLink.textContent = "Tell us about your church";
+    formLink.textContent = "Tell us about your organisation";
     formLink.setAttribute("style", [
       "display:block", "background:#b8932a", "color:#ffffff",
       "border-radius:8px", "padding:12px 24px", "font-size:15px",
