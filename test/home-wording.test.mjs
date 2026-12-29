@@ -28,9 +28,17 @@ test("S4: home page, llms.txt, beta pop-up and terms agree: New Zealand and Aust
   assert.match(terms, /invited organisations in New Zealand and Australia/);
   assert.match(home, /New Zealand and Australia, by invitation while we're in beta\./);
   assert.match(llms, /New Zealand and Australia, by invitation while Rostas is in beta\./);
-  assert.match(popup, /We're starting with ten churches in New Zealand and Australia\./);
+  assert.match(popup, /We're inviting a small number of volunteer organisations in New Zealand and Australia:/);
   for (const [name, text] of [["home", home], ["llms.txt", llms], ["pop-up", popup]]) {
     assert.doesNotMatch(text, /Australia to follow/, name);
     assert.doesNotMatch(text, /ten New Zealand churches|small number of NZ churches/, name);
   }
+});
+
+// 29 Dec 2026 (Guy): "ten churches" could put off other volunteer organisations.
+test("the beta pop-up speaks to every volunteer organisation, not only churches", () => {
+  const popup = readFileSync(root + "scripts/checkout-script.html", "utf8").replace(/^\s*\/\/.*$/gm, "");
+  assert.match(popup, /textContent = "Tell us about your organisation"/);
+  assert.match(popup, /community groups, clubs, op shops, charities, churches and more/);
+  assert.doesNotMatch(popup, /ten churches|your church/);
 });
