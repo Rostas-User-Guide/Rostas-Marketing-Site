@@ -298,13 +298,13 @@
     },
     {
       id: 'clip4',
-      title: 'Copy your web app URL',
-      caption: 'Copy the Web app URL (not the Deployment ID) using the Copy button next to it, and save it somewhere safe.'
+      title: 'Copy your link and open Rostas',
+      caption: 'Copy the Web app URL (not the Deployment ID), save it somewhere safe, and paste it into a new tab to open the Rostas Setup Wizard. If Google says “Sorry, unable to open the file”, your browser is signed in to more than one Google account: open the link in an Incognito window (Ctrl+Shift+N) instead. No sign-in needed.'
     },
     {
       id: 'clip5',
-      title: "You're in",
-      caption: 'Paste your Web app URL into a new tab to open your Rostas Setup Wizard, and bookmark it. If Google says “Sorry, unable to open the file”, your browser is signed in to more than one Google account: open the link in an Incognito window (Ctrl+Shift+N) instead. No sign-in needed.'
+      title: 'Finish your set-up',
+      caption: 'Bookmark Rostas and finish the wizard. Then open your spreadsheet and click "Start automatic jobs", then "Start now", so reminders go out.'
     }
   ];
 
@@ -398,7 +398,7 @@
     el('skip-link').classList.toggle('hidden', !s.id);
     el('pop-video-btn').style.display = s.id ? '' : 'none';
     if (s.id){
-      video.src = '/videos/' + s.id + '.mp4?v=20261229d';
+      video.src = '/videos/' + s.id + '.mp4?v=20261229e';
       video.load();
       if (autoplay) play();
     }
