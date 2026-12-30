@@ -17,6 +17,10 @@
 - Daily rosters for shops and food banks open several days a week: choose
   the days you're open, each volunteer's usual days and how many days a
   week they'll do; the Roster Board shows a Daily roster as a calendar
+- Timesheets for paid staff rostered beside volunteers: tick a role as paid,
+  and Rostas records the shifts each employee or contractor works; the
+  coordinator corrects times, approves each pay period and exports a CSV for
+  payroll (Rostas doesn't work out tax, holiday pay or payslips)
 - Messaging: send any group of volunteers a message (by app, email or text,
   once each), ask for a thumbs up or down, or send a poll to find a date that
   suits everyone. Answers come back to one Messages and replies page
