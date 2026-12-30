@@ -113,14 +113,6 @@
 
   .caption{ font-size:14.5px; line-height:1.6; color:var(--text); margin:0 0 16px; }
 
-  /* A short extra note some steps need, such as a different browser */
-  .step-tip{
-    font-size:14.5px; line-height:1.6; color:var(--text);
-    background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold-light);
-    border-radius:8px; padding:10px 14px; margin:0 0 16px;
-  }
-  .step-tip strong{ color:var(--navy); }
-
   .step-action{ margin:0 0 20px; }
   .step-action a{
     display:inline-block; font-weight:600; font-size:14.5px;
@@ -204,8 +196,6 @@
   body.in-pip.pip-small h1{ font-size:16px; margin-bottom:6px; }
   body.in-pip.pip-small .video-wrap{ margin-bottom:8px; }
   body.in-pip.pip-small .caption{ font-size:13.5px; margin-bottom:10px; }
-  body.in-pip:not(.pip-small) .step-tip{ display:none; }   /* large = watch; it shows when small, to do the step */
-  body.in-pip.pip-small .step-tip{ font-size:13px; line-height:1.5; padding:8px 10px; margin-bottom:10px; }
   body.in-pip.pip-small .step-action{ margin-bottom:10px; }
   body.in-pip.pip-small .next-btn{ font-size:14px; padding:10px 14px; }
   body.in-pip .skip-link{ display:none; }
@@ -254,7 +244,6 @@
         </div>
         <button class="link-btn pop-video tab-only hidden" id="pop-video-btn" type="button">Pop the video out so it stays on top</button>
         <p class="caption" id="step-caption"></p>
-        <p class="step-tip hidden" id="step-tip"><strong id="step-tip-title"></strong> <span id="step-tip-text"></span></p>
         <div class="btn-row">
         <p class="step-action hidden" id="step-action"><a id="step-action-link" href="#" target="_blank" rel="noopener"></a></p>
         <div class="actions">
@@ -315,12 +304,7 @@
     {
       id: 'clip5',
       title: 'Finish your set-up',
-      caption: 'Bookmark Rostas and finish the wizard. Then open your spreadsheet and click "Start automatic jobs", then "Start now", so reminders go out.',
-      // The clip clicks Chrome's star, which Safari doesn't have.
-      tip: {
-        title: 'No star in your address bar?',
-        text: 'Safari doesn’t have one. Press Command+D on a Mac, or Ctrl+D on Windows or a Chromebook. Name it Rostas and save it to your favourites or bookmarks bar.'
-      }
+      caption: 'Bookmark Rostas and finish the wizard. Then open your spreadsheet and click "Start automatic jobs", then "Start now", so reminders go out.'
     }
   ];
 
@@ -398,9 +382,6 @@
     el('step-label').textContent = 'Step ' + (i + 1);
     el('step-title').textContent = s.title;
     el('step-caption').textContent = s.caption;
-    el('step-tip').classList.toggle('hidden', !s.tip);
-    el('step-tip-title').textContent = s.tip ? s.tip.title : '';
-    el('step-tip-text').textContent = s.tip ? s.tip.text : '';
 
     if (s.action){
       el('step-action-link').textContent = s.action.label;
@@ -417,7 +398,7 @@
     el('skip-link').classList.toggle('hidden', !s.id);
     el('pop-video-btn').style.display = s.id ? '' : 'none';
     if (s.id){
-      video.src = '/videos/' + s.id + '.mp4?v=20261229e';
+      video.src = '/videos/' + s.id + '.mp4?v=20261230a';
       video.load();
       if (autoplay) play();
     }
