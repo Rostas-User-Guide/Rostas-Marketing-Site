@@ -42,3 +42,17 @@ test("the beta pop-up speaks to every volunteer organisation, not only churches"
   assert.match(popup, /community groups, clubs, op shops, charities, churches and more/);
   assert.doesNotMatch(popup, /ten churches|your church/);
 });
+
+// 31 Dec 2026 (Guy): the invitation can land in Gmail's Promotions tab.
+test("the beta pop-up says where the reply comes from and where to look for it", () => {
+  const popup = readFileSync(root + "scripts/checkout-script.html", "utf8");
+  assert.match(popup, /comes by email from info@rostas\.app/);
+  assert.match(popup, /check the Promotions tab and Spam too/);
+  assert.match(popup, /box\.appendChild\(watch\)/);
+});
+
+// 31 Dec 2026 (Guy): "access to your data may be lost" reads like data loss.
+test("set-up explains Google's second warning, on the page and in the video guide", () => {
+  assert.match(readFileSync(root + "welcome.html", "utf8"), /doesn't mean any of your data will be deleted/);
+  assert.match(readFileSync(root + "guide.html", "utf8"), /doesn’t mean your data will be deleted/);
+});

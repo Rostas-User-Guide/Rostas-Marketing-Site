@@ -120,6 +120,11 @@
     body.setAttribute("style", "color:#3d4a5c;font-size:15px;line-height:1.5;margin:0 0 20px 0;");
     body.textContent = "We're inviting a small number of volunteer organisations in New Zealand and Australia: community groups, clubs, op shops, charities, churches and more. There's no subscription charge during the beta, and you pay only for the texts you send. Tell us about your organisation and we'll be in touch.";
 
+    // 31 Dec 2026 (Guy): Gmail filed the invitation under Promotions.
+    var watch = document.createElement("p");
+    watch.setAttribute("style", "color:#3d4a5c;font-size:14px;line-height:1.5;margin:0 0 20px 0;");
+    watch.textContent = "Our reply comes by email from info@rostas.app, usually within a few days. If you use Gmail, check the Promotions tab and Spam too.";
+
     var formLink = document.createElement("a");
     formLink.id = "rostas-beta-form-link";
     formLink.href = BETA_FORM_URL;
@@ -164,6 +169,7 @@
 
     box.appendChild(heading);
     box.appendChild(body);
+    box.appendChild(watch);
     box.appendChild(formLink);
     box.appendChild(alt);
     box.appendChild(closeBtn);
