@@ -83,25 +83,70 @@ var CHAIN_PRIYA_YES = 6;
 // in all; it was 22 at first, then 44).
 var CHAIN_TIMES = [0, 0, 3500, 9000, 14000, 19000, 24000, 28000];
 var CHAIN_BOARD_ROLES = ['Welcome team', 'Sound', 'Morning tea'];
+// 1 Jan 2027: the cards carry the real board's badges. rel: 'tog' = Paired
+// (rostered with their household or buddy), 'apart' = Not paired (they're on
+// different dates); link = the same person on two linked roles that day.
+// Maya Patel is Sam's household, so both show Not paired until Sam is off.
 var CHAIN_BOARD_ROWS = [{
   d: 'Sun 31 May',
   dd: '31 May',
-  c: ['Alex Moore', 'Ben Nakamura', 'Grace Hohepa']
+  c: [{
+    n: 'Maya Patel',
+    rel: 'apart',
+    sam: true
+  }, {
+    n: 'Ben Nakamura',
+    rel: 'tog'
+  }, {
+    n: 'Grace Hohepa',
+    rel: 'tog'
+  }]
 }, {
   d: 'Sun 7 Jun',
   dd: '7 Jun',
-  c: [null, 'Rachel Osei', 'Tom Bradshaw']
+  c: [null, {
+    n: 'Rachel Osei'
+  }, {
+    n: 'Tom Bradshaw'
+  }]
 }, {
   d: 'Sun 14 Jun',
   dd: '14 Jun',
-  c: ['Hannah Tane', 'Liam Fraser', 'Emma Larsen']
+  c: [{
+    n: 'Hannah Tane'
+  }, {
+    n: 'Liam Fraser',
+    link: true
+  }, {
+    n: 'Liam Fraser',
+    link: true
+  }]
 }];
 
+/* The small circles at the bottom right of a card, as on the real board. */
+function DeskBadges(_ref) {
+  var rel = _ref.rel,
+    link = _ref.link;
+  if (!rel && !link) return null;
+  return /*#__PURE__*/React.createElement("span", {
+    className: "desk-badges",
+    "aria-hidden": "true"
+  }, link && /*#__PURE__*/React.createElement("span", {
+    className: "desk-badge desk-badge--link"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "link")), rel && /*#__PURE__*/React.createElement("span", {
+    className: "desk-badge desk-badge--" + rel
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "group")));
+}
+
 /* The steps so far for one screen, shown directly above it. */
-function ChainCaption(_ref) {
-  var screen = _ref.screen,
-    stageIdx = _ref.stageIdx,
-    children = _ref.children;
+function ChainCaption(_ref2) {
+  var screen = _ref2.screen,
+    stageIdx = _ref2.stageIdx,
+    children = _ref2.children;
   var entries = [];
   var _loop = function _loop(i) {
     if (CHAIN_STAGES[i].screen === screen) {
@@ -288,10 +333,23 @@ function ReplacementDemo() {
   }), /*#__PURE__*/React.createElement("span", {
     className: "desk-url"
   }, "Riverside Community Church \xB7 Roster Board")), /*#__PURE__*/React.createElement("div", {
-    className: "desk-bar"
-  }, stageIdx === 0 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    className: "desk-bar" + (stageIdx === 0 ? " desk-bar--card" : "")
+  }, stageIdx === 0 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "desk-bar-info"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "desk-bar-name"
+  }, "Sam Patel"), /*#__PURE__*/React.createElement("span", {
+    className: "desk-bar-prof"
+  }, "Once every 4 weeks \xB7 Household: Maya Patel"), /*#__PURE__*/React.createElement("span", {
+    className: "desk-bar-x material-symbols-rounded",
+    "aria-hidden": "true"
+  }, "close")), /*#__PURE__*/React.createElement("div", {
+    className: "desk-bar-btns"
+  }, /*#__PURE__*/React.createElement("span", {
     className: "desk-btn desk-btn--white"
-  }, "Open Sam's Profile"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "visibility"), "Profile"), /*#__PURE__*/React.createElement("span", {
     className: "desk-findsub"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -305,13 +363,21 @@ function ReplacementDemo() {
     className: "material-symbols-rounded"
   }, "touch_app"), "Sam can't make it. Click Find sub")), /*#__PURE__*/React.createElement("span", {
     className: "desk-btn desk-btn--pink"
-  }, "Empty"), /*#__PURE__*/React.createElement("span", {
-    className: "desk-tell"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "box"
-  }, '✓'), "Tell Sam"), /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "ink_eraser"), "Empty"), /*#__PURE__*/React.createElement("span", {
     className: "desk-btn desk-btn--yellow"
-  }, "Replace")) : /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "sync_alt"), "Replace"), /*#__PURE__*/React.createElement("span", {
+    className: "desk-btn desk-btn--orange"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "swap_horiz"), "Swap"), /*#__PURE__*/React.createElement("span", {
+    className: "desk-btn desk-btn--green"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "add"), "Person"))) : /*#__PURE__*/React.createElement("span", {
     className: "desk-bar-note"
   }, stageIdx < CHAIN_LAST ? 'Finding a sub for Welcome team, Sun 7 Jun…' : 'Priya R. is on Welcome team, Sun 7 Jun')), /*#__PURE__*/React.createElement("div", {
     className: "desk-body" + (stageIdx === 0 ? " is-idle" : "")
@@ -322,6 +388,29 @@ function ReplacementDemo() {
   }, "Sunday Roster Board"), /*#__PURE__*/React.createElement("span", {
     className: "live"
   }, "Live roster")), /*#__PURE__*/React.createElement("div", {
+    className: "desk-key",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+    className: "k k--f"
+  }), "Filled"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+    className: "k k--p"
+  }), "Pending"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+    className: "k k--v"
+  }), "Unfilled"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+    className: "k k--c"
+  }), "Subs chain"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    className: "desk-badge desk-badge--tog"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "group")), "Paired"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    className: "desk-badge desk-badge--apart"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "group")), "Not paired"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    className: "desk-badge desk-badge--link"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-rounded"
+  }, "link")), "Linked roles")), /*#__PURE__*/React.createElement("div", {
     className: "desk-grid"
   }, /*#__PURE__*/React.createElement("div", null), CHAIN_BOARD_ROLES.map(function (r, i) {
     return /*#__PURE__*/React.createElement("div", {
@@ -333,8 +422,8 @@ function ReplacementDemo() {
       key: ri
     }, /*#__PURE__*/React.createElement("div", {
       className: "desk-date"
-    }, row.d), row.c.map(function (n, ci) {
-      return n === null ? /*#__PURE__*/React.createElement("div", {
+    }, row.d), row.c.map(function (c, ci) {
+      return c === null ? /*#__PURE__*/React.createElement("div", {
         key: ci,
         className: "desk-card desk-card--live " + cellClass,
         "aria-live": "polite"
@@ -342,14 +431,19 @@ function ReplacementDemo() {
         className: "n"
       }, cellName), /*#__PURE__*/React.createElement("div", {
         className: "m"
-      }, cellMeta)) : /*#__PURE__*/React.createElement("div", {
+      }, cellMeta, /*#__PURE__*/React.createElement(DeskBadges, {
+        rel: stageIdx < CHAIN_LAST ? 'apart' : null
+      }))) : /*#__PURE__*/React.createElement("div", {
         key: ci,
         className: "desk-card is-filled"
       }, /*#__PURE__*/React.createElement("div", {
         className: "n"
-      }, n), /*#__PURE__*/React.createElement("div", {
+      }, c.n), /*#__PURE__*/React.createElement("div", {
         className: "m"
-      }, row.dd));
+      }, row.dd, /*#__PURE__*/React.createElement(DeskBadges, {
+        rel: c.sam && stageIdx === CHAIN_LAST ? null : c.rel,
+        link: c.link
+      })));
     }));
   }))))), /*#__PURE__*/React.createElement("div", {
     className: "chain-col chain-col--jamie" + (on === 'jamie' ? " is-on" : "") + (stageIdx < 2 ? " is-waiting" : ""),
@@ -377,20 +471,20 @@ function ReplacementDemo() {
 /* Jamie has the app (v208): the request arrives on Home, Jamie opens it, taps
    Sorry, I can't, and gets the app's thank you. From the next step on the sheet
    is closed and Home shows the request as answered. */
-var JAMIE_DATES = [['Jul', 5], ['Jul', 12], ['Jul', 19], ['Jul', 26]].map(function (_ref2) {
-  var _ref3 = _slicedToArray(_ref2, 2),
-    m = _ref3[0],
-    d = _ref3[1];
+var JAMIE_DATES = [['Jul', 5], ['Jul', 12], ['Jul', 19], ['Jul', 26]].map(function (_ref3) {
+  var _ref4 = _slicedToArray(_ref3, 2),
+    m = _ref4[0],
+    d = _ref4[1];
   return {
     m: m,
     d: d,
     s: 'Available'
   };
 });
-function AppReplacementPhone(_ref4) {
-  var stageIdx = _ref4.stageIdx,
-    role = _ref4.role,
-    date = _ref4.date;
+function AppReplacementPhone(_ref5) {
+  var stageIdx = _ref5.stageIdx,
+    role = _ref5.role,
+    date = _ref5.date;
   var _React$useState5 = React.useState(false),
     _React$useState6 = _slicedToArray(_React$useState5, 2),
     later = _React$useState6[0],
@@ -478,10 +572,10 @@ function AppReplacementPhone(_ref4) {
 }
 
 /* Priya has no app: a text with a short link, which opens the Can you help? page. */
-function TextReplacementPhone(_ref5) {
-  var stageIdx = _ref5.stageIdx,
-    role = _ref5.role,
-    date = _ref5.date;
+function TextReplacementPhone(_ref6) {
+  var stageIdx = _ref6.stageIdx,
+    role = _ref6.role,
+    date = _ref6.date;
   if (stageIdx < 4) return null;
   if (stageIdx === 4) {
     return /*#__PURE__*/React.createElement(PhoneFrame, {

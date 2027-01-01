@@ -1951,6 +1951,7 @@ footer.foot {
 }
 .desk-hint .material-symbols-rounded { font-size: 14px; }
 .desk-hint::before { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 6px solid #8a6d1c; }
+@keyframes desk-hint-bob3 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 @keyframes desk-hint-bob2 { 0%, 100% { opacity: 1; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, 4px); } }
 .desk-bar-note { color: #fff; font-size: 12px; font-weight: 600; }
 @media (max-width: 620px) { .desk-bar { gap: 4px; padding: 7px 8px; flex-wrap: nowrap; } .desk-btn { font-size: 10px; padding: 4px 6px; } .desk-btn .material-symbols-rounded { font-size: 11px; } .desk-tell { display: none; } .desk-hint { font-size: 10.5px; } }
@@ -1958,6 +1959,44 @@ footer.foot {
 .chain-desk .desk-body { padding-top: 16px; }
 .chain-desk .desk-body.is-idle { padding-top: 46px; }
 @media (prefers-reduced-motion: reduce) { .desk-hint, .desk-btn--blue { animation: none; } }
+/* 1 Jan 2027: the board's bar as it is now (name and profile settings, then Profile, Find sub, Empty, Replace, Swap, + Person, close), the colour key, and the Paired / Not paired / link circles on the cards */
+.desk-bar--card { flex-direction: column; align-items: stretch; gap: 7px; padding: 8px 12px 9px; }
+.desk-bar-info { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding-right: 22px; position: relative; }
+.desk-bar-name { color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.desk-bar-prof { color: #fff; font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.desk-bar-x { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #fff; font-size: 16px; }
+.desk-bar-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+.desk-bar-btns .desk-btn { padding: 4px 7px; font-size: 10.5px; }
+.desk-btn--orange { background: #fed7aa; color: #7c2d12; border-color: #fdba74; }
+.desk-btn--green { background: #d8ecd3; color: #404f38; }
+.desk-btn--white .material-symbols-rounded, .desk-btn--yellow .material-symbols-rounded { color: inherit; }
+.desk-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: -4px 0 12px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4a5a6e; }
+.desk-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.desk-key .k { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid; box-sizing: border-box; }
+.desk-key .k--f { background: #d8ecd3; border-color: #404f38; }
+.desk-key .k--p { background: #fff3ce; border-color: #7a6000; }
+.desk-key .k--v { background: #efced5; border-color: #802c20; }
+.desk-key .k--c { background: #d4e5f7; border-color: #1e4a7a; }
+.desk-card .m { display: flex; align-items: center; gap: 4px; min-height: 17px; }
+.desk-badges { margin-left: auto; display: inline-flex; gap: 3px; }
+.desk-badge { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 1.5px solid; box-sizing: border-box; flex: none; }
+.desk-badge .material-symbols-rounded { font-size: 11px; }
+.desk-badge--tog { border-color: #1e4a7a; color: #1e4a7a; }
+.desk-badge--apart { border-color: #802c20; color: #802c20; }
+.desk-badge--link { border-color: #4d9068; color: #4d9068; }
+@media (max-width: 620px) {
+  .desk-bar--card { padding: 7px 8px 8px; }
+  .desk-bar-btns { gap: 4px; }
+  .desk-bar-btns { flex-wrap: nowrap; }
+  .desk-bar--card .desk-hint { left: -34px; transform: none; animation-name: desk-hint-bob3; }
+  .desk-bar--card .desk-hint::before { left: 62px; }
+  .desk-bar-btns .desk-btn { font-size: 10px; padding: 4px 5px; gap: 1px; }
+  .desk-bar-btns .desk-btn:not(.desk-btn--green) .material-symbols-rounded { display: none; }
+  .desk-bar-prof { font-size: 10px; }
+  .desk-key { gap: 3px 9px; font-size: 9px; }
+  .desk-badge { width: 15px; height: 15px; }
+  .desk-badge .material-symbols-rounded { font-size: 10px; }
+}
 /* Jamie: the app's Home with the request *//* 10 Dec 2026: Jamie's answer shows on his phone *//* Priya: the text with a short link, then the Can you help? page */
 .rp-link { color: #1a5fb4; text-decoration: underline; word-break: break-all; }
 .rp-taplink { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; font-weight: 700; color: #fff; background: var(--navy); padding: 5px 10px; border-radius: 8px; animation: log-in 0.4s ease-out; }
