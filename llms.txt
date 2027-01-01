@@ -65,3 +65,4 @@ Rostas is a sole trader business in New Zealand (Guy Pilkinton trading as Rostas
 - Rostering volunteers for a marae hui or tangihanga: https://rostas.app/guides/marae-volunteer-roster
 - Church roster software in NZ and Australia, options compared: https://rostas.app/guides/church-roster-software
 - How to roster volunteers for an op shop or food bank: https://rostas.app/guides/volunteer-shop-roster
+- How to roster paid staff alongside volunteers: https://rostas.app/guides/paid-staff-and-volunteer-roster
