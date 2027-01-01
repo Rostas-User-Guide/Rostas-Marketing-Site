@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects (1 Jan 2027).
+# /enter is an old address that no longer exists, but Google still had it
+# (Search Console: "Not found (404)", 20 appearances in 90 days). Send it to
+# the home page so those visitors and Google land somewhere useful.
+/enter  /  301
+/enter/ /  301
