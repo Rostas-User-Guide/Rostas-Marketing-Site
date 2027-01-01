@@ -776,6 +776,7 @@ section.compact { padding: 70px 0; }
 /* ─── VIDEO SECTION ────────────────────────────────────────── */
 .video-section {
   background: linear-gradient(180deg, var(--bg) 0%, #ecf1f6 100%);
+  padding-top: 40px; /* 1 Jan 2027: app strip above it removed, so sit closer to the hero */
 }
 .video-frame {
   max-width: 960px; margin: 0 auto;
