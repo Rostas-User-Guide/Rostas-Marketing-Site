@@ -673,7 +673,7 @@ section.compact { padding: 70px 0; }
   background:
     radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,147,42,0.10), transparent 60%),
     linear-gradient(180deg, #fdf8ee 0%, var(--bg) 60%);
-  padding: 90px 0 80px;
+  padding: 90px 0 64px;
   overflow: hidden;
 }
 .hero-inner {
@@ -693,7 +693,7 @@ section.compact { padding: 70px 0; }
 .hero-copy .lede {
   font-size: 19px; color: var(--text);
   line-height: 1.6; max-width: 540px;
-  margin-bottom: 30px;
+  margin-bottom: 0;
 }
 .hero-cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .hero-trust {
