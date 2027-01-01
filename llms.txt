@@ -10,8 +10,9 @@
 - Builds a roster that honours those limits and spreads the load fairly
 - When someone declines, asks the next eligible person one at a time, by app
   notification or text, until someone accepts, then tells the coordinator
-- Volunteer app: on Google Play for Android, and added to the Home Screen
-  from a link on iPhone (App Store version coming). No password. Volunteers
+- Volunteer app: on Google Play for Android and on the App Store for iPhone
+  (New Zealand first; elsewhere iPhones add it to the Home Screen from a
+  link). No password. Volunteers
   without it get emails and texts with a link
 - Roster Board for coordinators: the whole season on one screen
 - Daily rosters for shops and food banks open several days a week: choose
